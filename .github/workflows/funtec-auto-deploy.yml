@@ -50,6 +50,7 @@ jobs:
           cp -a .next/standalone/. "$release/"
           cp -a .next/static "$release/.next/static"
           cp -a public "$release/public"
+          rm -rf "$release/database" "$release/uploads"
           test -f "$release/server.js"
           if find "$release" -type f -name '.env' -print -quit | grep -q .; then
             echo 'Refusing to package a private environment file.' >&2
