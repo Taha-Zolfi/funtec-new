@@ -29,6 +29,10 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Generate Prisma client
+        env:
+          DATABASE_URL: postgresql://build:build-only@127.0.0.1:5432/funtec
+        run: npx prisma generate
       - name: Build standalone release
         env:
           NODE_ENV: production
