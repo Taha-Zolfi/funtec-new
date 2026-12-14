@@ -92,6 +92,6 @@ jobs:
           git -C "$channel" init -b deploy/live
           git -C "$channel" config user.name 'github-actions[bot]'
           git -C "$channel" config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git -C "$channel" add runtime.tar.gz manifest.json
+          git -C "$channel" add manifest.json
           git -C "$channel" commit -m "Deploy ${GITHUB_SHA}"
           git -C "$channel" push --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/deploy/live
