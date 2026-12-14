@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
+  output: 'standalone',
   // 2. Image optimization (Clean and functional)
   images: {
     formats: ['image/avif', 'image/webp'],
