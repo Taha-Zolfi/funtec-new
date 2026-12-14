@@ -35,6 +35,7 @@ jobs:
           DATABASE_URL: postgresql://build:build-only@127.0.0.1:5432/funtec
           ADMIN_PASSWORD: build-only-not-used
           ADMIN_SESSION_TOKEN: build-only-not-used
+          JWT_SECRET: build-only-not-used
         run: npm run build
       - name: Package release
         shell: bash
