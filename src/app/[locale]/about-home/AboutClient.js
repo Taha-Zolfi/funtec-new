@@ -9,7 +9,7 @@ import {
   CheckCircle, Phone, Mail, Award, Shield, Palette, Heart, Users, Play, Smile, Trophy, Target, Sparkles, Wrench, Settings, Clock, Globe, Cpu, Check,
 } from "lucide-react"
 import { api } from "@/lib/api"
-import { useTranslation } from "next-i18next"; // ایمپورت هوک ترجمه
+import { useTranslation } from "react-i18next";
 
 // مپ آیکون‌ها بدون تغییر باقی می‌ماند
 const iconMap = {
