@@ -18,6 +18,12 @@
       "title": "Related News",
       "emptyText": "There are currently no related articles.",
       "backButton": "Back to News List"
+    },
+    "seo": {
+      "keywords": {
+        "title": "Related Keywords",
+        "content": "amusement park equipment news, laser tag articles, escape room news, laser maze guide, horror zone news, entertainment center setup, entertainment industry, gaming equipment, entertainment center, indoor amusement park, game cafe, interactive games, team building, family entertainment, latest amusement park news, expert gaming articles, equipment buying guide, amusement equipment installation, escape room setup, laser maze design, entertainment center equipment, international standards, safety"
+      }
     }
   },
   "list": {
@@ -25,41 +31,65 @@
       "bookmarkTitle": "Bookmark",
       "likeTitle": "Like",
       "shareTitle": "Share",
-      "readingTime": "{{time}} min read"
+      "readingTime": "{{time}} min read",
+      "minutes": "min"
     },
+    "detailsButton": "Read More",
     "featured": {
       "badge": "Featured News",
-      "readMore": "Read More"
+      "readMore": "Read More",
+      "study": "Full Study"
     },
+    "allNews": "All News",
+    "allNewsDesc": "Latest specialized articles and news",
+    "loading": "Loading news...",
     "breakingNewsPrefix": "🔴 Breaking:",
     "hero": {
-      "badge": "Latest News & Events",
-      "title": "Funtech News Center",
-      "subtitle": "Stay informed about the latest news, new products, completed projects, and important events in the amusement equipment industry.",
+      "badge": "Latest News",
+      "title": "Funtec News & Articles",
+      "subtitle": "Latest news, articles and expert guides about amusement park equipment, laser tag, escape rooms and entertainment centers",
       "refreshButton": "Refresh",
-  "refreshingButton": "Refreshing..."
+      "refreshingButton": "Refreshing..."
     },
     "stats": {
       "totalArticles": "Total Articles",
       "totalViews": "Total Views",
       "todayArticles": "Today's Articles",
-      "readArticles": "Read"
+      "readArticles": "Read",
+      "articles": "Articles",
+      "thisMonth": "This Month",
+      "free": "Free",
+      "study": "Read"
     },
     "filters": {
       "searchPlaceholder": "Search in news...",
       "mobileToggle": "Filters",
-      "sortOptions": [
-        { "value": "newest", "label": "Newest" },
-        { "value": "oldest", "label": "Oldest" },
-        { "value": "popular", "label": "Most Popular" },
-        { "value": "title", "label": "By Title" },
-        { "value": "likes", "label": "Liked" }
-      ],
+      "sortOptions": {
+        "newest": "Newest",
+        "oldest": "Oldest",
+        "popular": "Most Popular",
+        "title": "By Title",
+        "likes": "Liked",
+        "views": "Most Viewed"
+      },
+      "resultsCount": "{{count}} results for \"{{term}}\"",
       "dateOptions": [
-        { "value": "all", "label": "All Time" },
-        { "value": "today", "label": "Today" },
-        { "value": "week", "label": "Last Week" },
-        { "value": "month", "label": "Last Month" }
+        {
+          "value": "all",
+          "label": "All Time"
+        },
+        {
+          "value": "today",
+          "label": "Today"
+        },
+        {
+          "value": "week",
+          "label": "Last Week"
+        },
+        {
+          "value": "month",
+          "label": "Last Month"
+        }
       ]
     },
     "empty": {
@@ -69,10 +99,22 @@
     "archive": {
       "title": "News Archive",
       "months": [
-        { "link": "/news?date=2024-01", "label": "Jan 2024" },
-        { "link": "/news?date=2024-02", "label": "Feb 2024" },
-        { "link": "/news?date=2024-03", "label": "Mar 2024" },
-        { "link": "/news?date=2024-04", "label": "Apr 2024" }
+        {
+          "link": "/news?date=2024-01",
+          "label": "Jan 2024"
+        },
+        {
+          "link": "/news?date=2024-02",
+          "label": "Feb 2024"
+        },
+        {
+          "link": "/news?date=2024-03",
+          "label": "Mar 2024"
+        },
+        {
+          "link": "/news?date=2024-04",
+          "label": "Apr 2024"
+        }
       ]
     },
     "newsletter": {
@@ -80,6 +122,17 @@
       "subtitle": "Subscribe to our newsletter to receive the latest news and updates.",
       "placeholder": "Enter your email address",
       "button": "Subscribe"
+    },
+    "seoSection": {
+      "badge": "Additional Info",
+      "title": "Comprehensive Guide to Entertainment Equipment",
+      "subtitle": "Everything about the entertainment industry at a glance"
+    },
+    "seo": {
+      "keywords": {
+        "title": "Related Keywords",
+        "content": "amusement park equipment news, laser tag articles, escape room news, laser maze guide, horror zone news, entertainment center setup, entertainment industry, gaming equipment, entertainment center, indoor amusement park, game cafe, interactive games, team building, family entertainment, latest amusement park news, expert gaming articles, equipment buying guide, amusement equipment installation, escape room setup, laser maze design, entertainment center equipment, international standards, safety"
+      }
     }
   }
 }

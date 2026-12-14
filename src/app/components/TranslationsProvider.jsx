@@ -1,33 +1,69 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo, useRef } from 'react';
 import { I18nextProvider } from 'react-i18next';
+import { createInstance } from 'i18next';
+import { initReactI18next } from 'react-i18next/initReactI18next';
 
 export default function TranslationsProvider({ children, locale = 'fa', namespaces = ['common'], resources = null }) {
-  const [i18n, setI18n] = useState(null);
+  const isInitialized = useRef(false);
+  
+  // Create i18n instance synchronously if resources are provided (SSR case)
+  const ssrI18n = useMemo(() => {
+    if (!resources) return null;
+    
+    const instance = createInstance();
+    instance.use(initReactI18next);
+    
+    instance.init({
+      lng: locale,
+      resources,
+      fallbackLng: 'fa',
+      defaultNS: namespaces[0],
+      ns: namespaces,
+      react: {
+        useSuspense: false,
+      },
+    });
+    
+    return instance;
+  }, [resources, locale, namespaces]);
+  
+  const [clientI18n, setClientI18n] = useState(null);
+  const finalI18n = ssrI18n || clientI18n;
 
   useEffect(() => {
+    // Skip if we already have i18n from SSR resources
+    if (ssrI18n || isInitialized.current) return;
+    isInitialized.current = true;
+
     let mounted = true;
-    (async () => {
+
+    const initI18n = async () => {
       try {
-        // Dynamically import heavy i18n modules on the client only
-        const [{ default: initTranslations }, i18nextModule] = await Promise.all([
-          import('@/app/i18n'),
-          import('i18next')
-        ]);
-        const { createInstance } = i18nextModule;
+        const { default: initTranslations } = await import('@/app/i18n');
         const i18nInstance = createInstance();
-        await initTranslations(locale, namespaces, i18nInstance, resources);
-        if (mounted) setI18n(i18nInstance);
+        
+        await initTranslations(locale, namespaces, i18nInstance, null);
+        
+        if (mounted) {
+          setClientI18n(i18nInstance);
+        }
       } catch (err) {
         console.error('Failed to initialize translations:', err);
       }
-    })();
-    return () => { mounted = false; };
-  }, [locale, JSON.stringify(namespaces), resources]);
+    };
 
-  // Until i18n is ready, render children so server-side layout still works.
-  if (!i18n) return <>{children}</>;
+    initI18n();
 
-  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
+    return () => { 
+      mounted = false; 
+    };
+  }, [locale, namespaces, ssrI18n]);
+
+  if (!finalI18n) {
+    return <>{children}</>;
+  }
+
+  return <I18nextProvider i18n={finalI18n}>{children}</I18nextProvider>;
 }

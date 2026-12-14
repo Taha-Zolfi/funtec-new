@@ -93,5 +93,61 @@ export const api = {
     formData.append('file', file);
     const response = await fetch(getUrl('/upload'), { method: 'POST', body: formData });
     return handleResponse(response);
-  }
+  },
+
+  // --- Backup / Restore ---
+  downloadBackup: async () => {
+    const res = await fetch(getUrl('/admin/backup'), { method: 'GET' });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(text || 'Backup failed');
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const disposition = res.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename="?([^"]+)"?/);
+    const filename = match ? match[1] : `funtec-backup-${new Date().toISOString()}.json`;
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return { filename };
+  },
+  restoreBackup: async (json, mode = 'merge') => {
+    const res = await fetch(`${getUrl('/admin/backup')}?mode=${encodeURIComponent(mode)}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: typeof json === 'string' ? json : JSON.stringify(json),
+    });
+    return handleResponse(res);
+  },
+
+  // --- Page Content (hardcoded news/products overrides) ---
+  getPageContent: (params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    return fetch(getUrl(`/page-content?${query}`)).then(handleResponse);
+  },
+  adminGetPageContent: (params = {}) => {
+    const query = new URLSearchParams(params).toString();
+    return fetch(getUrl(`/admin/page-content?${query}`)).then(handleResponse);
+  },
+  adminSavePageContent: (entityType, entitySlug, locale, data) => fetch(getUrl('/admin/page-content'), {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ entityType, entitySlug, locale, data }),
+  }).then(handleResponse),
+  adminDeletePageContent: (target) => {
+    const params = new URLSearchParams();
+    if (typeof target === 'object' && target !== null) {
+      Object.entries(target).forEach(([key, value]) => {
+        if (value !== undefined && value !== null) params.set(key, value);
+      });
+    } else {
+      params.set('id', target);
+    }
+    return fetch(getUrl(`/admin/page-content?${params.toString()}`), { method: 'DELETE' }).then(handleResponse);
+  },
 };

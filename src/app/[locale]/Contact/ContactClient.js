@@ -19,7 +19,7 @@ const iconMap = {
 // کامپوننت DepartmentContact بدون تغییر باقی می‌ماند
 const DepartmentContact = ({ title, phones, icon: Icon, delay = 0 }) => {
   const itemVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.9 },
+    hidden: { opacity: 1, y: 0, scale: 1 },
     visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94], delay } },
   };
 
@@ -49,17 +49,17 @@ export default function ContactClient({ departments: initialDepartments, socialL
   const addresses = Array.isArray(initialAddresses) ? initialAddresses : [];
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.2 } },
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.9 },
+    hidden: { opacity: 1, y: 0, scale: 1 },
     visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] } },
   };
 
   const titleVariants = {
-    hidden: { opacity: 0, y: 50, scale: 0.8 },
+    hidden: { opacity: 1, y: 0, scale: 1 },
     visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.8, ease: [0.25, 0.46, 0.45, 0.94], delay: 0.3 } },
   };
 
@@ -68,8 +68,7 @@ export default function ContactClient({ departments: initialDepartments, socialL
       <motion.div
         className="contact-wrapper"
         variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
+        initial="visible"
         viewport={{ once: true, amount: 0.2 }}
       >
         <motion.h1 className="contact-title" variants={titleVariants}>

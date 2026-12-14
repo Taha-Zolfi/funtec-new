@@ -2,37 +2,82 @@
   "nav": {
     "mobileMenuTitle": "منو",
     "menuItems": [
-      { "title": "خانه", "icon": "FaHome", "href": "/" },
       {
         "title": "محصولات",
         "icon": "FaBoxOpen",
         "key": "products",
         "children": [
           {
-            "title": "محصولات گروهی",
+            "title": "محصولات تولیدی",
             "children": [
-              { "title": "لیزرتگ", "href": "/products/2" },
-              { "title": "لیزرماز", "href": "/products/3" },
-              { "title": "اتاق فرار", "href": "/products/10" },
-              { "title": "حریم وحشت", "href": "/products/11" },
-              { "title": "سینما وحشت", "href": "/products/12" }
+              {
+                "title": "لیزرتگ",
+                "href": "/products/لیزر-تگ"
+              },
+              {
+                "title": "لیزرماز",
+                "href": "/products/لیزر-ماز"
+              },
+              {
+                "title": "اتاق فرار",
+                "href": "/products/اتاق-فرار"
+              },
+              {
+                "title": "حریم وحشت",
+                "href": "/products/حریم-وحشت"
+              },
+              {
+                "title": "سینما وحشت",
+                "href": "/products/سینما-وحشت"
+              },
+              {
+                "title": "بسکتبال شهربازی",
+                "href": "/products/بسکتبال-شهربازی"
+              },
+              {
+                "title": "فایربال",
+                "href": "/products/fireball"
+              },
+              {
+                "title": "ایرهاکی",
+                "href": "/products/air-hockey"
+              },
+              {
+                "title": "هند اسپید",
+                "href": "/products/hand-speed"
+              },
+              {
+                "title": "هامر",
+                "href": "/products/hammer"
+              }
             ]
           },
           {
-            "title": "محصولات گیمی",
+            "title": "محصولات مکمل",
             "children": [
-              { "title": "فال بال", "href": "/products/13" },
-              { "title": "فایربال", "href": "/products/14" },
-              { "title": "ایرهاکی", "href": "/products/20" },
-              { "title": "هند اسپید", "href": "/products/21" },
-              { "title": "هامر", "href": "/products/22" }
+              {
+                "title": "محصولات مکمل",
+                "children": []
+              }
             ]
           }
         ]
       },
-      { "title": "درباره ما", "icon": "FaInfoCircle", "href": "/#about" },
-      { "title": "اخبار", "icon": "FaNewspaper", "href": "/news" },
-      { "title": "تماس با ما", "icon": "FaPhone", "href": "/#contact" }
+      {
+        "title": "خدمات",
+        "icon": "FaTools",
+        "href": "/services"
+      },
+      {
+        "title": "درباره ما",
+        "icon": "FaInfoCircle",
+        "href": "/about"
+      },
+      {
+        "title": "اخبار",
+        "icon": "FaNewspaper",
+        "href": "/news"
+      }
     ]
   }
 }

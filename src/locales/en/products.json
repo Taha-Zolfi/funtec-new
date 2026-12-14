@@ -4,6 +4,9 @@
     "unnamedProduct": "Unnamed Product",
     "noDescription": "No description is available for this product.",
     "detailsButton": "View Details",
+    "readMore": "View Details",
+    "comingSoon": "Coming Soon",
+    "preparing": "Preparing...",
     "detailsAriaLabel": "View details for {{productName}}",
     "navDots": {
       "scrollToTopAriaLabel": "Go to top of page",
@@ -13,8 +16,78 @@
     "hero": {
       "title": "Products",
       "subtitle": "A variety of top-quality amusement park products",
-      "downloadButton": "Download Product Catalog",
+      "viewButton": "View Product Catalog",
       "scrollIndicator": "Scroll Down"
+    },
+    "products2": {
+      "hero": {
+        "title": "Buy Indoor & Outdoor Amusement Park Equipment",
+        "badge": "Modern Amusement Equipment",
+        "description": "Buy and sell standard amusement park equipment with the highest quality. Equipment, installation and after-sales service for heavy, semi-heavy and light amusement park devices for family entertainment centers",
+        "viewButton": "View Amusement Park Product Catalog"
+      },
+      "intro": {
+        "title": "Professional Amusement Park Equipment Production & Sales",
+        "description": "<strong>Funtec</strong> is a specialized company in amusement park equipment production and sales, dedicated to <strong>equipment, installation and operation of various indoor and outdoor amusement parks</strong>, and is proud to offer you the newest and most standard gaming equipment with the best quality, <strong>valid warranty</strong> and <strong>long-term after-sales service</strong>.",
+        "features": {
+          "local": {
+            "title": "Local Production",
+            "description": "Production of standard amusement park devices with the best Iranian materials"
+          },
+          "import": {
+            "title": "Import",
+            "description": "Import of advanced devices from the world's top brands"
+          },
+          "service": {
+            "title": "Full Service",
+            "description": "Installation, setup and support with 10-year warranty"
+          },
+          "price": {
+            "title": "Reasonable Price",
+            "description": "Best price with guaranteed quality and international standards"
+          },
+          "consult": {
+            "title": "Free Consultation",
+            "description": "Professional consultation for choosing the best equipment suitable for your business"
+          },
+          "fast": {
+            "title": "Fast Delivery",
+            "description": "Fast and timely delivery of products throughout the country with guarantee of product health"
+          },
+          "innovation": {
+            "title": "Innovation & Tech",
+            "description": "Using the latest technology and modern designs in device construction"
+          },
+          "quality": {
+            "title": "Guaranteed Quality",
+            "description": "Highest level of quality and durability with replacement warranty"
+          }
+        }
+      },
+      "display": {
+        "title": "Funtec Amusement Park Product List",
+        "subtitle": "Various light, semi-heavy and heavy amusement park devices for entertainment centers",
+        "badge": "Amusement Park Equipment"
+      },
+      "seo": {
+        "indoor": {
+          "title": "Indoor Amusement Park Equipment",
+          "description": "Our indoor amusement park equipment includes various <strong>mechanical devices</strong>, <strong>video devices</strong>, <strong>prize redemption machines</strong>, <strong>ticket machines</strong> and <strong>table and sports devices</strong>. All devices have international standards and safety certificates."
+        },
+        "games": {
+          "title": "Prize Redemption & Ticket Machines",
+          "description": "<strong>Prize redemption machines</strong> and <strong>ticket machines</strong> with attractive design and reliable mechanisms are ideal tools to increase revenue in entertainment centers. Our ticket-to-prize conversion system is simple and practical."
+        },
+        "warranty": {
+          "title": "Warranty & After-Sales Service",
+          "description": "All Funtec products are offered with <strong>valid warranty</strong> and <strong>long-term after-sales service</strong>. Our technical team is ready to provide installation, repair and maintenance services throughout the country."
+        }
+      },
+      "cta": {
+        "title": "Ready to Buy Amusement Park Equipment?",
+        "description": "To receive <strong>free consultation</strong>, <strong>price inquiry</strong> and <strong>view more products</strong>, contact Funtec sales consultants",
+        "button": "Contact Sales Expert"
+      }
     }
   },
   "detail": {
@@ -42,8 +115,11 @@
     "hero": {
       "backButton": "Back",
       "ratingText": "{{rating}} of 5 ({{count}} reviews)",
-      "contactButton": "Contact Us"
+      "contactButton": "Contact Us",
+      "loadingTitle": "Loading...",
+      "eyebrow": "FunTec Products"
     },
+    "descriptionTitle": "Product Overview",
     "noFullDescription": "No detailed description available.",
     "shareAlert": "Link copied to clipboard!",
     "phoneModal": {
@@ -51,10 +127,12 @@
       "title": "Select a Contact Number",
       "subtitle": "For consultation and purchase, please call one of the numbers below:",
       "numbers": [
-        { "labelKey": "detail.phoneModal.salesSupport", "number": "021-33499901", "defaultLabel": "Sales Support" },
-        { "labelKey": "detail.phoneModal.techSupport", "number": "021-33499902", "defaultLabel": "Technical Consultation" }
+        {
+          "labelKey": "detail.phoneModal.techSupport",
+          "number": "021-33499902",
+          "defaultLabel": "Technical Consultation"
+        }
       ],
-      "salesSupport": "Sales Support",
       "techSupport": "Technical Consultation"
     },
     "galleryModal": {
@@ -63,6 +141,60 @@
       "prevAriaLabel": "Previous image",
       "nextAriaLabel": "Next image",
       "thumbnailAlt": "Thumbnail {{index}}"
+    },
+    "viewCatalog": "View Catalog",
+    "seo": {
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "q1": {
+          "question": "What is the price of the product?",
+          "answer": "Product prices depend on various factors including device type, features and capabilities. To get accurate and up-to-date pricing, please contact Funtec sales team. We offer the best price with valid warranty and after-sales service."
+        },
+        "q2": {
+          "question": "How is the product installed and set up?",
+          "answer": "Funtec's expert technical team performs all installation, setup and commissioning processes completely professionally. We also provide complete operator training and maintenance, 24-hour technical support and after-sales service during the warranty period."
+        },
+        "q3": {
+          "question": "What is the warranty period?",
+          "answer": "All Funtec products have valid warranty and long-term after-sales service. If any problems arise, our technical team will be on site as soon as possible."
+        }
+      },
+      "benefits": {
+        "title": "Why Choose Funtec?",
+        "manufacturing": {
+          "title": "Local Manufacturing",
+          "text": "Direct manufacturing of devices domestically with complete quality control, using the best domestic materials and competitive pricing in the market"
+        },
+        "service": {
+          "title": "Complete Service",
+          "text": "Comprehensive services including installation, setup, operator training, maintenance, repairs and 24/7 technical support by experienced specialists"
+        },
+        "warranty": {
+          "title": "Valid Warranty",
+          "text": "Official warranty and 10-year after-sales service for all products with guaranteed quality and performance of devices"
+        },
+        "price": {
+          "title": "Best Price",
+          "text": "Competitive and fair pricing with installment payment options, suitable discounts and flexible payment terms"
+        },
+        "consultation": {
+          "title": "Free Consultation",
+          "text": "Free professional consultation for choosing the best equipment suitable for your business by experienced experts"
+        },
+        "delivery": {
+          "title": "Fast Delivery",
+          "text": "Fast and timely delivery of products throughout the country with guaranteed product safety and proper packaging"
+        }
+      },
+      "keywords": {
+        "title": "Related Keywords",
+        "content": "buy amusement park equipment, sell arcade games, arcade game prices, setup entertainment center, install amusement equipment, gaming equipment, professional devices, quality, warranty, after-sales service, mechanical games, video games, arcade automation, indoor amusement park, amusement park equipment, laser tag, laser maze, escape room, horror zone, haunted house, horror tunnel, laser tag equipment, laser tag system, laser maze room, laser maze game, escape room design, escape room scenario, escape room equipment, escape room setup, horror zone equipment, horror zone design, indoor amusement park equipment, indoor game park, indoor entertainment center, amusement park rides, buy amusement park equipment, sell amusement park equipment, amusement equipment price, install amusement equipment, amusement park setup, entertainment center equipment, interactive games, family entertainment, team building games, group games, team challenge, game cafe, game cafe equipment, international standards, safety"
+      },
+      "cta": {
+        "title": "Ready to Get Started?",
+        "description": "For free consultation, price inquiry and more technical information about this product, contact Funtec sales experts. Our professional team is ready to answer your questions and provide expert guidance.",
+        "viewAll": "View All Products"
+      }
     }
   }
 }

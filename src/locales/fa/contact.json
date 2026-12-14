@@ -1,28 +1,37 @@
 {
-  "mainTitle": "ارتباط با ما",
+  "mainTitle": "ارتباط باما",
   "logoAlt": "فان تک",
-  "copyright": "© 1404 فان تک. تمامی حقوق محفوظ است.",
+  "copyright": "© 1405 فان تک. تمامی حقوق محفوظ است.",
+  "subtitle": "برای دریافت مشاوره رایگان و اطلاعات بیشتر با ما در ارتباط باشید",
+  "departmentsTitle": "واحدهای تماس",
+  "socialTitle": "شبکه‌های اجتماعی",
+  "addressesTitle": "آدرس‌ها",
   "departments": [
     {
-      "title": "واحد بازاریابی و فروش",
-      "phones": ["021 33 49 99 01", "021 33 49 99 02"],
-      "icon": "FaBuilding"
-    },
-    {
       "title": "تیم فروش",
-      "phones": ["0919 177 17 27", "0910 910 13 80"],
+      "phones": [
+        "0919-177-1727",
+        "0910-910-1380",
+        "0919-460-9590",
+        "0919-460-9591",
+        "0919-460-9592",
+        "0919-460-9593"
+      ],
       "icon": "FaUsers"
     },
     {
       "title": "خدمات پس از فروش",
-      "phones": ["021 33 47 73 55", "0990 477 277 1"],
+      "phones": [
+        "021-334-77355",
+        "0990-477-2771"
+      ],
       "icon": "FaHeadset"
     }
   ],
   "socialLinks": [
     {
       "href": "https://instagram.com/Funtec.co",
-      "handle": "@Funtec.co",
+      "handle": "Funtec.co",
       "icon": "FaInstagram",
       "className": "instagram-link",
       "wrapperClass": "instagram-wrapper",
@@ -31,7 +40,7 @@
     },
     {
       "href": "https://t.me/funtec_co",
-      "handle": "@funtec_co",
+      "handle": "funtec_co",
       "icon": "FaTelegram",
       "className": "telegram-link",
       "wrapperClass": "telegram-wrapper",
@@ -45,9 +54,9 @@
       "text": "تهران میدان ولی عصر نبش خیابان فتحی شقاقی برج بلورین"
     },
     {
-      "title": "آدرس دفتر خدمات",
-      "text": "تهران میدان آقا نور مجتمع تجاری پاساژ اطمینان ایرانیان"
+      "title": "آدرس کارخانه",
+      "text": "تهران خاتون آباد خیابان محب نبش جایگاه CNG محب ۹ سوله دوم و سوم"
     }
   ],
-  "footerText": "فان تک - بی نقص شدن یک سفر بی پایان است"
+  "footerText": "بی نقص شدن یک سفر بی پایان است"
 }

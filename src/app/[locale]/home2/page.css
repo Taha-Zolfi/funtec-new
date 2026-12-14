@@ -1,0 +1,37 @@
+.home2-container {
+  --home2-section-padding: 110px;
+  --home2-section-padding-md: 80px;
+  --home2-section-padding-sm: 60px;
+  --home2-section-padding-xs: 50px;
+  --home2-container-max: 1200px;
+  --home2-container-max-wide: 1400px;
+  --home2-container-padding: 32px;
+  --home2-container-padding-md: 24px;
+  --home2-container-padding-sm: 20px;
+  --home2-container-padding-xs: 16px;
+
+  min-height: 100vh;
+  /* Matches --uni-ink so any gap between sections is invisible */
+  background-color: #050506;
+  color: #fff;
+  font-family: 'Yekan Bakh', system-ui, sans-serif;
+  position: relative;
+}
+
+/* Global scrollbar styling for this page */
+.home2-container ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.home2-container ::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+.home2-container ::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+.home2-container ::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

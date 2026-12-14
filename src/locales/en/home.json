@@ -9,6 +9,130 @@
   "subtitle": "Amusement Park Equipment Manufacturer",
   "galleryButton": "Product Gallery",
   "contactButton": "Contact Us",
+  "faqTitlePart1": "Frequently Asked",
+  "faqTitleHighlight": "Questions",
+  "faqBadge": "We are here to help",
+  "faqTitle": "Frequently Asked Questions",
+  "faqSubtitle": "Answers to your common questions about our products and services",
+  "productsSection": {
+    "title": "Funtec Main Products",
+    "subtitle": "Professional amusement park and entertainment equipment with world-class standards - Complete solutions for setting up entertainment centers and amusement parks",
+    "viewDetails": "View Details",
+    "keywordsLabel": "Keywords",
+    "category": "Amusement Park Equipment",
+    "mainProducts": {
+      "laserTag": {
+        "title": "Laser Tag",
+        "description": "Funtec's professional laser tag system, advanced and high-quality equipment for setting up exciting laser tag games. Suitable for all ages, with modern design and cutting-edge technology.",
+        "keywords": "Laser Tag | Laser Tag System | Laser Tag Equipment | Buy Laser Tag | Laser Tag Setup | Laser Tag Game | Professional Laser Tag"
+      },
+      "laserMaze": {
+        "title": "Laser Maze",
+        "description": "Funtec's laser maze system, an exciting game of passing through laser obstacles. Creative and attractive design to create a unique and challenging experience for players.",
+        "keywords": "Laser Maze | Laser Maze System | Laser Game | Laser Puzzle | Laser Room | Laser Maze Equipment | Laser Maze Setup"
+      },
+      "horrorZone": {
+        "title": "Horror Room",
+        "description": "Funtec's horror room, professional and realistic design to create a scary and exciting experience. Suitable for entertainment centers, amusement parks and recreation facilities.",
+        "keywords": "Horror Room | Scary Room | Horror Zone | Horror Room Design | Horror Room Setup | Scary Attraction | Horror Room Equipment"
+      },
+      "horrorCinema": {
+        "title": "Horror Cinema",
+        "description": "Funtec's horror cinema, a new and exciting experience combining cinema and horror. Unique design with advanced features to create a scary and attractive atmosphere in a cinematic environment.",
+        "keywords": "Horror Cinema | Scary Cinema | Horror Movie Theater | Horror Cinema Setup | Horror Cinema Equipment | Cinema Horror | Horror Cinema Room"
+      }
+    }
+  },
+  "aboutSection": {
+    "title": "About Funtec Company",
+    "intro": "Funtec Company, as one of the pioneers of the amusement park equipment manufacturing industry, with more than a decade of experience in designing, manufacturing and operating covered and open-air amusement park equipment, always strives to satisfy its customers by providing quality products and world standards.",
+    "history": {
+      "title": "History",
+      "description": "Funtec Company was established in 2011 with the aim of manufacturing modern and standard amusement park equipment. From the very beginning, our focus has been on quality, innovation and customer satisfaction."
+    },
+    "goals": {
+      "title": "Goals",
+      "description": "We strive to become one of the top domestic and international brands in this field by producing quality and standard amusement park equipment and provide an enjoyable experience for children and adults."
+    },
+    "values": {
+      "title": "Values",
+      "description": "Quality, innovation, honesty and commitment to customers are our core values. We are proud of the quality of our products and always strive to offer distinctive products using the latest technologies."
+    },
+    "readMore": "Read More"
+  },
+  "videoSection": {
+    "title": "Laser Tag",
+    "description": "An exciting and modern gaming experience with Funtec's professional Laser Tag system. Advanced technology, beautiful design and flawless performance to create unforgettable moments.",
+    "features": {
+      "accuracy": "High Accuracy",
+      "speed": "Fast Performance",
+      "excitement": "Exciting Game"
+    },
+    "buttonText": "View Product"
+  },
+  "newsSection": {
+    "badge": "Industry Insights",
+    "title": "Latest Amusement Industry Insights",
+    "subtitle": "Industry trends, equipment purchasing guides, and modern amusement technologies.",
+    "loading": "Loading news...",
+    "readMore": "Read More",
+    "category": "Amusement Park News",
+    "viewAll": "View All Industry Articles"
+  },
+  "faqs": [
+    {
+      "question": "How many years of experience do we have?",
+      "answer": "Funtec Company has more than 12 years of experience in manufacturing amusement park products and is ready to serve our valued customers."
+    },
+    {
+      "question": "How to place an order?",
+      "answer": "For any product you are interested in, please contact us by phone so our experts can guide you for a safe and easy purchase."
+    },
+    {
+      "question": "How is payment made?",
+      "answer": "We have created different payment conditions for you so you can purchase your desired product with peace of mind, either in cash or installments."
+    },
+    {
+      "question": "Do you have after-sales service?",
+      "answer": "Yes, all products include after-sales service, and whenever you encounter a problem, our experts will assist you."
+    },
+    {
+      "question": "What is the best amusement park game?",
+      "answer": "Among the best amusement park games are escape rooms, laser tag, laser maze, net like, and hand X. Of course, other arcade games are also offered such as air hockey, basketball, rally car, rally motorcycle, etc."
+    },
+    {
+      "question": "How is an escape room set up?",
+      "answer": "Setting up and building an escape room takes 1 month depending on your area, and the minimum area for an escape room is 50 square meters. For more information, please refer to the products section."
+    },
+    {
+      "question": "How much does it cost to set up laser tag?",
+      "answer": "The exciting laser tag game varies depending on the type of package you choose. For more information, please refer to the products section."
+    },
+    {
+      "question": "What is Net Like or Grid game?",
+      "answer": "The exciting Net Like or Grid game is a new and exciting game consisting of touch-sensitive light panels that players must step on when these panels light up. For more information, please refer to the products section."
+    },
+    {
+      "question": "What is Laser Tag and how does it work?",
+      "answer": "Laser Tag is an exciting group game similar to paintball, but with the difference that your bullets are laser beams. Players compete with each other using laser vests and laser guns in a dark and beautiful environment. You can set up a Laser Tag game with a minimum area of 80 square meters. This game is suitable for all ages and provides an exciting group experience."
+    },
+    {
+      "question": "What is the minimum area required to set up Laser Tag?",
+      "answer": "To set up Laser Tag, you need a minimum area of 80 square meters. This space should be suitable for player movement and creating an attractive and safe environment. Laser Tag can be set up in both indoor and outdoor environments."
+    },
+    {
+      "question": "What is Laser Maze and how is it different from Laser Tag?",
+      "answer": "Laser Maze or Laser Puzzle is an exciting game where players must pass through laser obstacles. Unlike Laser Tag, which is a competitive group game, Laser Maze focuses more on individual challenges and obstacle navigation. In this game, you enter a dark room with attractive decorations and must pass through stationary and moving lasers to win."
+    },
+    {
+      "question": "What is the minimum area required to set up Laser Maze?",
+      "answer": "To set up Laser Maze, you need a minimum area of 12 square meters. This game can be set up as a single-stage game in one room or multi-stage in multiple rooms. Creative environment design and proper lighting can create a unique experience for players."
+    },
+    {
+      "question": "Are Laser Tag and Laser Maze suitable for all ages?",
+      "answer": "Yes, both Laser Tag and Laser Maze games are suitable for all ages. The lasers are completely safe and these games are designed so that people of any age can enjoy them. Laser Maze is specifically designed for all ages and can be an excellent family entertainment."
+    }
+  ],
   "seo": {
     "title": "Funtec - Amusement Park Equipment Manufacturer",
     "description": "Direct manufacturing and sale of amusement park rides, lasertag, laser maze, and kids' playhouse equipment with the best price and quality.",

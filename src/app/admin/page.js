@@ -1,6 +1,6 @@
 "use client";
-import AdminPanel from './AdminPanel';
+import AdminPanel2 from './AdminPanel2';
 
 export default function AdminPage() {
-  return <AdminPanel />;
+  return <AdminPanel2 />;
 }

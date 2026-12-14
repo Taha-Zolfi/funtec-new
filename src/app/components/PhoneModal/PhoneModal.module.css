@@ -1,0 +1,347 @@
+/* ═══════════════════════════════════════
+   PhoneModal — Optimized
+   Desktop: floating panel | Mobile: bottom sheet
+═══════════════════════════════════════ */
+
+.pm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2147483000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: pm-fade-in 0.2s ease;
+}
+
+@keyframes pm-fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ── Base panel ── */
+.pm-panel {
+    background: #111113;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.7);
+    width: 100%;
+}
+
+/* ── Desktop: centered floating card ── */
+.pm-desktop {
+    max-width: 380px;
+    border-radius: 20px;
+    animation: pm-slide-up 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Mobile: bottom sheet ── */
+.pm-mobile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    border-radius: 20px 20px 0 0;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: pm-sheet-up 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* drag handle on mobile */
+.pm-mobile::after {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@keyframes pm-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pm-sheet-up {
+    from {
+        transform: translateY(100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* ── Accent bar ── */
+.pm-accent-bar {
+    height: 3px;
+    background: var(--accent, #ffb300);
+    opacity: 0.9;
+}
+
+/* ── Close ── */
+.pm-close {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.04);
+    color: #555;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, transform 0.2s;
+    z-index: 10;
+}
+
+[dir="rtl"] .pm-close {
+    left: auto;
+    right: 14px;
+}
+
+.pm-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    transform: rotate(90deg);
+}
+
+/* ── Header ── */
+.pm-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 18px 12px;
+}
+
+.pm-head-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent, #ffb300);
+    flex-shrink: 0;
+}
+
+.pm-head-title {
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: #f0eeea;
+    line-height: 1.2;
+}
+
+.pm-head-sub {
+    font-size: 0.7rem;
+    color: #22c55e;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.pm-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    animation: pm-pulse 2s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pm-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5);
+    }
+
+    70% {
+        box-shadow: 0 0 0 5px rgba(34, 197, 94, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    }
+}
+
+/* ── List ── */
+.pm-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 12px 12px;
+}
+
+/* ── Item ── */
+.pm-item {
+    display: flex;
+    align-items: center;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    background: rgba(255, 255, 255, 0.022);
+    overflow: hidden;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.pm-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.pm-call {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    padding: 10px 12px;
+    text-decoration: none;
+    gap: 8px;
+    min-width: 0;
+}
+
+.pm-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+}
+
+.pm-item-label {
+    font-size: 0.65rem;
+    color: #555;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pm-item-num {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e8e6e2;
+    letter-spacing: 0.02em;
+}
+
+/* call button - visible on hover on desktop, always on mobile */
+.pm-call-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: var(--accent, #ffb300);
+    color: #000;
+    font-size: 0.72rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: scale(0.85);
+    transition: opacity 0.15s, transform 0.15s;
+}
+
+.pm-item:hover .pm-call-btn {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* on mobile: always show */
+@media (hover: none) and (pointer: coarse) {
+    .pm-call-btn {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ── Copy ── */
+.pm-copy {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: transparent;
+    color: #3a3a3a;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin: 0 6px;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.pm-copy:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #777;
+}
+
+.pm-copied {
+    color: #22c55e !important;
+    border-color: rgba(34, 197, 94, 0.2) !important;
+    background: rgba(34, 197, 94, 0.07) !important;
+}
+
+/* ── WhatsApp footer ── */
+.pm-whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 0 12px 12px;
+    padding: 10px;
+    border-radius: 11px;
+    border: 1px solid rgba(37, 211, 102, 0.2);
+    background: rgba(37, 211, 102, 0.06);
+    color: #25d366;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.pm-whatsapp:hover {
+    background: rgba(37, 211, 102, 0.12);
+    border-color: rgba(37, 211, 102, 0.35);
+}
+
+/* ── Mobile overlay click area adjustment ── */
+@media (max-width: 767px) {
+    .pm-overlay {
+        align-items: flex-end;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pm-overlay,
+    .pm-panel,
+    .pm-close,
+    .pm-dot {
+        animation: none !important;
+        transition: none !important;
+    }
+}

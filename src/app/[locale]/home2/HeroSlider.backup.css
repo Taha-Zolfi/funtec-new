@@ -1,0 +1,533 @@
+﻿/* ============================================================================
+   HERO â€” "Funtec Worlds" cinematic showcase
+   One reusable composition, seven color worlds. The stage is a true
+   full-viewport canvas (100svh so mobile browser chrome never clips it).
+   Seven animated layers stack behind the copy: a base gradient, three drifting
+   aurora blobs, a per-theme motif, a sweeping scanline, a particle constellation
+   (canvas), film grain and a vignette. The headline is free-standing (no box,
+   no frame) and unmasks word by word on a 3D rotateX; themed 3D product objects
+   (transparent PNGs) fly in on springs, drift on their own float loop and drift
+   further than the copy on pointer parallax, so the scene reads as real depth.
+   ============================================================================ */
+
+@property --hero-accent   { syntax: '<color>'; inherits: true; initial-value: #3b82f6; }
+@property --hero-accent-2 { syntax: '<color>'; inherits: true; initial-value: #ffb800; }
+@property --hero-glow     { syntax: '<color>'; inherits: true; initial-value: #3b82f6; }
+
+.hero-slider-container {
+  --hero-ink: #070a14;
+  --hero-on-accent: #ffffff;
+  --hero-gutter: clamp(20px, 5vw, 80px);
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  max-height: 1180px;
+  overflow: hidden;
+  isolation: isolate;
+  contain: paint;
+  background: var(--hero-ink);
+  color: #fff;
+  font-family: 'Yekan Bakh', system-ui, sans-serif;
+  transition: --hero-accent .7s ease, --hero-accent-2 .7s ease, --hero-glow .7s ease, background-color .7s ease;
+}
+.hero-slider-container:focus-visible { outline: 2px solid #fff; outline-offset: -8px; }
+
+/* Per-theme ink (base) + the text color that sits on the accent button */
+.hero-theme-general    { --hero-ink: #070a14; --hero-on-accent: #fff; }
+.hero-theme-lasertag   { --hero-ink: #04070e; --hero-on-accent: #04121a; }
+.hero-theme-horror     { --hero-ink: #050304; --hero-on-accent: #fff; }
+.hero-theme-lasermaze  { --hero-ink: #04100c; --hero-on-accent: #04140e; }
+.hero-theme-kids       { --hero-ink: #150c09; --hero-on-accent: #2a0a12; }
+.hero-theme-group      { --hero-ink: #130a06; --hero-on-accent: #2a1205; }
+.hero-theme-investment { --hero-ink: #05070f; --hero-on-accent: #fff; }
+
+/* --- Background world ------------------------------------------------------
+   Seven stacked layers. Everything is transform/opacity-only so the whole
+   scene stays on the compositor. */
+.hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+
+.hero-bg-base {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--hero-ink) 55%, #000) 0%, transparent 62%),
+    linear-gradient(180deg, var(--hero-ink) 0%, color-mix(in srgb, var(--hero-ink) 82%, #000) 100%);
+}
+
+/* Three slow-drifting aurora blobs give the world a living, breathing depth.
+   blur() is kept modest on purpose: a very large blur radius forces the browser
+   to rasterize a huge offscreen buffer, and mix-blend-mode would then force a
+   backdrop read every frame â€” together they are the classic hero-slider jank. */
+.hero-bg-aurora {
+  position: absolute; border-radius: 50%;
+  filter: blur(64px);
+  will-change: transform;
+}
+.hero-bg-aurora--1 {
+  width: min(54vw, 680px); aspect-ratio: 1;
+  inset-block-start: -18%; inset-inline-end: -10%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent) 62%, transparent), transparent 70%);
+  opacity: .5;
+  animation: heroAurora1 17s ease-in-out infinite;
+}
+.hero-bg-aurora--2 {
+  width: min(50vw, 620px); aspect-ratio: 1;
+  inset-block-end: -20%; inset-inline-start: -12%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-accent-2) 52%, transparent), transparent 70%);
+  opacity: .42;
+  animation: heroAurora2 21s ease-in-out infinite;
+}
+.hero-bg-aurora--3 {
+  width: min(42vw, 520px); aspect-ratio: 1;
+  inset-block-start: 38%; inset-inline-start: 42%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-glow) 40%, transparent), transparent 72%);
+  opacity: .3;
+  animation: heroAurora3 25s ease-in-out infinite;
+}
+@keyframes heroAurora1 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  33%      { transform: translate3d(-4%, 6%, 0) scale(1.12); }
+  66%      { transform: translate3d(3%, -3%, 0) scale(.94); }
+}
+@keyframes heroAurora2 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(6%, -7%, 0) scale(1.16); }
+}
+@keyframes heroAurora3 {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: .3; }
+  50%      { transform: translate3d(-8%, 5%, 0) scale(1.2); opacity: .48; }
+}
+
+/* A single slow scanline sweep keeps large flat areas from feeling static. */
+.hero-bg-scan {
+  position: absolute; inset-block: 0; inset-inline-start: -30%; width: 60%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .045), transparent);
+  will-change: transform;
+  animation: heroScan 11s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+@keyframes heroScan {
+  0%   { transform: translate3d(-40%, 0, 0) skewX(-12deg); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translate3d(240%, 0, 0) skewX(-12deg); opacity: 0; }
+}
+
+/* Pointer-reactive particle constellation, tinted to the theme. */
+.hero-particles {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: .85; pointer-events: none;
+}
+
+.hero-bg-grain {
+  position: absolute; inset: -14%; opacity: .16; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1.6px);
+  background-size: 3px 3px;
+  will-change: transform;
+  animation: heroGrain 5s steps(6) infinite;
+}
+@keyframes heroGrain {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(3px, -2px, 0); }
+  40%  { transform: translate3d(-2px, 3px, 0); }
+  60%  { transform: translate3d(-4px, -3px, 0); }
+  80%  { transform: translate3d(4px, 2px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* Vignette + top scrim (the fixed navbar sits over the stage). */
+.hero-bg-vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, .55) 0%, transparent 22%),
+    radial-gradient(120% 88% at 50% 50%, transparent 42%, rgba(0, 0, 0, .62) 100%);
+}
+
+/* Oversized on purpose: the motif animates with transform (compositor-only)
+   rather than background-position, which would repaint the full layer each frame. */
+.hero-bg-motif {
+  position: absolute; inset: -8%; background-repeat: no-repeat;
+  will-change: transform;
+}
+
+/* general â€” fine dot grid tucked into the top corner (classic, on-brand) */
+.hero-theme-general .hero-bg-motif {
+  opacity: .4;
+  background-image: radial-gradient(color-mix(in srgb, var(--hero-accent) 42%, transparent) 1px, transparent 1.7px);
+  background-size: 26px 26px;
+  -webkit-mask: radial-gradient(circle at 88% 12%, #000, transparent 54%);
+  mask: radial-gradient(circle at 88% 12%, #000, transparent 54%);
+  animation: heroDrift 32s ease-in-out infinite alternate;
+}
+/* lasertag â€” angular laser streaks raking one corner */
+.hero-theme-lasertag .hero-bg-motif {
+  opacity: .5;
+  background-image: repeating-linear-gradient(56deg, transparent 0 21px,
+    color-mix(in srgb, var(--hero-accent) 30%, transparent) 21px 22.5px);
+  -webkit-mask: radial-gradient(circle at 90% 86%, #000, transparent 60%);
+  mask: radial-gradient(circle at 90% 86%, #000, transparent 60%);
+  animation: heroDrift 24s ease-in-out infinite alternate;
+}
+/* horror â€” low crimson fog rising from the floor, nothing else */
+.hero-theme-horror .hero-bg-motif {
+  opacity: .7;
+  background: linear-gradient(0deg, color-mix(in srgb, var(--hero-accent) 22%, transparent), transparent 42%);
+  animation: heroFog 9s ease-in-out infinite;
+}
+@keyframes heroFog {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleY(1); opacity: .7; }
+  50%      { transform: translate3d(0, -2%, 0) scaleY(1.18); opacity: .95; }
+}
+/* lasermaze â€” right-angle grid paths, neon, cornered */
+.hero-theme-lasermaze .hero-bg-motif {
+  opacity: .32;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--hero-accent) 34%, transparent) 27px 28px),
+    repeating-linear-gradient(90deg, transparent 0 27px, color-mix(in srgb, var(--hero-accent) 34%, transparent) 27px 28px);
+  -webkit-mask: radial-gradient(circle at 12% 86%, #000, transparent 56%);
+  mask: radial-gradient(circle at 12% 86%, #000, transparent 56%);
+  animation: heroPulse 4.2s ease-in-out infinite;
+}
+@keyframes heroPulse { 0%, 100% { opacity: .18; } 50% { opacity: .45; } }
+
+/* kids â€” big soft playful dots */
+.hero-theme-kids .hero-bg-motif {
+  opacity: .3;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--hero-accent-2) 60%, transparent) 6px, transparent 7px);
+  background-size: 62px 62px;
+  -webkit-mask: radial-gradient(circle at 90% 14%, #000, transparent 58%);
+  mask: radial-gradient(circle at 90% 14%, #000, transparent 58%);
+  animation: heroBob 14s ease-in-out infinite;
+}
+/* group â€” directional chevrons, energetic */
+.hero-theme-group .hero-bg-motif {
+  opacity: .32;
+  background-image: repeating-linear-gradient(135deg, transparent 0 20px,
+    color-mix(in srgb, var(--hero-accent) 32%, transparent) 20px 24px, transparent 24px 44px);
+  -webkit-mask: radial-gradient(circle at 88% 84%, #000, transparent 60%);
+  mask: radial-gradient(circle at 88% 84%, #000, transparent 60%);
+  animation: heroSweep 9s ease-in-out infinite alternate;
+}
+/* investment â€” large industrial grid, big-scale feel */
+.hero-theme-investment .hero-bg-motif {
+  opacity: .28;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 52px, color-mix(in srgb, var(--hero-accent-2) 30%, transparent) 52px 53px),
+    repeating-linear-gradient(90deg, transparent 0 52px, color-mix(in srgb, var(--hero-accent-2) 30%, transparent) 52px 53px);
+  -webkit-mask: linear-gradient(215deg, #000, transparent 62%);
+  mask: linear-gradient(215deg, #000, transparent 62%);
+  animation: heroDrift 40s ease-in-out infinite alternate;
+}
+
+/* Transform-only loops â€” background-position animation repaints the whole
+   masked layer every frame and is the single biggest source of hero jank. */
+@keyframes heroDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(0, -34px, 0); }
+}
+@keyframes heroBob {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50%      { transform: translate3d(-2%, 2%, 0) scale(1.06); }
+}
+@keyframes heroSweep {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-34px, 0, 0); }
+}
+
+/* --- Stage ----------------------------------------------------------------- */
+.hero-stage {
+  position: absolute; inset: 0; z-index: 2;
+  display: grid; place-items: center;
+  padding: clamp(96px, 13vh, 150px) var(--hero-gutter) clamp(120px, 16vh, 170px);
+}
+.hero-layer { position: absolute; inset: 0; display: grid; place-items: center; }
+
+/* --- Floating 3D objects (transparent PNGs, no card, no frame) -------------
+   Each object lives in a fixed slot (aâ€“d) around the copy. The <figure> is a
+   framer-motion node (spring entrance + pointer parallax), the inner .hero-obj-fx
+   runs the endless float loop, and three detail layers sell the 3D read: a slow
+   orbiting ring, a soft theme-tinted glow and a reflective floor pool under it. */
+.hero-objects { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hero-obj {
+  position: absolute; width: var(--s, 280px); height: var(--s, 280px); margin: 0;
+}
+.hero-obj-fx { position: absolute; inset: 0; animation: heroFloat calc(7s + var(--i, 0) * 1.2s) ease-in-out infinite; }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-18px) rotate(2deg); }
+}
+/* The idle tilt lives on its own node so it never fights framer-motion's
+   parallax transform on the parent <figure>. */
+.hero-obj-tilt { position: absolute; inset: 0; transform: rotate(var(--rot, 0deg)); }
+.hero-obj-orbit {
+  position: absolute; inset: 4%; border-radius: 50%; z-index: 0;
+  border: 1px solid color-mix(in srgb, var(--hero-glow) 40%, transparent);
+  border-inline-start-color: transparent; border-block-end-color: transparent;
+  animation: heroOrbit 9s linear infinite;
+}
+@keyframes heroOrbit { to { transform: rotate(360deg); } }
+.hero-obj-glow {
+  position: absolute; inset: 10%; border-radius: 50%; z-index: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--hero-glow) 58%, transparent), transparent 66%);
+  filter: blur(26px); opacity: .6;
+  animation: heroGlow 4.5s ease-in-out infinite;
+}
+@keyframes heroGlow { 0%, 100% { opacity: .4; } 50% { opacity: .75; } }
+.hero-obj-floor {
+  position: absolute; inset-inline: 14%; inset-block-end: -6%; height: 18%;
+  border-radius: 50%; z-index: 0;
+  background: radial-gradient(ellipse at center,
+    color-mix(in srgb, var(--hero-glow) 34%, transparent), transparent 70%);
+  filter: blur(12px);
+  animation: heroFloor 4.5s ease-in-out infinite;
+}
+@keyframes heroFloor { 0%, 100% { opacity: .3; transform: scaleX(.85); } 50% { opacity: .6; transform: scaleX(1.05); } }
+.hero-obj-img {
+  object-fit: contain; z-index: 1;
+  filter: drop-shadow(0 30px 38px rgba(0, 0, 0, .6)) drop-shadow(0 6px 14px rgba(0, 0, 0, .35));
+}
+
+/* Desktop slot geometry â€” varied size, rotation and depth (corners only, so
+   the center stays clear for the headline) */
+.hero-obj--a { --s: 280px; --rot: -8deg; inset-block-start: 7%;  inset-inline-start: 2%; }
+.hero-obj--b { --s: 300px; --rot:  7deg; inset-block-start: 9%;  inset-inline-end: 2.5%; }
+.hero-obj--c { --s: 280px; --rot:  6deg; inset-block-end: 7%;    inset-inline-start: 3%; }
+.hero-obj--d { --s: 250px; --rot: -6deg; inset-block-end: 8%;    inset-inline-end: 2%; }
+
+/* --- Central copy â€” free-standing, NO box, NO frame -----------------------
+   Legibility comes from the dark ink base, a soft theme-tinted aura behind
+   the headline and layered text-shadows â€” never a panel or border. */
+.hero-content {
+  position: relative; z-index: 3; width: min(1060px, 100%);
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 0 clamp(8px, 3vw, 28px);
+}
+.hero-content-aura {
+  position: absolute; z-index: -1; inset-block-start: 42%; inset-inline-start: 50%;
+  width: min(700px, 100%); aspect-ratio: 1.6; transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse at center,
+    color-mix(in srgb, var(--hero-glow) 26%, transparent), transparent 68%);
+  filter: blur(40px); opacity: .8; pointer-events: none;
+  will-change: transform, opacity;
+  animation: heroAura 7s ease-in-out infinite;
+}
+@keyframes heroAura {
+  0%, 100% { opacity: .55; transform: translate(-50%, -50%) scale(1); }
+  50%      { opacity: .9;  transform: translate(-50%, -50%) scale(1.09); }
+}
+
+.hero-title {
+  margin: 0; color: #fff; font-weight: 900; line-height: 1.12;
+  font-size: clamp(2.5rem, 6vw, 5.4rem);
+}
+.hero-title-mask {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 0 .26em;
+}
+/* Persian/Arabic descenders (ی ج ن ک) drop well below the baseline, so the clip
+   box is padded out and pulled back with a negative margin: the glyphs get room
+   to breathe while line spacing stays at 1.12em.
+   perspective sits here — it only ever applies to direct children, so it must
+   live on the slot that wraps the rotating word, not on the mask above it. */
+.hero-title-slot {
+  display: inline-block; overflow: hidden;
+  padding-block: .2em; margin-block: -.2em;
+  perspective: 620px;
+}
+.hero-title-word {
+  display: inline-block; will-change: transform, opacity;
+  background: linear-gradient(180deg, #fff 42%, color-mix(in srgb, var(--hero-accent) 26%, #fff) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.hero-subtitle {
+  margin: clamp(16px, 2.4vh, 26px) auto 0; max-width: min(660px, 94%);
+  color: rgba(255, 255, 255, .9); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.8;
+  text-wrap: pretty; text-shadow: 0 1px 14px rgba(0, 0, 0, .6);
+}
+
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: clamp(26px, 3.6vh, 42px); }
+.hero-btn-wrap { will-change: transform; }
+.hero-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: 58px; padding: 16px 36px; border: 1.5px solid transparent; border-radius: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer;
+  transition: transform .2s cubic-bezier(.16, 1, .3, 1), background-color .2s ease,
+              border-color .2s ease, box-shadow .35s ease, filter .2s ease;
+}
+.hero-btn-label { position: relative; z-index: 2; }
+/* Light sweep that travels across the button on hover. */
+.hero-btn-shine {
+  position: absolute; inset: -40% -10%; z-index: 1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .55) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform .75s cubic-bezier(.16, 1, .3, 1);
+}
+.hero-btn:hover .hero-btn-shine { transform: translateX(120%); }
+.hero-btn-primary {
+  background: var(--hero-accent); color: var(--hero-on-accent);
+  box-shadow: 0 14px 34px -12px color-mix(in srgb, var(--hero-accent) 85%, transparent);
+}
+.hero-btn-primary:hover {
+  transform: translateY(-3px) scale(1.02); filter: brightness(1.08);
+  box-shadow: 0 20px 46px -12px color-mix(in srgb, var(--hero-accent) 95%, transparent);
+}
+.hero-btn-secondary {
+  background: rgba(255, 255, 255, .06); color: #fff; border-color: rgba(255, 255, 255, .5);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.hero-btn-secondary:hover {
+  transform: translateY(-3px) scale(1.02);
+  background: rgba(255, 255, 255, .14); border-color: #fff;
+  box-shadow: 0 18px 40px -18px rgba(255, 255, 255, .5);
+}
+.hero-btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+/* --- Progress rail (right/left edge) â€” the cinematic "chapter" indicator --- */
+.hero-rail {
+  position: absolute; z-index: 4; inset-block: 22% 22%;
+  inset-inline-end: clamp(14px, 2.4vw, 34px); width: 2px;
+  background: rgba(255, 255, 255, .12); border-radius: 2px; overflow: hidden;
+}
+.hero-rail-fill {
+  display: block; width: 100%; height: 100%; transform-origin: top;
+  background: linear-gradient(180deg, var(--hero-accent), var(--hero-accent-2));
+  box-shadow: 0 0 14px color-mix(in srgb, var(--hero-accent) 80%, transparent);
+}
+
+/* --- Slide counter --------------------------------------------------------- */
+.hero-counter {
+  position: absolute; z-index: 4;
+  inset-block-end: clamp(26px, 4.4vh, 44px); inset-inline-start: clamp(20px, 5vw, 80px);
+  display: flex; align-items: center; gap: 10px; direction: ltr;
+  font-family: 'Yekan Bakh', system-ui, sans-serif; font-weight: 800;
+  letter-spacing: .06em; font-variant-numeric: tabular-nums;
+}
+.hero-counter-now { font-size: 26px; color: #fff; text-shadow: 0 2px 18px rgba(0, 0, 0, .7); }
+.hero-counter-rule { width: 34px; height: 1px; background: rgba(255, 255, 255, .3); }
+.hero-counter-all { font-size: 14px; color: rgba(255, 255, 255, .5); }
+
+/* --- Scroll cue ------------------------------------------------------------ */
+.hero-scroll {
+  position: absolute; z-index: 4;
+  inset-inline-start: clamp(20px, 5vw, 80px); inset-block-start: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  writing-mode: vertical-rl; color: rgba(255, 255, 255, .5);
+  font-size: 11px; font-weight: 700; letter-spacing: .32em; text-transform: uppercase;
+}
+.hero-scroll-rail {
+  position: relative; display: block; width: 1px; height: 64px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .3), transparent);
+  overflow: hidden;
+}
+.hero-scroll-dot {
+  position: absolute; inset-inline-start: -1px; width: 3px; height: 12px; border-radius: 2px;
+  background: var(--hero-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hero-accent) 90%, transparent);
+}
+
+/* --- Controls â€” one minimal pagination, centered at the bottom -------------
+   No play/pause, no prev/next. Inactive slides are small dots; the active one
+   stretches into a bar that fills with the accent as autoplay progresses. */
+.hero-nav {
+  position: absolute; z-index: 4; inset-inline: 0; inset-block-end: clamp(24px, 4vh, 40px);
+  display: flex; align-items: center; justify-content: center; gap: 12px; direction: ltr;
+}
+.hero-dot {
+  width: 12px; height: 14px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  display: inline-grid; place-items: center; transition: width .3s cubic-bezier(.22, 1, .36, 1);
+}
+.hero-dot i {
+  display: block; width: 9px; height: 9px; border-radius: 50%;
+  background: rgba(255, 255, 255, .32);
+  transition: all .3s cubic-bezier(.22, 1, .36, 1);
+}
+.hero-dot:hover i { background: rgba(255, 255, 255, .65); transform: scale(1.25); }
+.hero-dot.active { width: 52px; }
+.hero-dot.active i {
+  width: 52px; height: 5px; border-radius: 3px;
+  background: rgba(255, 255, 255, .26); position: relative; overflow: hidden;
+}
+.hero-dot.active i::after {
+  content: ''; position: absolute; inset: 0; width: 0; border-radius: 3px;
+  background: var(--hero-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--hero-accent) 90%, transparent);
+  animation: hero-progress 6s linear forwards;
+}
+.hero-slider-container.is-paused .hero-dot.active i::after { animation-play-state: paused; }
+@keyframes hero-progress { to { width: 100%; } }
+.hero-dot:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 6px; }
+
+/* --- Empty state ----------------------------------------------------------- */
+.hero-slider-empty {
+  height: 100vh; height: 100svh; min-height: 560px; display: grid; place-items: center;
+  padding: 32px; text-align: center; background: #070a14; color: #fff;
+  font-family: 'Yekan Bakh', system-ui, sans-serif;
+}
+.hero-slider-empty p { margin: 0 0 8px; font-size: 26px; font-weight: 800; }
+.hero-slider-empty span { color: rgba(255, 255, 255, .58); }
+
+/* --- Responsive ------------------------------------------------------------ */
+@media (max-width: 1280px) {
+  .hero-obj--a { --s: 232px; } .hero-obj--b { --s: 250px; }
+  .hero-obj--c { --s: 226px; } .hero-obj--d { --s: 196px; }
+}
+@media (max-width: 1024px) {
+  .hero-obj--a { --s: 176px; inset-block-start: 5%; inset-inline-start: 0; }
+  .hero-obj--b { --s: 190px; inset-inline-end: 0; }
+  .hero-obj--c { --s: 170px; inset-inline-start: 0; }
+  .hero-obj--d { --s: 152px; inset-inline-end: 0; }
+  .hero-scroll { display: none; }
+  .hero-counter { inset-block-end: 18px; }
+}
+
+/* Mobile is intentionally re-composed, not scaled down: only two objects peek
+   in from the top corners so the big headline owns the center with clean
+   negative space, and the pagination stays centered at the bottom. */
+@media (max-width: 768px) {
+  .hero-slider-container { min-height: 640px; max-height: none; }
+  .hero-stage { padding: 104px var(--hero-gutter) 132px; }
+  .hero-obj--c, .hero-obj--d { display: none; }
+  .hero-obj--a { --s: 122px; --rot: -8deg; inset-block-start: 58px; inset-inline-start: -8px; }
+  .hero-obj--b { --s: 122px; --rot:  8deg; inset-block-start: 72px; inset-inline-end: -8px; }
+  .hero-title { font-size: clamp(2.05rem, 8.6vw, 3.1rem); }
+  .hero-subtitle { font-size: 1rem; line-height: 1.75; }
+  .hero-buttons { margin-top: 26px; width: 100%; }
+  .hero-btn-wrap { flex: 1 1 100%; }
+  .hero-nav { inset-block-end: 26px; gap: 10px; }
+  .hero-rail { inset-block: 30% 30%; inset-inline-end: 8px; }
+  .hero-counter { display: none; }
+  .hero-bg-grain { display: none; }
+}
+@media (max-width: 480px) {
+  .hero-obj--a, .hero-obj--b { --s: 98px; }
+  .hero-title { font-size: clamp(1.85rem, 9.2vw, 2.5rem); }
+  .hero-btn { padding: 14px 26px; font-size: 15px; }
+}
+
+/* Short landscape viewports â€” keep the copy fully readable, drop the floor pools. */
+@media (max-height: 620px) and (min-width: 769px) {
+  .hero-slider-container { min-height: 520px; }
+  .hero-obj--a, .hero-obj--b { --s: 168px; }
+  .hero-obj--c, .hero-obj--d { --s: 150px; }
+  .hero-obj-orbit, .hero-obj-floor { display: none; }
+  .hero-title { font-size: clamp(2rem, 4.4vw, 3.2rem); }
+  .hero-subtitle { display: none; }
+}
+
+/* --- Reduced motion: hold everything in its final, legible state ----------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider-container { transition: none; }
+  .hero-bg-aurora, .hero-bg-scan, .hero-bg-grain, .hero-bg-motif,
+  .hero-obj-fx, .hero-obj-orbit, .hero-obj-glow, .hero-obj-floor, .hero-content-aura,
+  .hero-btn, .hero-btn-shine, .hero-dot, .hero-dot i, .hero-dot.active i::after {
+    animation: none !important; transition: none !important;
+  }
+  .hero-obj { opacity: 1; }
+  .hero-obj-fx { transform: none; }
+  .hero-btn-shine { display: none; }
+  .hero-dot.active i::after { width: 100%; }
+  .hero-particles { display: none; }
+}

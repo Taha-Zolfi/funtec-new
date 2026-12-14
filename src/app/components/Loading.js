@@ -5,7 +5,7 @@ import './Loading.css';
 
 // ===== تغییر ۱: پراپ forwardedRef را دریافت می‌کنیم =====
 const Loading = ({ forwardedRef }) => {
-  const text = "فان تک | بی نقص شدن یک سفر بی پایان است";
+
 
   return (
     // ===== تغییر ۲: ref را به div اصلی متصل می‌کنیم =====
@@ -27,8 +27,7 @@ const Loading = ({ forwardedRef }) => {
             priority
           />
         </div>
-        
-        <h1 className="loading-text">{text}</h1>
+
       </div>
     </div>
   );

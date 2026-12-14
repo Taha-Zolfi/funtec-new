@@ -1,31 +1,64 @@
 import { NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
+import { getWritableDb } from '../../../../lib/db';
+import * as jose from 'jose'; // <-- کتابخانه جدید و سازگار
 
 export async function POST(request) {
+  let db;
   try {
     const { phone, code } = await request.json();
-    if (!phone || !code) return NextResponse.json({ error: 'missing' }, { status: 400 });
+    
+    if (!phone || !code) {
+      return NextResponse.json({ error: 'شماره تلفن و کد تایید الزامی است.' }, { status: 400 });
+    }
+    
+    db = await getWritableDb();
 
-    const db = await getDb();
-  await db.exec(`CREATE TABLE IF NOT EXISTS login_codes ( id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL, code TEXT NOT NULL, expires_at DATETIME NOT NULL )`);
-    const row = await db.get('SELECT code, expires_at FROM login_codes WHERE phone = ?', [phone]);
-    if (!row) return NextResponse.json({ error: 'no-code' }, { status: 400 });
+    // اعتبارسنجی کد - PostgreSQL placeholders
+    const storedEntry = await db.get('SELECT * FROM login_codes WHERE phone = $1 AND code = $2', [phone, code]);
+    if (!storedEntry || new Date() > new Date(storedEntry.expires_at)) {
+      return NextResponse.json({ error: 'کد نامعتبر یا منقضی شده است.' }, { status: 400 });
+    }
+    
+    const user = await db.get('SELECT id FROM allowed_logins WHERE phone = $1', [phone]);
+    if (!user) {
+      return NextResponse.json({ error: 'کاربر مجاز یافت نشد.' }, { status: 403 });
+    }
+    
+    // حذف کد استفاده شده
+    await db.run('DELETE FROM login_codes WHERE phone = $1', [phone]);
+    
+    // ساخت توکن JWT
+    const payload = { userId: user.id };
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      throw new Error('JWT_SECRET تعریف نشده است.');
+    }
+    
+    const secretKey = new TextEncoder().encode(secret);
 
-    const now = new Date();
-    if (new Date(row.expires_at) < now) return NextResponse.json({ error: 'expired' }, { status: 400 });
-    if (row.code !== String(code)) return NextResponse.json({ error: 'invalid' }, { status: 400 });
+    const token = await new jose.SignJWT(payload)
+      .setProtectedHeader({ alg: 'HS256' })
+      .setIssuedAt()
+      .setExpirationTime('7d')
+      .sign(secretKey);
 
-    // success: set cookie indicating authenticated phone
-    const res = NextResponse.json({ ok: true });
-    // cookie valid for 24 hours
-    res.cookies.set('auth_phone', phone, { httpOnly: true, path: '/', maxAge: 24 * 60 * 60 });
+    // ارسال توکن در کوکی
+    const response = NextResponse.json({ success: true, message: 'ورود با موفقیت انجام شد' });
+    response.cookies.set('session_token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'strict',
+      path: '/',
+      maxAge: 7 * 24 * 60 * 60,
+    });
+    return response;
 
-    // remove used code
-    await db.run('DELETE FROM login_codes WHERE phone = ?', [phone]);
-
-    return res;
-  } catch (error) {
-    console.error('Error in verify-code:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (err) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error("Error in /verify-code:", err);
+    }
+    return NextResponse.json({ error: 'خطای سرور' }, { status: 500 });
+  } finally {
+    if (db) await db.close();
   }
 }

@@ -13,26 +13,28 @@ const AboutClient = dynamic(() => import("./AboutClient"), {
 });
 
 export default function AboutPage() {
-  const { t } = useTranslation('about');
+  const { t, i18n } = useTranslation('about');
+  const locale = i18n.language;
 
-  // Fetch and structure all the data from the 'about.json' namespace.
-  // The { returnObjects: true } option is essential for fetching arrays and objects.
+  // Fetch all data in one object to pass to the client component
   const pageData = {
-    hero: t('hero', { returnObjects: true }),
-    statData: t('statData', { returnObjects: true }),
-    vision: t('vision', { returnObjects: true }),
-    mission: t('mission', { returnObjects: true }),
-    whyChooseUs: t('whyChooseUs', { returnObjects: true }),
-    features: t('features', { returnObjects: true }),
-    values: t('values', { returnObjects: true }),
-    valuesData: t('valuesData', { returnObjects: true }),
-    process: t('process', { returnObjects: true }),
-    team: t('team', { returnObjects: true }),
-    timeline: t('timeline', { returnObjects: true }),
-    cta: t('cta', { returnObjects: true }),
-    ctaFeatures: t('ctaFeatures', { returnObjects: true }),
+    hero: t('hero', { returnObjects: true }) || {},
+    statData: t('statData', { returnObjects: true }) || [],
+    vision: t('vision', { returnObjects: true }) || {},
+    mission: t('mission', { returnObjects: true }) || {},
+    features: t('features', { returnObjects: true }) || [],
+    values: t('values', { returnObjects: true }) || {},
+    valuesData: t('valuesData', { returnObjects: true }) || [],
+    process: t('process', { returnObjects: true }) || {},
+    team: t('team', { returnObjects: true }) || {},
+    timeline: t('timeline', { returnObjects: true }) || {},
+    cta: t('cta', { returnObjects: true }) || {},
+    ctaFeatures: t('ctaFeatures', { returnObjects: true }) || [],
+    productsSection: t('productsSection', { returnObjects: true }) || {},
+    whyChooseUs: t('whyChooseUs', { returnObjects: true }) || {},
   };
 
-  // Pass the single, organized data object to the client component.
-  return <AboutClient data={pageData} />;
+  return (
+    <AboutClient data={pageData} locale={locale} />
+  );
 }

@@ -1,355 +1,385 @@
 "use client"
 
-import { useState, useEffect, memo, useRef } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import {
-  Award, Shield, Palette, Heart, Users, Check, Sparkles, Cpu,
-  Search, Drafting, Cog, Construction, Wrench, // Icons for Process
-  Phone, Mail, CheckCircle
+  Award,
+  Shield,
+  Palette,
+  Heart,
+  Users,
+  Sparkles,
+  Cpu,
+  Search,
+  Cog,
+  Construction,
+  Wrench,
+  CheckCircle,
+  Phone,
+  Mail
 } from "lucide-react"
 import { api } from "@/lib/api"
+import "./About.css"
 
-// --- Icon Mapping ---
 const iconMap = {
-  Shield, Palette, Heart, Users, Sparkles, Award, Cpu, Check,
-  Search, Drafting, Cog, Construction, Wrench,
-};
-
-// --- Custom Hook for Scroll Animations ---
-const useAnimateOnScroll = (options = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }) => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        if (ref.current) {
-          observer.unobserve(ref.current);
-        }
-      }
-    }, options);
-
-    const currentRef = ref.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
-
-    return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
-    };
-  }, [options]);
-
-  return [ref, isVisible];
-};
-
-// --- Reusable Animated Section Wrapper ---
-const SectionWrapper = ({ children, id }) => {
-    const [ref, isVisible] = useAnimateOnScroll();
-    return (
-        <div ref={ref} id={id} className={`about-fade-in ${isVisible ? "about-animate" : ""}`}>
-            {children}
-        </div>
-    );
+  Shield,
+  Palette,
+  Heart,
+  Users,
+  Sparkles,
+  Award,
+  Cpu,
+  Search,
+  Cog,
+  Construction,
+  Wrench
 }
 
-// --- Memoized Card Components ---
+const useAnimateOnScroll = (options = { threshold: 0.15, rootMargin: "0px 0px -80px 0px" }) => {
+  const [isVisible, setIsVisible] = useState(true)
+  const ref = useRef(null)
 
-const StatCard = memo(({ stat, index, isVisible }) => {
-  const [displayValue, setDisplayValue] = useState(0);
-  useEffect(() => {
-    if (!isVisible) return;
-    let startTime;
-    const duration = 2500;
-    const targetValue = stat.value;
-    const animate = (timestamp) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const easeOutQuint = (t) => 1 - Math.pow(1 - t, 5);
-      setDisplayValue(Math.floor(targetValue * easeOutQuint(progress)));
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-    const timeoutId = setTimeout(() => requestAnimationFrame(animate), index * 150);
-    return () => clearTimeout(timeoutId);
-  }, [isVisible, stat.value, index]);
+  return [ref, isVisible]
+}
+
+const SectionWrapper = ({ id, children }) => {
+  const [ref, isVisible] = useAnimateOnScroll()
+  return (
+    <section ref={ref} id={id} className={`about-section ${isVisible ? "is-visible" : ""}`}>
+      {children}
+    </section>
+  )
+}
+
+const StatCard = ({ stat, isVisible }) => (
+  <div className={`about-stat ${isVisible ? "is-visible" : ""}`}>
+    <span className="about-stat-number">{stat.value}+</span>
+    <span className="about-stat-label">{stat.label}</span>
+  </div>
+)
+
+const TimelineItem = ({ milestone, index, locale }) => {
+  const [ref, isVisible] = useAnimateOnScroll({ threshold: 0.2 })
+
+  const link = milestone.target_link
+  const localizedLink = link && link.startsWith("/") ? `/${locale}${link}` : link
+
+  const CardContent = (
+    <>
+      <div className="timeline-image">
+        <Image
+          src={milestone.image_url || "/about/timeline-placeholder.png"}
+          alt={milestone.title}
+          width={520}
+          height={360}
+        />
+      </div>
+      <div className="timeline-content">
+        <h3>{milestone.title}</h3>
+        <p>{milestone.description}</p>
+      </div>
+    </>
+  )
 
   return (
-    <div className="about-stat">
-      <span className="about-stat-number">{displayValue}+</span>
-      <span className="about-stat-label">{stat.label}</span>
+    <div ref={ref} className={`timeline-item ${isVisible ? "is-visible" : ""}`} style={{ "--delay": `${index * 0.08}s` }}>
+      {localizedLink ? (
+        link.startsWith("/") ? (
+          <Link href={localizedLink} className="timeline-card">
+            {CardContent}
+          </Link>
+        ) : (
+          <a href={localizedLink} target="_blank" rel="noopener noreferrer" className="timeline-card">
+            {CardContent}
+          </a>
+        )
+      ) : (
+        <div className="timeline-card">{CardContent}</div>
+      )}
     </div>
-  );
-});
-StatCard.displayName = "StatCard";
+  )
+}
 
-// ... other card components remain the same ...
-const FeatureCard = memo(({ feature }) => {
-    const Icon = iconMap[feature.icon];
-    return (
-      <div className="about-feature-card" style={{ "--feature-color": feature.color }}>
-        <div className="about-feature-icon">{Icon && <Icon size={30} />}</div>
-        <div>
-          <h3 className="about-feature-title">{feature.title}</h3>
-          <p className="about-feature-description">{feature.description}</p>
-        </div>
-      </div>
-    );
-  });
-FeatureCard.displayName = "FeatureCard";
-
-const ProcessCard = memo(({ step }) => {
-    const Icon = iconMap[step.icon];
-    return (
-      <div className="process-card">
-        <div className="process-card-icon">{Icon && <Icon size={32} />}</div>
-        <h3 className="process-card-title">{step.title}</h3>
-        <p className="process-card-description">{step.description}</p>
-      </div>
-    );
-});
-ProcessCard.displayName = "ProcessCard";
-  
-const TeamCard = memo(({ member }) => (
-    <div className="about-team-card">
-        <div className="team-card-image-wrapper">
-        <Image src={member.image || "/team/placeholder.jpg"} alt={member.name} width={400} height={400} className="team-card-image" />
-        </div>
-        <div className="team-card-content">
-        <h3 className="team-card-name">{member.name}</h3>
-        <p className="team-card-role">{member.role}</p>
-        <p className="team-card-bio">{member.bio}</p>
-        </div>
-    </div>
-));
-TeamCard.displayName = "TeamCard";
-  
-const TimelineItem = memo(({ milestone }) => {
-    const linkProps = milestone.target_link
-        ? { href: milestone.target_link, target: "_blank", rel: "noopener noreferrer" }
-        : { href: "#timeline" };
-    return (
-        <div className="timeline-item">
-        <a {...linkProps} className="timeline-card-link">
-            <div className="timeline-card">
-            <Image
-                src={milestone.image_url || "/placeholder.svg"}
-                alt={milestone.title}
-                width={500}
-                height={300}
-                className="timeline-image"
-            />
-            <div className="timeline-content">
-                <h3 className="timeline-title">{milestone.title}</h3>
-                <p className="timeline-description">{milestone.description}</p>
-            </div>
-            </div>
-        </a>
-        <div className="timeline-connector"></div>
-        </div>
-    );
-});
-TimelineItem.displayName = "TimelineItem";
-
-// --- Section Specific Components defined within this file ---
-
-const TimelineSectionContent = () => {
-    const [timelineItems, setTimelineItems] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-  
-    useEffect(() => {
-      const fetchTimeline = async () => {
-        try {
-          const items = await api.getTimelineItems();
-          setTimelineItems(items);
-        } catch (error) {
-          console.error("Failed to load timeline items:", error);
-          setTimelineItems([]);
-        } finally {
-          setIsLoading(false);
-        }
-      };
-      fetchTimeline();
-    }, []);
-  
-    if(isLoading) return <TimelineSkeleton />;
-  
-    return (
-      <div className="about-timeline-container">
-        <div className="about-timeline-line"></div>
-        {timelineItems.map((item) => (
-          <TimelineItem key={item.id} milestone={item} />
-        ))}
-      </div>
-    );
-};
-
-const TimelineSkeleton = () => (
-    <div className="about-timeline-container" style={{ opacity: 0.5, pointerEvents: 'none' }}>
-        <div className="about-timeline-line"></div>
-        {[...Array(2)].map((_, i) => (
-             <div key={i} className="timeline-item" style={{ animation: 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite' }}>
-                <div className="timeline-card">
-                   <div style={{ backgroundColor: 'rgba(255,255,255,0.1)', width: '100%', height: '180px' }}></div>
-                   <div className="timeline-content">
-                        <div style={{ backgroundColor: 'rgba(255,255,255,0.1)', height: '24px', width: '70%', borderRadius: '8px', marginBottom: '12px' }}></div>
-                        <div style={{ backgroundColor: 'rgba(255,255,255,0.1)', height: '16px', width: '90%', borderRadius: '8px' }}></div>
-                   </div>
-                </div>
-             </div>
-        ))}
-         <style jsx>{`
-            @keyframes pulse {
-                0%, 100% { opacity: 1; }
-                50% { opacity: .5; }
-            }
-        `}</style>
-    </div>
-);
-
-
-// --- MAIN CLIENT COMPONENT ---
-export default function AboutClient({ data }) {
-  const [isLoaded, setIsLoaded] = useState(false);
-  const [heroRef, isHeroVisible] = useAnimateOnScroll({threshold: 0.3}); // Animate hero sooner
+const TimelineSectionContent = ({ locale }) => {
+  const [timelineItems, setTimelineItems] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
-    const timer = setTimeout(() => setIsLoaded(true), 200);
-    return () => clearTimeout(timer);
-  }, []);
-  
-  if (!data || !data.hero) {
-    return <div className="about-loading"><div className="loading-spinner"></div></div>;
+    const fetchTimeline = async () => {
+      try {
+        const items = await api.getTimelineItems()
+        setTimelineItems(items)
+      } catch (error) {
+        console.error("Failed to load timeline items:", error)
+        setTimelineItems([])
+      } finally {
+        setIsLoading(false)
+      }
+    }
+    fetchTimeline()
+  }, [])
+
+  if (isLoading) {
+    return <div className="timeline-skeleton"></div>
   }
 
   return (
+    <div className="timeline-grid">
+      {timelineItems.map((item, index) => (
+        <TimelineItem key={item.id} milestone={item} index={index} locale={locale} />
+      ))}
+    </div>
+  )
+}
+
+export default function AboutClient({ data, locale }) {
+  const [isLoaded, setIsLoaded] = useState(false)
+  const [heroRef, heroVisible] = useAnimateOnScroll({ threshold: 0.3 })
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsLoaded(true), 150)
+    return () => clearTimeout(timer)
+  }, [])
+
+  const galleryImages = useMemo(
+    () => [
+      { src: "/about/gallery-1.png", alt: locale === "fa" ? "نمای داخلی مجموعه لیزرتگ" : "Laser tag arena interior" },
+      { src: "/about/gallery-2.png", alt: locale === "fa" ? "تجهیزات لیزرتگ حرفه‌ای" : "Laser tag equipment" },
+      { src: "/about/gallery-3.png", alt: locale === "fa" ? "طراحی دکور و نورپردازی" : "Set design and lighting" },
+      { src: "/about/gallery-4.png", alt: locale === "fa" ? "اتاق فرار و سناریو" : "Escape room scenario" },
+      { src: "/about/gallery-5.png", alt: locale === "fa" ? "نقشه مسیر بازی" : "Game flow map" },
+      { src: "/about/gallery-6.png", alt: locale === "fa" ? "تجربه گروهی" : "Team experience" }
+    ],
+    [locale]
+  )
+
+  const heroImages = {
+    main: "/about/hero-main.png",
+    device: "/about/hero-device.png",
+    team: "/about/hero-team.png"
+  }
+
+  const featureList = Array.isArray(data.features) ? data.features : []
+  const valuesList = Array.isArray(data.valuesData) ? data.valuesData : []
+  const missionPoints = Array.isArray(data.mission?.points) ? data.mission.points : []
+  const processSteps = Array.isArray(data.process?.steps) ? data.process.steps : []
+  const stats = Array.isArray(data.statData) ? data.statData : []
+  const teamMembers = Array.isArray(data.team?.members) ? data.team.members : []
+
+  return (
     <div className={`about-page ${isLoaded ? "loaded" : ""}`}>
-        <div className="about-background">
-            <div className="light-effect light-effect-1"></div>
-            <div className="light-effect light-effect-2"></div>
-            <div className="light-effect light-effect-3"></div>
-            <div className="shooting-star"></div>
-            <div className="shooting-star"></div>
-            <div className="shooting-star"></div>
-            
-            {/* Enhanced Floating Elements */}
-            <div className="floating-orb floating-orb-1"></div>
-            <div className="floating-orb floating-orb-2"></div>
-            <div className="floating-orb floating-orb-3"></div>
-            
-            {/* Modern Vector Arrows */}
-            <div className="vector-arrow vector-arrow-1" style={{'--rotation': '45deg'}}></div>
-            <div className="vector-arrow vector-arrow-2" style={{'--rotation': '-30deg'}}></div>
-            <div className="vector-arrow vector-arrow-3" style={{'--rotation': '120deg'}}></div>
-            
-            {/* Geometric Shapes */}
-            <div className="geometric-shape geometric-triangle"></div>
-            <div className="geometric-shape geometric-circle"></div>
-            <div className="geometric-shape geometric-diamond"></div>
-        </div>
-      
-        <div className="about-container">
-            {/* Hero Section */}
-            <section ref={heroRef} id="hero" className={`about-hero about-fade-in ${isHeroVisible ? "about-animate" : ""}`}>
-                <div className="about-hero-badge"><Award size={20} /><span>{data.hero.badge}</span></div>
-                <h1 className="about-hero-title">{data.hero.title}</h1>
-                <p className="about-hero-subtitle">{data.hero.subtitle}</p>
-                <div className="about-stats">
-                    {data.statData.map((stat, index) => (
-                    <StatCard key={index} stat={stat} index={index} isVisible={isHeroVisible} />
-                    ))}
+      <div className="about-background" aria-hidden="true"></div>
+
+      <div className="about-container">
+        <section ref={heroRef} className={`about-hero ${heroVisible ? "is-visible" : ""}`}>
+          <div className="about-hero-grid">
+            <div className="about-hero-copy">
+              <span className="about-badge">
+                <Award size={18} />
+                {data.hero?.badge}
+              </span>
+              <h1 className="about-hero-title">{data.hero?.title}</h1>
+              <p className="about-hero-subtitle">{data.hero?.subtitle}</p>
+              <div className="about-hero-actions">
+                <Link href={`/${locale}/products`} className="about-btn about-btn-primary">
+                  {locale === "fa" ? "مشاهده محصولات" : "View Products"}
+                </Link>
+                <Link href={`/${locale}/contact`} className="about-btn about-btn-ghost">
+                  {locale === "fa" ? "درخواست مشاوره" : "Request Consultation"}
+                </Link>
+              </div>
+              <div className="about-stats">
+                {stats.map((stat, index) => (
+                  <StatCard key={index} stat={stat} isVisible={heroVisible} />
+                ))}
+              </div>
+            </div>
+
+            <div className="about-hero-media">
+              <div className="hero-media-card hero-media-main">
+                <Image src={heroImages.main} alt={locale === "fa" ? "نمای مجموعه" : "Hero view"} width={520} height={520} />
+              </div>
+              <div className="hero-media-card hero-media-device">
+                <Image src={heroImages.device} alt={locale === "fa" ? "تجهیزات لیزرتگ" : "Laser tag device"} width={320} height={320} />
+              </div>
+              <div className="hero-media-card hero-media-team">
+                <Image src={heroImages.team} alt={locale === "fa" ? "تجربه تیمی" : "Team experience"} width={320} height={320} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <SectionWrapper id="vision">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "چشم‌انداز" : "Vision"}</span>
+            <h2>{data.vision?.title}</h2>
+            <p>{data.vision?.subtitle}</p>
+          </div>
+          <div className="story-grid">
+            <div className="story-card">
+              <h3>{locale === "fa" ? "نگاه ما به آینده" : "Our Future Lens"}</h3>
+              <p>{data.vision?.content}</p>
+            </div>
+            <div className="story-card story-card-highlight">
+              <h3>{data.mission?.title}</h3>
+              <p>{data.mission?.description}</p>
+              <ul>
+                {missionPoints.map((point, index) => (
+                  <li key={index}>
+                    <CheckCircle size={18} />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="story-media">
+              <Image src="/about/vision.png" alt={locale === "fa" ? "تصویر چشم‌انداز" : "Vision visual"} width={520} height={520} />
+            </div>
+          </div>
+        </SectionWrapper>
+
+        <SectionWrapper id="gallery">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "گالری" : "Gallery"}</span>
+            <h2>{locale === "fa" ? "فضای بازی را از نزدیک ببینید" : "Explore the space and atmosphere"}</h2>
+            <p>{locale === "fa" ? "تصاویر زیر جایگزین ایده‌آل برای نمایش تجهیزات، دکور و تجربه بازی هستند." : "Use these slots to showcase equipment, set design, and player experience."}</p>
+          </div>
+          <div className="gallery-grid">
+            {galleryImages.map((image, index) => (
+              <div className="gallery-card" key={index}>
+                <Image src={image.src} alt={image.alt} width={460} height={360} />
+              </div>
+            ))}
+          </div>
+        </SectionWrapper>
+
+        <SectionWrapper id="why-choose-us">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "مزیت‌ها" : "Why Us"}</span>
+            <h2>{data.whyChooseUs?.title}</h2>
+            <p>{data.whyChooseUs?.subtitle}</p>
+          </div>
+          <div className="feature-grid">
+            {featureList.map((feature, index) => {
+              const Icon = iconMap[feature.icon]
+              return (
+                <div className="feature-card" key={index}>
+                  <div className="feature-icon">
+                    {Icon && <Icon size={28} />}
+                  </div>
+                  <div>
+                    <h3>{feature.title}</h3>
+                    <p>{feature.description}</p>
+                  </div>
                 </div>
-            </section>
+              )
+            })}
+          </div>
+        </SectionWrapper>
 
-            {/* Other Sections Wrapped for Animation */}
-            <SectionWrapper id="vision">
-                <section className="about-section">
-                    <div className="about-section-header">
-                        <h2 className="about-section-title">{data.vision.title}</h2>
-                        <p className="about-section-subtitle">{data.vision.subtitle}</p>
-                    </div>
-                    <div className="about-vision-content"><p>{data.vision.content}</p></div>
-                </section>
-            </SectionWrapper>
-            
-            <SectionWrapper id="why-choose-us">
-                <section className="about-section">
-                    <div className="about-section-header">
-                        <h2 className="about-section-title">{data.whyChooseUs.title}</h2>
-                        <p className="about-section-subtitle">{data.whyChooseUs.subtitle}</p>
-                    </div>
-                    <div className="about-features-grid">
-                        {data.features.map((feature, index) => (
-                        <FeatureCard key={index} feature={feature} />
-                        ))}
-                    </div>
-                </section>
-            </SectionWrapper>
+        <SectionWrapper id="values">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "ارزش‌ها" : "Values"}</span>
+            <h2>{data.values?.title}</h2>
+            <p>{data.values?.subtitle}</p>
+          </div>
+          <div className="values-grid">
+            {valuesList.map((value, index) => {
+              const Icon = iconMap[value.icon]
+              return (
+                <div className="value-card" key={index}>
+                  <div className="value-icon">{Icon && <Icon size={26} />}</div>
+                  <h3>{value.title}</h3>
+                  <p>{value.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </SectionWrapper>
 
-            <SectionWrapper id="process">
-                <section className="about-process">
-                    <div className="about-section-header">
-                        <h2 className="about-section-title">{data.process.title}</h2>
-                        <p className="about-section-subtitle">{data.process.subtitle}</p>
-                    </div>
-                    <div className="about-process-container">
-                        <div className="process-connector-line"></div>
-                        <div className="about-process-horizontal-scroller">
-                        {data.process.steps.map((step, index) => (
-                            <ProcessCard key={index} step={step} />
-                        ))}
-                        </div>
-                    </div>
-                </section>
-            </SectionWrapper>
-            
-            <SectionWrapper id="team">
-                <section className="about-section">
-                    <div className="about-section-header">
-                        <h2 className="about-section-title">{data.team.title}</h2>
-                        <p className="about-section-subtitle">{data.team.subtitle}</p>
-                    </div>
-                    <div className="about-team-grid">
-                        {data.team.members.map((member, index) => (
-                        <TeamCard key={index} member={member} />
-                        ))}
-                    </div>
-                </section>
-            </SectionWrapper>
+        <SectionWrapper id="process">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "فرآیند" : "Process"}</span>
+            <h2>{data.process?.title}</h2>
+            <p>{data.process?.subtitle}</p>
+          </div>
+          <div className="process-grid">
+            {processSteps.map((step, index) => {
+              const Icon = iconMap[step.icon]
+              return (
+                <div className="process-card" key={index}>
+                  <div className="process-icon">{Icon && <Icon size={26} />}</div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              )
+            })}
+          </div>
+        </SectionWrapper>
 
-            <SectionWrapper id="timeline">
-                <section className="about-section">
-                    <div className="about-section-header">
-                        <h2 className="about-section-title">{data.timeline.title}</h2>
-                        <p className="about-section-subtitle">{data.timeline.subtitle}</p>
-                    </div>
-                    <TimelineSectionContent />
-                </section>
-            </SectionWrapper>
+        <SectionWrapper id="timeline">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "مسیر رشد" : "Timeline"}</span>
+            <h2>{data.timeline?.title}</h2>
+            <p>{data.timeline?.subtitle}</p>
+          </div>
+          <TimelineSectionContent locale={locale} />
+        </SectionWrapper>
 
-            <SectionWrapper id="cta">
-                <section className="about-section">
-                    <div className="about-cta-content">
-                        <h2 className="about-cta-title">{data.cta.title}</h2>
-                        <p className="about-cta-description">{data.cta.description}</p>
-                        <div className="about-cta-actions">
-                        <a href={`tel:${data.cta.phone_button.replace(/\D/g,'')}`} className="about-btn about-btn-primary"><Phone size={20} /><span>{data.cta.phone_button}</span></a>
-                        <a href="https://wa.me/989191771727" target="_blank" rel="noopener noreferrer" className="about-btn about-btn-secondary"><Mail size={20} /><span>{data.cta.consult_button}</span></a>
-                        </div>
-                        <div className="about-cta-features">
-                        {data.ctaFeatures.map((feature, index) => (
-                            <div key={index} className="about-cta-feature">
-                            <CheckCircle size={18} />
-                            <span>{feature}</span>
-                            </div>
-                        ))}
-                        </div>
-                    </div>
-                </section>
-            </SectionWrapper>
+        <SectionWrapper id="team">
+          <div className="section-header">
+            <span className="section-kicker">{locale === "fa" ? "تیم" : "Team"}</span>
+            <h2>{data.team?.title}</h2>
+            <p>{data.team?.subtitle}</p>
+          </div>
+          <div className="team-grid">
+            {teamMembers.map((member, index) => (
+              <div className="team-card" key={index}>
+                <div className="team-image">
+                  <Image src={member.image || "/about/team-placeholder.png"} alt={member.name} width={320} height={320} />
+                </div>
+                <div className="team-content">
+                  <h3>{member.name}</h3>
+                  <span>{member.role}</span>
+                  <p>{member.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </SectionWrapper>
 
-        </div>
+        <SectionWrapper id="cta">
+          <div className="cta-card">
+            <div className="cta-copy">
+              <span className="section-kicker">{locale === "fa" ? "شروع همکاری" : "Start Now"}</span>
+              <h2>{data.cta?.title}</h2>
+              <p>{data.cta?.description}</p>
+              <div className="cta-actions">
+                <a href={`tel:${data.cta?.phone_button?.replace(/\D/g, "")}`} className="about-btn about-btn-primary">
+                  <Phone size={18} />
+                  {data.cta?.phone_button}
+                </a>
+                <a href="https://wa.me/989191771727" target="_blank" rel="noopener noreferrer" className="about-btn about-btn-ghost">
+                  <Mail size={18} />
+                  {data.cta?.consult_button}
+                </a>
+              </div>
+              <div className="cta-features">
+                {(data.ctaFeatures || []).map((feature, index) => (
+                  <div className="cta-feature" key={index}>
+                    <CheckCircle size={16} />
+                    <span>{feature}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div className="cta-media">
+              <Image src="/about/cta-visual.png" alt={locale === "fa" ? "نماد همکاری" : "Collaboration"} width={420} height={420} />
+            </div>
+          </div>
+        </SectionWrapper>
+      </div>
     </div>
   )
 }

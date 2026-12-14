@@ -1,0 +1,343 @@
+/* ============================================================================
+   CONTACT SECTION - MODERN REDESIGN (GLASSMORPHISM & GLOWS)
+   ============================================================================ */
+/* Background is provided by the shared `.uni-sec` system (UnifiedSection.css),
+   which replaces the old 120px-blur glow elements (very expensive to paint). */
+.contact-section {
+  padding: var(--home2-section-padding) 0;
+  position: relative;
+  direction: rtl;
+  text-align: right;
+  font-family: 'Yekan Bakh', 'Vazir', 'Tahoma', Arial, sans-serif;
+  overflow: hidden;
+}
+
+.contact-container {
+  max-width: var(--home2-container-max);
+  margin: 0 auto;
+  padding: 0 var(--home2-container-padding);
+  position: relative;
+  z-index: 1;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.contact-badge {
+  display: inline-block;
+  padding: 8px 22px;
+  background: #15141f;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: 100px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+.contact-badge span {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fbbf24;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contact-title {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: #ffffff;
+  letter-spacing: -1px;
+}
+
+.contact-subtitle {
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.7);
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+/* Layout Grid */
+.contact-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-blocks-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* Contact Cards */
+.contact-card {
+  position: relative;
+  background: #0d0d15;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 30px;
+  overflow: hidden;
+  flex: 1;
+  min-width: 300px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.contact-card.wide-card {
+  flex: 2;
+  /* Sales team gets more space */
+  min-width: 600px;
+}
+
+.contact-card:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+
+.card-glass-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.4), transparent);
+}
+
+.dept-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.dept-icon-wrapper {
+  width: 52px;
+  height: 52px;
+  background: #0d1a36;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #3b82f6;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.dept-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+/* Phones Grid */
+.dept-phones-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.dept-phones-grid.many-phones {
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+}
+
+.phone-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 18px;
+  background: #141420;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.phone-item:hover {
+  background: #1a2238;
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #60a5fa;
+  transform: translateX(-4px);
+}
+
+.phone-icon-box {
+  font-size: 0.95rem;
+  color: #3b82f6;
+}
+
+.phone-number {
+  font-size: 0.95rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.phone-arrow {
+  font-size: 0.7rem;
+  opacity: 0.4;
+  transition: transform 0.3s ease;
+}
+
+.phone-item:hover .phone-arrow {
+  transform: translateX(-3px);
+  opacity: 1;
+}
+
+/* Bottom Row: Socials & Addresses */
+.contact-bottom-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+}
+
+.info-block {
+  background: #0d0d15;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.block-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.block-header h4 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.block-icon {
+  color: #fbbf24;
+  font-size: 1.3rem;
+}
+
+.address-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.address-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addr-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.addr-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.7;
+}
+
+.social-links-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.social-btn {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  color: #fff;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.social-btn-glass {
+  position: absolute;
+  inset: 0;
+  background: #141420;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  z-index: 0;
+  transition: all 0.3s ease;
+}
+
+.social-btn svg {
+  position: relative;
+  z-index: 1;
+}
+
+.social-btn:hover .social-btn-glass {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: #1a1a2e;
+}
+
+.social-btn.instagram-link:hover {
+  color: #e4405f;
+  box-shadow: 0 0 24px rgba(228, 64, 95, 0.35);
+}
+
+.social-btn.telegram-link:hover {
+  color: #0088cc;
+  box-shadow: 0 0 24px rgba(0, 136, 204, 0.35);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .contact-card.wide-card {
+    min-width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: var(--home2-section-padding-sm) 0;
+  }
+
+  .contact-container {
+    padding: 0 var(--home2-container-padding-sm);
+  }
+
+  .contact-bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dept-phones-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section {
+    padding: var(--home2-section-padding-xs) 0;
+  }
+
+  .contact-container {
+    padding: 0 var(--home2-container-padding-xs);
+  }
+
+  .contact-card {
+    padding: 20px;
+    min-width: 100%;
+  }
+}

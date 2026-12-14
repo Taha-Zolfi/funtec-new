@@ -1,57 +1,53 @@
 /** @type {import('next').NextConfig} */
 
-
 const nextConfig = {
-  // اضافه کردن تنظیمات i18n در اینجا
-
-
-  // بقیه تنظیمات شما بدون تغییر باقی می‌مانند
+  // 2. Image optimization (Clean and functional)
   images: {
     formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 60,
+    minimumCacheTTL: 3600,
     deviceSizes: [360, 480, 640, 750, 828, 1080, 1200],
+    localPatterns: [
+      {
+        pathname: '/api/upload',
+        search: '?*',
+      },
+      {
+        pathname: '/**',
+      },
+    ],
   },
+
+  // 3. Server performance settings
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
-  swcMinify: true,
-  experimental: {
-    optimizeCss: true,
-    optimizeFonts: true,
-    turbopack: {
-      rules: {
-        '*.js': ['swc-loader']
-      }
-    },
-  },
+
+  // 4. Remote console in production for security and speed
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production',
   },
+
   productionBrowserSourceMaps: false,
-  webpack: (config, { dev, isServer }) => {
-    if (!dev && !isServer) {
-      config.optimization.splitChunks = {
-        chunks: 'all',
-        minSize: 20000,
-        maxSize: 244000,
-        minChunks: 1,
-        maxAsyncRequests: 30,
-        maxInitialRequests: 30,
-        cacheGroups: {
-          defaultVendors: {
-            test: /[\\/]node_modules[\\/]/,
-            priority: -10,
-            reuseExistingChunk: true,
-          },
-          default: {
-            minChunks: 2,
-            priority: -20,
-            reuseExistingChunk: true,
-          },
-        },
-      };
-    }
-    return config;
+
+  // 6. Prisma fix for module resolution
+  serverExternalPackages: ['@prisma/client'],
+
+  // 5. Proper static asset caching for high load speeds
+  async headers() {
+    return [
+      {
+        source: '/_next/static/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
+        source: '/images/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=3600' }],
+      },
+      {
+        source: '/:path*.webp',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=3600' }],
+      },
+    ];
   },
 };
 

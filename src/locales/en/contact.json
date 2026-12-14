@@ -1,13 +1,12 @@
 {
   "mainTitle": "Contact Us",
-  "logoAlt": "Funtech",
-  "copyright": "© 2025 Funtech. All rights reserved.",
+  "logoAlt": "funtec",
+  "copyright": "© 2026 funtec. All rights reserved.",
+  "subtitle": "For free consultation and more information, please contact us",
+  "departmentsTitle": "Contact Units",
+  "socialTitle": "Social Networks",
+  "addressesTitle": "Addresses",
   "departments": [
-    {
-      "title": "Marketing & Sales Department",
-      "phones": ["+98 21 33 49 99 01", "+98 21 33 49 99 02"],
-      "icon": "FaBuilding"
-    },
     {
       "title": "Sales Team",
       "phones": ["+98 919 177 17 27", "+98 910 910 13 80"],
@@ -45,9 +44,9 @@
       "text": "Tehran, Valiasr Square, Corner of Fathi Shaghaghi St, Bolourin Tower"
     },
     {
-      "title": "Service Office Address",
-      "text": "Tehran, Agha Noor Square, Etminan Iranian Shopping Mall"
+      "title": "Factory Address",
+      "text": "Tehran, Khatoon Abad, Moheb Street, Corner of Moheb CNG Station, Warehouse 9, Second and Third Sheds"
     }
   ],
-  "footerText": "Funtech - Becoming perfect is a never-ending journey"
+  "footerText": "Becoming perfect is a never-ending journey"
 }

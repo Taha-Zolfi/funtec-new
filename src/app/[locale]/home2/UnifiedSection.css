@@ -1,0 +1,80 @@
+/* ============================================================================
+   UNIFIED SECTION BACKGROUND  (home2)
+   A cool, blue-tinted node matrix. The old ambient blue/amber washes are
+   gone; instead light comets occasionally race along the major lines via
+   the GridShine component (GridShine.css), which snaps onto this grid.
+   ============================================================================ */
+
+:root {
+  --uni-ink: #050506;
+
+  /* grid — subtle, low-opacity modern matrix texture */
+  --uni-grid:       rgba(120, 170, 255, 0.082);
+  --uni-grid-major: rgba(120, 170, 255, 0.07);
+  --uni-grid-dot:   rgba(140, 190, 255, 0.16);
+}
+
+.uni-sec {
+  --uni-cell:  64px;
+  --uni-major: calc(var(--uni-cell) * 4);
+
+  position: relative;
+  isolation: isolate;
+  background-color: var(--uni-ink);
+}
+
+/* --- Grid + node matrix ---------------------------------------------------
+   One layer: faint minor lines, brighter major lines, and a small dot on
+   every major intersection — the matrix the GridShine lights flare on.
+   Section-relative (not viewport-fixed) so dots and lights can share
+   exact intersection coordinates — and it composites cheaper than
+   fixed-attachment backgrounds, which force repaints while scrolling. */
+.uni-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.5; /* low opacity for an elegant, non-intrusive backdrop */
+  background-image:
+    radial-gradient(circle at 0 0, var(--uni-grid-dot) 1.1px, transparent 2.2px),
+    linear-gradient(to right, var(--uni-grid-major) 0, var(--uni-grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--uni-grid-major) 0, var(--uni-grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--uni-grid) 0, var(--uni-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--uni-grid) 0, var(--uni-grid) 1px, transparent 1px);
+  background-size:
+    var(--uni-major) var(--uni-major),
+    var(--uni-major) 100%,
+    100% var(--uni-major),
+    var(--uni-cell) 100%,
+    100% var(--uni-cell);
+  background-position: 0 0;
+}
+
+/* ---------------------------------------------------------------------------
+   MEDIA — video section: grid off, the footage is the background
+   --------------------------------------------------------------------------- */
+.uni-sec--media {
+  --uni-grid: transparent;
+  --uni-grid-major: transparent;
+  --uni-grid-dot: transparent;
+}
+
+/* ---------------------------------------------------------------------------
+   RESPONSIVE
+   --------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .uni-sec { --uni-cell: 52px; }
+}
+
+@media (max-width: 768px) {
+  .uni-sec { --uni-cell: 44px; --uni-major: calc(var(--uni-cell) * 3); }
+}
+
+@media (max-width: 480px) {
+  .uni-sec { --uni-grid: transparent; --uni-grid-major: transparent; --uni-grid-dot: transparent; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .uni-sec::before { opacity: 0.4; }
+}

@@ -1,34 +1,80 @@
 import { NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
+import { getWritableDb } from '../../../../lib/db';
+import { checkRateLimit, getClientIdentifier } from '../../../../lib/rateLimit';
 
 export async function POST(request) {
+  let db;
   try {
     const { phone } = await request.json();
-    if (!phone) return NextResponse.json({ error: 'phone-required' }, { status: 400 });
 
-    const db = await getDb();
-  // Ensure tables exist
-  await db.exec(`CREATE TABLE IF NOT EXISTS allowed_logins ( id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL UNIQUE, created_at DATETIME DEFAULT CURRENT_TIMESTAMP )`);
-  await db.exec(`CREATE TABLE IF NOT EXISTS login_codes ( id INTEGER PRIMARY KEY AUTOINCREMENT, phone TEXT NOT NULL, code TEXT NOT NULL, expires_at DATETIME NOT NULL )`);
-  // Check allowed phones
-  const allowed = await db.get('SELECT id FROM allowed_logins WHERE phone = ?', [phone]);
-    if (!allowed) return NextResponse.json({ error: 'phone-not-allowed' }, { status: 403 });
+    if (!phone || !/09\d{9}/.test(phone)) {
+      return NextResponse.json({ error: 'شماره تلفن وارد شده معتبر نیست.' }, { status: 400 });
+    }
 
-    // Generate 4-digit random code
+    // Rate limiting: 1 request per 200 seconds per phone number
+    const rateLimitResult = checkRateLimit(phone, 200000, 1);
+    if (!rateLimitResult.allowed) {
+      const resetSeconds = Math.ceil((rateLimitResult.resetAt.getTime() - Date.now()) / 1000);
+      return NextResponse.json({ 
+        error: `تعداد درخواست‌های شما بیش از حد مجاز است. لطفاً ${resetSeconds} ثانیه دیگر تلاش کنید.` 
+      }, { 
+        status: 429,
+        headers: {
+          'Retry-After': resetSeconds.toString(),
+          'X-RateLimit-Limit': '1',
+          'X-RateLimit-Remaining': '0',
+          'X-RateLimit-Reset': rateLimitResult.resetAt.toISOString()
+        }
+      });
+    }
+
+    db = await getWritableDb();
+
+    // بررسی اینکه آیا شماره تلفن اجازه ورود دارد
+    const allowedUser = await db.get('SELECT * FROM allowed_logins WHERE phone = $1', [phone]);
+    if (!allowedUser) {
+      return NextResponse.json({ error: 'شما مجاز به ورود با این شماره نیستید.' }, { status: 403 });
+    }
+
+    // تولید کد و ذخیره در دیتابیس
     const code = Math.floor(1000 + Math.random() * 9000).toString();
-    const expiresAt = new Date(Date.now() + 5 * 60 * 1000).toISOString(); // valid 5 minutes
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+    await db.run('DELETE FROM login_codes WHERE phone = $1', [phone]);
+    await db.run('INSERT INTO login_codes (phone, code, expires_at) VALUES ($1, $2, $3)', [phone, code, expiresAt.toISOString()]);
+    
+    // ارسال پیامک - Security: Never log sensitive data
+    const apiKey = process.env.MELIPAYAMAK_API_KEY;
+    const from = process.env.MELIPAYAMAK_FROM_NUMBER;
+    
+    if (!apiKey || !from) {
+      throw new Error('SMS service configuration is missing');
+    }
+    
+    const text = `کد تایید شما: ${code}`;
+    
+    const meliPayamakResponse = await fetch(`https://console.melipayamak.com/api/send/simple/${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: phone, text }),
+    });
 
-    // Store code (replace any existing for the phone)
-    await db.run('DELETE FROM login_codes WHERE phone = ?', [phone]);
-    await db.run('INSERT INTO login_codes (phone, code, expires_at) VALUES (?, ?, ?)', [phone, code, expiresAt]);
+    if (!meliPayamakResponse.ok) {
+      const errorData = await meliPayamakResponse.json().catch(() => ({}));
+      // Don't log sensitive data
+      if (process.env.NODE_ENV === 'development') {
+        console.error('خطای API ملی پیامک:', errorData);
+      }
+      throw new Error(errorData.status || 'ارسال پیامک با خطا مواجه شد');
+    }
 
-  // For now, log the code to server console (user will copy it)
-  console.log(`Login code for ${phone}: ${code} (expires at ${expiresAt})`);
+    return NextResponse.json({ success: true, message: 'کد تایید با موفقیت ارسال شد.' });
 
-  // Return code in response for testing (dev only)
-  return NextResponse.json({ ok: true, code });
-  } catch (error) {
-    console.error('Error in request-code:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (err) {
+    if (process.env.NODE_ENV === 'development') {
+      console.error("Error in /request-code:", err);
+    }
+    return NextResponse.json({ error: err.message || 'خطای سرور' }, { status: 500 });
+  } finally {
+    if (db) await db.close();
   }
 }

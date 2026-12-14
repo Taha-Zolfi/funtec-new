@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Nav from "./Nav/Nav";
-import Home from "./Home/Home";
+// import Home from "./Home/Home";
 import About from "./about-home/About.js";
-import Contact from "./Contact/Contact";
+import Contact from "./contact/Contact";
 import Loading from "../components/Loading"; // مسیر به کامپوننت لودینگ را اصلاح کنید
 import { CSSTransition } from 'react-transition-group';
 

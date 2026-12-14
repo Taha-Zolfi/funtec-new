@@ -9,6 +9,8 @@ export default function RichTextEditor({ value, onChange, height = 300 }) {
       value={value}
       init={{
         height,
+        skin: 'oxide-dark',
+        content_css: 'dark',
         menubar: true,
         plugins: [
           'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
@@ -19,7 +21,7 @@ export default function RichTextEditor({ value, onChange, height = 300 }) {
           'bold italic forecolor | alignleft aligncenter ' +
           'alignright alignjustify | bullist numlist outdent indent | ' +
           'removeformat | image media link | help',
-        content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif; font-size: 14px }',
+        content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif; font-size: 14px; background: #0f172a; color: #f1f5f9; } a { color: #a5b4fc; }',
         directionality: 'rtl',
         language: 'fa',
         images_upload_handler: async function (blobInfo) {

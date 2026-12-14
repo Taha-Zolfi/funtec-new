@@ -1,0 +1,353 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id              Int                  @id @default(autoincrement())
+  slug            String               @unique
+  backgroundVideo String?              @map("background_video")
+  images          String?
+  customPagePath  String?              @map("custom_page_path")
+  createdAt       DateTime             @default(now()) @map("created_at")
+  comments        Comment[]
+  translations    ProductTranslation[]
+
+  @@map("products")
+}
+
+model ProductTranslation {
+  id               Int     @id @default(autoincrement())
+  productId        Int     @map("product_id")
+  locale           String
+  name             String
+  shortDescription String? @map("short_description")
+  fullDescription  String? @map("full_description")
+  features         String?
+  specifications   String?
+  product          Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, locale])
+  @@map("product_translations")
+}
+
+model News {
+  id           Int               @id @default(autoincrement())
+  slug         String            @unique
+  isFeatured   Boolean           @default(false) @map("is_featured")
+  views        Int               @default(0)
+  image        String?
+  video        String?
+  createdAt    DateTime          @default(now()) @map("created_at")
+  translations NewsTranslation[]
+
+  @@map("news")
+}
+
+model NewsTranslation {
+  id      Int     @id @default(autoincrement())
+  newsId  Int     @map("news_id")
+  locale  String
+  title   String
+  content String?
+  excerpt String?
+  news    News    @relation(fields: [newsId], references: [id], onDelete: Cascade)
+
+  @@unique([newsId, locale])
+  @@map("news_translations")
+}
+
+model Service {
+  id           Int                   @id @default(autoincrement())
+  images       String?
+  createdAt    DateTime              @default(now()) @map("created_at")
+  phoneAccess  AllowedPhoneService[]
+  requests     ServiceRequest[]
+  translations ServiceTranslation[]
+
+  @@map("services")
+}
+
+model ServiceTranslation {
+  id          Int     @id @default(autoincrement())
+  serviceId   Int     @map("service_id")
+  locale      String
+  name        String
+  description String?
+  features    String?
+  benefits    String?
+  service     Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceId, locale])
+  @@map("service_translations")
+}
+
+model AllowedLogin {
+  id            Int                   @id @default(autoincrement())
+  phone         String                @unique
+  createdAt     DateTime              @default(now()) @map("created_at")
+  phoneServices AllowedPhoneService[]
+  sessions      Session[]
+
+  @@map("allowed_logins")
+}
+
+model LoginCode {
+  id        Int      @id @default(autoincrement())
+  phone     String
+  code      String
+  expiresAt DateTime @map("expires_at")
+
+  @@map("login_codes")
+}
+
+model AllowedPhoneService {
+  id             Int          @id @default(autoincrement())
+  allowedLoginId Int          @map("allowed_login_id")
+  serviceId      Int          @map("service_id")
+  allowedLogin   AllowedLogin @relation(fields: [allowedLoginId], references: [id], onDelete: Cascade)
+  service        Service      @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@map("allowed_phone_services")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  productId Int?     @map("product_id")
+  name      String
+  comment   String
+  rating    Int?
+  createdAt DateTime @default(now()) @map("created_at")
+  product   Product? @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("comments")
+}
+
+model Cabin {
+  id          Int    @id @default(autoincrement())
+  cabinNumber Int    @unique @map("cabin_number")
+  imageUrl    String @default("/placeholder.webp") @map("image_url")
+  targetLink  String @default("/") @map("target_link")
+
+  @@map("cabins")
+}
+
+model TimelineItem {
+  id          Int     @id @default(autoincrement())
+  title       String
+  description String?
+  imageUrl    String? @map("image_url")
+  targetLink  String? @map("target_link")
+  sortOrder   Int     @default(0) @map("sort_order")
+
+  @@map("timeline_items")
+}
+
+model HeroSlide {
+  id                   Int                    @id @default(autoincrement())
+  pageSlug             String?                @default("home") @map("page_slug")
+  image                String
+  imageMobile          String?                @map("image_mobile")
+  logo                 String?
+  sortOrder            Int                    @default(0) @map("sort_order")
+  isActive             Boolean                @default(true) @map("is_active")
+  primaryButtonStyle   String?                @default("filled") @map("primary_button_style")
+  secondaryButtonStyle String?                @default("outlined") @map("secondary_button_style")
+  primaryButtonColor   String?                @default("#ff6b9d") @map("primary_button_color")
+  secondaryButtonColor String?                @default("#ffffff") @map("secondary_button_color")
+  createdAt            DateTime               @default(now()) @map("created_at")
+  translations         HeroSlideTranslation[]
+
+  @@map("hero_slides")
+}
+
+model HeroSlideTranslation {
+  id                  Int       @id @default(autoincrement())
+  slideId             Int       @map("slide_id")
+  locale              String
+  title               String
+  subtitle            String?
+  primaryButtonText   String?   @map("primary_button_text")
+  primaryButtonLink   String?   @map("primary_button_link")
+  secondaryButtonText String?   @map("secondary_button_text")
+  secondaryButtonLink String?   @map("secondary_button_link")
+  heroSlide           HeroSlide @relation(fields: [slideId], references: [id], onDelete: Cascade)
+
+  @@unique([slideId, locale])
+  @@map("hero_slide_translations")
+}
+
+model NavbarCategory {
+  id           Int                         @id @default(autoincrement())
+  parentId     Int?                        @map("parent_id")
+  icon         String?
+  sortOrder    Int                         @default(0) @map("sort_order")
+  isActive     Boolean                     @default(true) @map("is_active")
+  createdAt    DateTime                    @default(now()) @map("created_at")
+  parent       NavbarCategory?             @relation("NavbarHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children     NavbarCategory[]            @relation("NavbarHierarchy")
+  translations NavbarCategoryTranslation[]
+
+  @@map("navbar_categories")
+}
+
+model NavbarCategoryTranslation {
+  id         Int            @id @default(autoincrement())
+  categoryId Int            @map("category_id")
+  locale     String
+  title      String
+  href       String?
+  category   NavbarCategory @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@unique([categoryId, locale])
+  @@map("navbar_category_translations")
+}
+
+model Session {
+  token     String       @id
+  userId    Int          @map("user_id")
+  expiresAt DateTime     @map("expires_at")
+  user      AllowedLogin @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model AdminUser {
+  id           Int             @id @default(autoincrement())
+  username     String          @unique
+  displayName  String?         @map("display_name")
+  passwordHash String          @map("password_hash")
+  isActive     Boolean         @default(true) @map("is_active")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  auditLogs    AdminAuditLog[]
+  sessions     AdminSession[]
+  roles        AdminUserRole[]
+
+  @@map("admin_users")
+}
+
+model AdminRole {
+  id          Int                   @id @default(autoincrement())
+  name        String                @unique
+  description String?
+  permissions AdminRolePermission[]
+  users       AdminUserRole[]
+
+  @@map("admin_roles")
+}
+
+model AdminPermission {
+  id          Int                   @id @default(autoincrement())
+  key         String                @unique
+  description String?
+  roles       AdminRolePermission[]
+
+  @@map("admin_permissions")
+}
+
+model AdminRolePermission {
+  roleId       Int             @map("role_id")
+  permissionId Int             @map("permission_id")
+  permission   AdminPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+  role         AdminRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("admin_role_permissions")
+}
+
+model AdminUserRole {
+  userId Int       @map("user_id")
+  roleId Int       @map("role_id")
+  role   AdminRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  user   AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("admin_user_roles")
+}
+
+model AdminSession {
+  token     String    @id
+  userId    Int       @map("user_id")
+  expiresAt DateTime  @map("expires_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  ip        String?
+  userAgent String?   @map("user_agent")
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("admin_sessions")
+}
+
+model AdminAuditLog {
+  id         Int        @id @default(autoincrement())
+  userId     Int?       @map("user_id")
+  action     String
+  entityType String?    @map("entity_type")
+  entityId   String?    @map("entity_id")
+  metaJson   String?    @map("meta_json")
+  ip         String?
+  userAgent  String?    @map("user_agent")
+  createdAt  DateTime   @default(now()) @map("created_at")
+  user       AdminUser? @relation(fields: [userId], references: [id])
+
+  @@map("admin_audit_log")
+}
+
+model Customer {
+  id                  Int              @id @default(autoincrement())
+  name                String?
+  phone               String           @unique
+  comment             String?
+  parkName            String?          @map("park_name")
+  parkLocation        String?          @map("park_location")
+  imageUrl            String?          @map("image_url")
+  recommendedProducts String?          @map("recommended_products")
+  slug                String?
+  createdAt           DateTime         @default(now()) @map("created_at")
+  companyName         String?          @map("company_name")
+  email               String?
+  requests            ServiceRequest[]
+
+  @@map("customers")
+}
+
+model ServiceRequest {
+  id                 Int       @id @default(autoincrement())
+  customerId         Int       @map("customer_id")
+  serviceId          Int       @map("service_id")
+  requestTitle       String?   @map("request_title")
+  requestDescription String?   @map("request_description")
+  priority           String    @default("medium")
+  status             String    @default("pending")
+  location           String?
+  preferredDate      DateTime? @map("preferred_date")
+  preferredTime      String?   @map("preferred_time")
+  estimatedCost      String?   @map("estimated_cost")
+  adminNotes         String?   @map("admin_notes")
+  assignedTo         String?   @map("assigned_to")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @default(now()) @map("updated_at")
+  message            String?
+  customer           Customer  @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  service            Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@map("service_requests")
+}
+
+/// Stores DB-backed overrides for hardcoded news and product pages.
+/// Each row is identified by (entityType, entitySlug, locale) and stores
+/// JSON payloads describing the editable fields that an admin can change.
+model PageContent {
+  id          Int      @id @default(autoincrement())
+  entityType  String   @map("entity_type")
+  entitySlug  String   @map("entity_slug")
+  locale      String
+  data        String
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@unique([entityType, entitySlug, locale])
+  @@map("page_content")
+}

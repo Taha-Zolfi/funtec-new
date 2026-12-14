@@ -2,37 +2,87 @@
   "nav": {
     "mobileMenuTitle": "Menu",
     "menuItems": [
-      { "title": "Home", "icon": "FaHome", "href": "/" },
+      {
+        "title": "Home",
+        "icon": "FaHome",
+        "href": "/"
+      },
       {
         "title": "Products",
         "icon": "FaBoxOpen",
         "key": "products",
         "children": [
           {
-            "title": "Group Games",
+            "title": "Production Products",
             "children": [
-              { "title": "Laser Tag", "href": "/products/2" },
-              { "title": "Laser Maze", "href": "/products/3" },
-              { "title": "Escape Room", "href": "/products/10" },
-              { "title": "Horror Zone", "href": "/products/11" },
-              { "title": "Horror Cinema", "href": "/products/12" }
+              {
+                "title": "Laser Tag",
+                "href": "/products/لیزر-تگ"
+              },
+              {
+                "title": "Laser Maze",
+                "href": "/products/لیزر-ماز"
+              },
+              {
+                "title": "Escape Room",
+                "href": "/products/اتاق-فرار"
+              },
+              {
+                "title": "Horror Zone",
+                "href": "/products/حریم-وحشت"
+              },
+              {
+                "title": "Horror Cinema",
+                "href": "/products/سینما-وحشت"
+              },
+              {
+                "title": "Amusement Basketball",
+                "href": "/products/بسکتبال-شهربازی"
+              },
+              {
+                "title": "Fireball",
+                "href": "/products/fireball"
+              },
+              {
+                "title": "Air Hockey",
+                "href": "/products/air-hockey"
+              },
+              {
+                "title": "Hand Speed",
+                "href": "/products/hand-speed"
+              },
+              {
+                "title": "Hammer",
+                "href": "/products/hammer"
+              }
             ]
           },
           {
-            "title": "Arcade Games",
+            "title": "Complementary Products",
             "children": [
-              { "title": "Fall Ball", "href": "/products/13" },
-              { "title": "Fireball", "href": "/products/14" },
-              { "title": "Air Hockey", "href": "/products/20" },
-              { "title": "Hand Speed", "href": "/products/21" },
-              { "title": "Hammer", "href": "/products/22" }
+              {
+                "title": "Complementary Products",
+                "children": []
+              }
             ]
           }
         ]
       },
-      { "title": "About Us", "icon": "FaInfoCircle", "href": "/#about" },
-      { "title": "News", "icon": "FaNewspaper", "href": "/news" },
-      { "title": "Contact Us", "icon": "FaPhone", "href": "/#contact" }
+      {
+        "title": "Services",
+        "icon": "FaTools",
+        "href": "/services"
+      },
+      {
+        "title": "About Us",
+        "icon": "FaInfoCircle",
+        "href": "/about"
+      },
+      {
+        "title": "News",
+        "icon": "FaNewspaper",
+        "href": "/news"
+      }
     ]
   }
 }

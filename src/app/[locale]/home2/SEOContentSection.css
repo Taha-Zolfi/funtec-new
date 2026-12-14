@@ -1,0 +1,343 @@
+/* ============================================================================
+   SEO CONTENT SECTION — Industrial editorial redesign (home2)
+   Matches the AboutSection "dark luxury, zero glassmorphism" language:
+   solid dark cards, restrained radii, monospace data, blue/amber accents.
+   Background comes from the shared `.uni-sec` grid (UnifiedSection.css).
+   ============================================================================ */
+.seo-content-section {
+    --seo-bg-1: #0c0c14;
+    --seo-bg-2: #0f0f17;
+    --seo-bg-3: #0a0a10;
+    --seo-bg-4: #11111a;
+    --seo-border: rgba(255, 255, 255, 0.08);
+    --seo-border-soft: rgba(255, 255, 255, 0.06);
+    --seo-hover: rgba(59, 130, 246, 0.4);
+    --seo-text: #ffffff;
+    --seo-text-2: rgba(255, 255, 255, 0.72);
+    --seo-text-3: rgba(255, 255, 255, 0.5);
+    --seo-blue: #3b82f6;
+    --seo-blue-l: #60a5fa;
+    --seo-amber: #fbbf24;
+    --seo-green: #10b981;
+    --seo-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+
+    position: relative;
+    padding: var(--home2-section-padding, 110px) 0;
+    color: var(--seo-text);
+    direction: rtl;
+    font-family: 'Yekan Bakh', system-ui, sans-serif;
+    overflow: hidden;
+}
+
+.seo-container {
+    max-width: var(--home2-container-max, 1200px);
+    margin: 0 auto;
+    padding: 0 var(--home2-container-padding, 32px);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.seo-svg { flex-shrink: 0; }
+
+.seo-sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+/* --- 1. Editorial header -------------------------------------------------- */
+.seo-head { max-width: 900px; }
+
+.seo-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px; background: var(--seo-bg-4);
+    border: 1px solid rgba(245, 158, 11, 0.3); border-radius: 6px;
+    color: var(--seo-amber); font-size: 0.82rem; font-weight: 700;
+    letter-spacing: 0.3px; margin-bottom: 20px;
+}
+.seo-eyebrow .seo-svg { width: 16px; height: 16px; }
+
+.seo-head-title {
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; line-height: 1.35;
+    letter-spacing: -0.5px; margin: 0 0 20px; color: #fff;
+}
+.seo-head-lead {
+    font-size: clamp(1.02rem, 1.3vw, 1.18rem); line-height: 1.9;
+    color: var(--seo-text-2); margin: 0 0 20px;
+}
+.seo-head-lead strong { color: #fff; }
+.seo-price-pill {
+    display: inline-block; margin: 0; padding: 10px 18px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 8px; color: var(--seo-amber);
+    font-weight: 700; font-size: 0.95rem;
+}
+
+/* --- 2. Hero banner ------------------------------------------------------- */
+.seo-banner {
+    position: relative; width: 100%; height: 320px; margin: 0;
+    border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--seo-border);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.seo-banner-img { object-fit: cover; }
+.seo-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,6,0.92) 0%, rgba(5,5,6,0.15) 60%, transparent 100%);
+}
+.seo-banner-cap {
+    position: absolute; inset-inline: 0; bottom: 0; z-index: 1;
+    padding: 22px 26px; font-size: 1rem; font-weight: 700; color: #fff;
+    border-inline-start: 3px solid var(--seo-amber);
+}
+
+/* --- Shared block scaffolding -------------------------------------------- */
+.seo-block-head { margin-bottom: 28px; }
+.seo-kicker {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-family: var(--seo-mono); font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    color: var(--seo-blue-l); margin-bottom: 12px;
+}
+.seo-kicker .seo-svg { width: 16px; height: 16px; }
+.seo-block-title {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 800;
+    color: #fff; margin: 0; line-height: 1.4; letter-spacing: -0.3px;
+}
+.seo-block-intro {
+    font-size: 1rem; line-height: 1.85; color: var(--seo-text-2);
+    margin: 14px 0 0; max-width: 760px;
+}
+/* --- 3. Roadmap steps ----------------------------------------------------- */
+.seo-steps {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.seo-step {
+    position: relative; background: var(--seo-bg-2);
+    border: 1px solid var(--seo-border); border-radius: 12px;
+    padding: 28px 22px;
+    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.seo-step:hover {
+    transform: translateY(-4px); border-color: var(--seo-hover);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+}
+.seo-step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--seo-mono); font-size: 1.05rem; font-weight: 800;
+    width: 46px; height: 46px; margin-bottom: 18px;
+    color: var(--seo-blue-l); background: #0f1c3a;
+    border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 10px;
+}
+.seo-step-title { font-size: 1.08rem; font-weight: 800; color: #fff; margin: 0 0 10px; }
+.seo-step-desc { font-size: 0.9rem; line-height: 1.7; color: var(--seo-text-2); margin: 0; }
+
+/* --- 4-6. Feature rows ---------------------------------------------------- */
+.seo-feature {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+    background: var(--seo-bg-1); border: 1px solid var(--seo-border);
+    border-radius: 14px; padding: 36px;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+.seo-feature:hover { border-color: var(--seo-hover); box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55); }
+.seo-feature.highlight { background: #0f121e; border-color: rgba(59, 130, 246, 0.25); }
+.seo-feature.reverse .seo-feature-media { order: -1; }
+.seo-feature-ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; margin-bottom: 18px;
+    color: var(--seo-blue-l); background: var(--seo-bg-4);
+    border: 1px solid rgba(59, 130, 246, 0.25); border-radius: 10px;
+}
+.seo-feature-text h3 { font-size: 1.4rem; font-weight: 800; color: #fff; margin: 0 0 16px; line-height: 1.4; }
+.seo-feature-text p { font-size: 1rem; line-height: 1.85; color: var(--seo-text-2); margin: 0 0 14px; }
+.seo-feature-media {
+    position: relative; margin: 0; width: 100%; aspect-ratio: 16 / 11;
+    border-radius: 12px; overflow: hidden; border: 1px solid var(--seo-border);
+    background: rgba(0, 0, 0, 0.3);
+}
+.seo-cover { object-fit: cover; transition: transform .5s ease; }
+.seo-feature:hover .seo-cover { transform: scale(1.04); }
+
+.seo-checks { list-style: none; margin: 18px 0; padding: 0; }
+.seo-checks li {
+    position: relative; padding-inline-start: 26px; margin-bottom: 11px;
+    color: var(--seo-text-2); font-size: 0.98rem;
+}
+.seo-checks li::before {
+    content: '✓'; position: absolute; inset-inline-start: 0; top: 1px;
+    color: var(--seo-green); font-weight: 800;
+}
+.seo-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.seo-chip {
+    padding: 6px 14px; font-size: 0.85rem; color: #e2e8f0;
+    background: var(--seo-bg-4); border: 1px solid var(--seo-border); border-radius: 50px;
+}
+.seo-textlink {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+    font-size: 0.98rem; font-weight: 700; color: var(--seo-blue-l);
+    text-decoration: none; padding-bottom: 2px;
+    border-bottom: 1px dashed rgba(96, 165, 250, 0.5);
+    transition: color .2s ease, border-color .2s ease;
+}
+.seo-textlink:hover { color: var(--seo-amber); border-bottom-color: var(--seo-amber); }
+/* --- 7. ROI table --------------------------------------------------------- */
+.seo-table-scroll {
+    overflow-x: auto; border: 1px solid var(--seo-border);
+    border-radius: 12px; background: var(--seo-bg-3);
+}
+.seo-table {
+    width: 100%; border-collapse: collapse; min-width: 620px;
+    font-family: 'Yekan Bakh', system-ui, sans-serif;
+}
+.seo-table th[scope="col"] {
+    background: #0f1c3a; color: var(--seo-blue-l); text-align: right;
+    padding: 15px 20px; font-weight: 700; font-size: 0.92rem;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+}
+.seo-table th[scope="row"] { text-align: right; color: #fff; font-weight: 700; }
+.seo-table td, .seo-table th[scope="row"] {
+    padding: 15px 20px; border-top: 1px solid var(--seo-border-soft);
+    color: var(--seo-text-2); font-size: 0.92rem;
+}
+.seo-table tbody tr:hover th[scope="row"], .seo-table tbody tr:hover td { background: #111424; color: #fff; }
+.seo-num { font-family: var(--seo-mono); }
+.seo-td-strong { color: var(--seo-green); font-weight: 700; }
+.seo-table-note { font-size: 0.82rem; color: var(--seo-text-3); margin: 12px 0 0; }
+
+/* --- 8. Long-form article + sticky sidebar -------------------------------- */
+.seo-longform { display: grid; grid-template-columns: 320px 1fr; gap: 36px; }
+.seo-aside { position: relative; }
+.seo-aside-sticky {
+    position: sticky; top: 100px;
+    display: flex; flex-direction: column; align-items: center;
+}
+.seo-character { position: relative; margin: 0; width: 100%; display: flex; justify-content: center; }
+.seo-character-img {
+    width: 100%; height: auto; object-fit: contain; position: relative; z-index: 2;
+    filter: drop-shadow(0 0 28px rgba(59, 130, 246, 0.28));
+    animation: seoFloat 6s ease-in-out infinite;
+}
+.seo-character-glow {
+    position: absolute; inset: 18% 8% 0; z-index: 1;
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.16) 0%, transparent 70%);
+}
+@keyframes seoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+
+.seo-hud {
+    position: relative; z-index: 3; width: 100%; margin-top: 8px;
+    background: var(--seo-bg-2); border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 12px; padding: 22px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.seo-hud-head {
+    display: flex; align-items: center; gap: 8px; font-size: 0.9rem;
+    color: var(--seo-text-2); padding-bottom: 10px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--seo-border);
+}
+.seo-hud-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: seoPulse 2s infinite; }
+@keyframes seoPulse {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    70% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+.seo-hud-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; font-size: 0.98rem; }
+.seo-hud-row span:first-child { color: var(--seo-text-2); }
+.seo-up { color: var(--seo-green); font-weight: 700; font-family: var(--seo-mono); }
+.seo-warn { color: var(--seo-amber); font-weight: 700; font-family: var(--seo-mono); }
+.seo-hud-foot { margin-top: 8px; text-align: center; font-size: 0.72rem; color: var(--seo-text-3); }
+.seo-article {
+    background: var(--seo-bg-1); border: 1px solid var(--seo-border);
+    border-radius: 14px; padding: 40px;
+}
+.seo-article-title { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--seo-amber); margin: 0 0 20px; line-height: 1.4; }
+.seo-article-lead { font-size: 1.12rem; line-height: 1.9; color: #fff; margin: 0 0 26px; }
+.seo-article h4 { font-size: 1.2rem; color: var(--seo-blue-l); font-weight: 700; margin: 28px 0 12px; }
+.seo-article p { font-size: 1.02rem; line-height: 1.85; color: var(--seo-text-2); margin: 0 0 16px; text-align: justify; }
+.seo-article-quote {
+    margin-top: 32px; padding: 20px 24px; border-radius: 10px;
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.1), transparent);
+    border-inline-start: 4px solid var(--seo-amber);
+}
+.seo-article-quote p { margin: 0; color: #fff; font-weight: 600; }
+
+/* --- 9. Coverage ---------------------------------------------------------- */
+.seo-cities { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.seo-city {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 9px 16px; font-size: 0.9rem; color: #e2e8f0;
+    background: var(--seo-bg-4); border: 1px solid var(--seo-border); border-radius: 50px;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.seo-city .seo-svg { width: 15px; height: 15px; color: var(--seo-blue-l); }
+.seo-city:hover { background: #1a2238; border-color: var(--seo-blue); color: #fff; }
+
+/* --- 10. FAQ -------------------------------------------------------------- */
+.seo-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.seo-faq-item {
+    background: var(--seo-bg-2); border: 1px solid var(--seo-border);
+    border-radius: 12px; padding: 24px; transition: border-color .25s ease;
+}
+.seo-faq-item:hover { border-color: var(--seo-hover); }
+.seo-faq-q { font-size: 1.05rem; font-weight: 700; color: var(--seo-amber); margin: 0 0 10px; line-height: 1.5; }
+.seo-faq-a { font-size: 0.95rem; line-height: 1.75; color: var(--seo-text-2); margin: 0; }
+
+/* --- 11. Consultation CTA ------------------------------------------------- */
+.seo-cta {
+    display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    background: #12121e; border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 14px; padding: 32px 36px;
+}
+.seo-cta-tag { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: .5px; color: var(--seo-amber); margin-bottom: 10px; }
+.seo-cta-title { font-size: 1.3rem; font-weight: 800; color: #fff; margin: 0 0 8px; line-height: 1.45; }
+.seo-cta-sub { font-size: 0.98rem; line-height: 1.75; color: var(--seo-text-2); margin: 0; max-width: 620px; }
+.seo-cta-actions { display: flex; gap: 14px; flex-shrink: 0; }
+.seo-btn-primary, .seo-btn-secondary {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 14px 26px; font-size: 0.95rem; font-weight: 700;
+    border-radius: 8px; text-decoration: none; white-space: nowrap; transition: all .2s ease;
+}
+.seo-btn-primary { background: #2563eb; color: #fff; }
+.seo-btn-primary:hover { background: #1d4ed8; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4); }
+.seo-btn-secondary { background: #1b1b28; border: 1px solid rgba(255, 255, 255, 0.15); color: #fff; }
+.seo-btn-secondary:hover { background: #232334; border-color: rgba(255, 255, 255, 0.3); }
+/* --- Responsive ----------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .seo-longform { grid-template-columns: 260px 1fr; gap: 26px; }
+}
+
+@media (max-width: 900px) {
+    .seo-container { gap: 32px; padding: 0 var(--home2-container-padding-sm, 20px); }
+    .seo-steps { grid-template-columns: repeat(2, 1fr); }
+    .seo-feature { grid-template-columns: 1fr; gap: 24px; padding: 28px; }
+    .seo-feature-media { aspect-ratio: 16 / 9; }
+    /* Media always leads on stacked layouts, in both orders */
+    .seo-feature .seo-feature-media,
+    .seo-feature.reverse .seo-feature-media { order: -1; }
+    .seo-longform { grid-template-columns: 1fr; gap: 28px; }
+    .seo-aside-sticky {
+        position: static; flex-direction: row; flex-wrap: wrap;
+        justify-content: center; gap: 20px;
+    }
+    .seo-character { max-width: 240px; }
+    .seo-hud { max-width: 300px; }
+    .seo-cta { flex-direction: column; align-items: flex-start; }
+    .seo-cta-actions { width: 100%; }
+    .seo-btn-primary, .seo-btn-secondary { flex: 1; }
+}
+
+@media (max-width: 600px) {
+    .seo-banner { height: 220px; }
+    .seo-banner-cap { font-size: 0.9rem; padding: 16px 18px; }
+    .seo-steps { grid-template-columns: 1fr; }
+    .seo-article { padding: 26px 20px; }
+    .seo-feature { padding: 22px 18px; }
+    .seo-cta { padding: 24px 20px; }
+    .seo-cta-actions { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .seo-character-img { animation: none; }
+    .seo-hud-dot { animation: none; }
+}
