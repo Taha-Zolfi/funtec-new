@@ -65,6 +65,7 @@ jobs:
               'commit': sys.argv[2],
               'run_id': sys.argv[3],
               'runtime_sha256': sys.argv[4],
+              'runtime_url': 'https://github.com/Taha-Zolfi/funtec-new/releases/download/funtec-live-' + sys.argv[2] + '/runtime.tar.gz',
           }, separators=(',', ':')) + '\n')
           PY
       - name: Publish latest successful release
@@ -78,9 +79,15 @@ jobs:
             echo 'A newer source commit exists; this build will not replace its release.'
             exit 0
           fi
+          tag="funtec-live-$GITHUB_SHA"
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "Funtec $GITHUB_SHA" --notes "Automated production runtime for $GITHUB_SHA" --latest=false
+          fi
+          gh release upload "$tag" "$RUNNER_TEMP/runtime.tar.gz#runtime.tar.gz" \
+            --repo "$GITHUB_REPOSITORY" --clobber
           channel="$RUNNER_TEMP/funtec-channel"
           mkdir -p "$channel"
-          cp "$RUNNER_TEMP/runtime.tar.gz" "$channel/runtime.tar.gz"
           cp "$RUNNER_TEMP/manifest.json" "$channel/manifest.json"
           git -C "$channel" init -b deploy/live
           git -C "$channel" config user.name 'github-actions[bot]'
