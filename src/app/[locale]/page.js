@@ -1,5 +1,4 @@
-import Showcase from './home2/Showcase'
-import HeroSlider from './home2/HeroSlider'
+import {Intro,ArcadeLibrary} from './home2/Arcade'
 import NewsGrid from './home2/NewsGrid'
 import AboutSection from './home2/AboutSection'
 import ProductsSection from './home2/ProductsSection'
@@ -7,8 +6,7 @@ import VideoSection from './home2/VideoSection'
 import FAQSection from './home2/FAQSection'
 import ContactSection from './home2/ContactSection'
 import SEOContentSection from './home2/SEOContentSection'
-import LandingMotion from './home2/LandingMotion'
-import './home2/landing.css'
+import './home2/arcade.css'
 import Navbar2 from './home2/Navbar2'
 
 import initTranslations from '../i18n'
@@ -262,7 +260,7 @@ export default async function Page({ params }) {
             locale={currentLocale}
             resources={resources}
         >
-            <main className="home2-container park" id="park-top" itemScope itemType="https://schema.org/WebPage">
+            <main className="home2-container arcade" id="park-top" itemScope itemType="https://schema.org/WebPage">
 
                 <script
                     type="application/ld+json"
@@ -277,23 +275,19 @@ export default async function Page({ params }) {
                 <Navbar2 locale={currentLocale} />
 
                 <article>
-                    <div className="park-stage">
-                    <LandingMotion locale={currentLocale}/>
-                    <HeroSlider slides={slides} locale={currentLocale} />
-                    </div>
-                    <Showcase locale={currentLocale} />
-
+                    <Intro locale={currentLocale} slides={slides} />
+                    <ArcadeLibrary locale={currentLocale} slides={slides} />
                     {/* Video Section */}
                     <VideoSection locale={currentLocale} />
-
-                    {/* About Section */}
-                    <AboutSection locale={currentLocale} />
 
                     {/* Products Section */}
                     <section aria-labelledby="products-heading">
                         <h2 id="products-heading" className="sr-only">لیست تجهیزات شهربازی و لیزرتگ</h2>
                         <ProductsSection locale={currentLocale} />
                     </section>
+
+                    {/* About Section */}
+                    <AboutSection locale={currentLocale} />
 
                     {/* News Section */}
                     <section aria-labelledby="news-heading">

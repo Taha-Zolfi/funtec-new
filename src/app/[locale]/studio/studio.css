@@ -1025,3 +1025,6 @@ body:has(.r-dialog[open]) {
     padding: 6px 12px;
   }
 }
+.brand-original { display:block; width:68px; height:auto; object-fit:contain }
+.r-foot .brand-original { width:92px }
+@media(max-width:700px){.r-bar .brand-original{width:54px}}

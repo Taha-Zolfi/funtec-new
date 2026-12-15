@@ -6,14 +6,7 @@ import { attractions } from '../attractions'
 export const copy = (locale, fa, en, ar) => ({ fa, en, ar })[locale] || fa
 export const number = (n) => String(n).padStart(2, '0')
 export function Wordmark() {
-  return (
-    <strong className="r-logo" dir="ltr" aria-label="FunTec">
-      <svg viewBox="0 0 42 38" aria-hidden="true">
-        <path fill="currentColor" d="M12 2H42L34 11H9L2 2H12ZM10 15H35L26 24H19L6 38Z" />
-      </svg>
-      FUN<span>TEC</span>
-    </strong>
-  )
+  return <img src="/logo.webp" width="68" height="68" alt="FunTec" className="brand-original" />
 }
 export function Sign({ children }) {
   return (
