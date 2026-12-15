@@ -171,6 +171,12 @@ export default function Navbar2({ locale = 'fa' }) {
       <dialog
         ref={box}
         className="r-dialog"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape') {
+            e.preventDefault()
+            box.current.close()
+          }
+        }}
         aria-label={t[8]}
         onClick={(e) => {
           if (e.target === box.current || e.target.closest('a')) box.current.close()

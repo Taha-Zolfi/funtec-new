@@ -1,9 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import Image from 'next/image'
-import Link from 'next/link'
 
 const ProductsSection = ({ locale = 'fa' }) => {
   const { t } = useTranslation('home')

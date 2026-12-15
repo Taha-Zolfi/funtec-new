@@ -1,13 +1,11 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
 
 const NewsGrid = ({ locale = 'fa', initialNews = [] }) => {
   const { t } = useTranslation('home')
   const [news, setNews] = useState(initialNews)
-  const [isVisible, setIsVisible] = useState(true)
-  const sectionRef = useRef(null)
 
   // به‌روزرسانی state وقتی initialNews تغییر می‌کند (از server-side)
   useEffect(() => {
@@ -52,7 +50,6 @@ const NewsGrid = ({ locale = 'fa', initialNews = [] }) => {
     return null
   }
 
-  if (!news.length) return null
   return (
     <section className="r-block r-bound" id="news">
       <Title tag={t('newsSection.badge')} title={t('newsSection.title')}>

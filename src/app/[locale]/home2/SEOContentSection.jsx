@@ -72,7 +72,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
 
     return (
         <section
-            className="seo-content-section uni-sec"
+            id="guide" className="seo-content-section uni-sec"
             dir={direction}
             aria-labelledby="seo-section-title"
         >
@@ -98,6 +98,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         dangerouslySetInnerHTML={{ __html: t('seoSection.intro') }}
                     />
                     <p className="seo-price-pill">{t('seoSection.priceListHighlight')}</p>
+                {locale==='fa'&&<nav className="park-toc" aria-label="فهرست راهنمای خرید">{[['roadmap','مسیر راه‌اندازی'],['returns','مقایسه هزینه‌ها'],['planning','راهنمای خرید'],['locations','شهرهای تحت پوشش'],['guide-faq','پرسش‌ها']].map(([id,text])=><a href={'#'+id} key={id}>{text} ↓</a>)}</nav>}
                 </header>
                 {/* 2. Hero banner */}
                 <figure className="seo-banner">
@@ -115,7 +116,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                 </figure>
 
                 {/* 3. Setup roadmap (HowTo) */}
-                <div className="seo-block">
+                <div id="roadmap" className="seo-block">
                     <div className="seo-block-head">
                         <span className="seo-kicker">
                             <SeoIcon name="route" /> نقشه راه سرمایه‌گذاری
@@ -211,7 +212,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                 </article>
 
                 {/* 7. ROI table */}
-                <div className="seo-block">
+                <div id="returns" className="seo-block">
                     <div className="seo-block-head">
                         <span className="seo-kicker">
                             <SeoIcon name="chart" /> تحلیل اقتصادی ۱۴۰۵
@@ -244,7 +245,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                     <p className="seo-table-note">{t('seoSection.roiTable.note')}</p>
                 </div>
                 {/* 8. Long-form article with sticky sidebar */}
-                <div className="seo-longform">
+                <div id="planning" className="seo-longform">
                     <aside className="seo-aside" aria-hidden="true">
                         <div className="seo-aside-sticky">
                             <figure className="seo-character">
@@ -296,7 +297,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                     </article>
                 </div>
                 {/* 9. Coverage */}
-                <div className="seo-block">
+                <div id="locations" className="seo-block">
                     <div className="seo-block-head">
                         <span className="seo-kicker">
                             <SeoIcon name="pin" /> پوشش سراسری
@@ -314,7 +315,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                 </div>
 
                 {/* 10. Investor FAQ */}
-                <div className="seo-block">
+                <div id="guide-faq" className="seo-block">
                     <div className="seo-block-head">
                         <h3 className="seo-block-title">{t('seoSection.faq.title')}</h3>
                     </div>

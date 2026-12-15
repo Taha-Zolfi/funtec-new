@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { 
@@ -95,6 +95,7 @@ const AboutSection = ({ locale = 'fa' }) => {
             1. EDITORIAL HEADER & BRAND STATURE
             =================================================================== */}
         <header className="about-header">
+          <div className="park-intro">
           <div className="about-badge-wrap">
             <span className="about-badge">
               <Sparkles size={14} className="badge-icon" />
@@ -121,6 +122,7 @@ const AboutSection = ({ locale = 'fa' }) => {
             )}
           </h2>
 
+          </div>
           <p className="about-lead">
             {locale === 'fa' ? (
               <>

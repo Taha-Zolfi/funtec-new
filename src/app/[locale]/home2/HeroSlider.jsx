@@ -1,4 +1,5 @@
 'use client'
+import NightLights from './NightLights'
 import { useRef, useState } from 'react'
 import { ArrowUpLeft, ArrowLeft, ArrowRight, Play, X } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
@@ -52,6 +53,12 @@ export default function HeroSlider({ slides, locale, Heading = 'h1' }) {
     <section
       className={'r-hero ' + (first ? 'r-rush' : 'r-other')}
       aria-roledescription="carousel"
+      aria-label={copy(locale, 'معرفی فان‌تک', 'FunTec highlights', 'أبرز المنتجات')}
+      onKeyDown={(e) => {
+        if (e.target.closest('dialog')) return
+        if (e.key === 'ArrowLeft') change(-1)
+        if (e.key === 'ArrowRight') change(1)
+      }}
       onTouchStart={(e) => (start.current = e.touches[0])}
       onTouchEnd={(e) => {
         const touch = e.changedTouches[0],
@@ -60,13 +67,15 @@ export default function HeroSlider({ slides, locale, Heading = 'h1' }) {
           change(Math.sign(dx) * (locale === 'en' ? -1 : 1))
       }}
     >
-      <img
-        key={index}
-        className="r-scene"
-        fetchPriority="high"
-        src={first ? '/studio/midnight.webp' : slide.image || '/seo-hero.webp'}
-        alt=""
-      />
+      <div key={index} className="park-scene">
+        <img
+          className="r-scene"
+          fetchPriority="high"
+          src={first ? '/studio/midnight.webp' : slide.image || '/seo-hero.webp'}
+          alt=""
+        />
+        {first && Heading === 'h1' && <NightLights />}
+      </div>
       <div className="r-bound r-deck">
         <div key={slide.id} className="r-story" aria-live="polite">
           {first && fa ? (
@@ -81,7 +90,7 @@ export default function HeroSlider({ slides, locale, Heading = 'h1' }) {
           <Heading>
             {first && fa ? (
               <>
-                طراحی و ساخت
+                <span>طراحی و ساخت</span>
                 <br />
                 <em>تجهیزات شهربازی</em>
               </>

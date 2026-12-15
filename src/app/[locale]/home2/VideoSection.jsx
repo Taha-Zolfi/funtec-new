@@ -1,30 +1,15 @@
 'use client'
 
-import { useRef, useEffect, useState } from 'react'
+import { useState, useRef } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
-import {
-  FiZap,
-  FiTarget,
-  FiUsers,
-  FiPlay,
-  FiRadio,
-  FiActivity,
-  FiChevronLeft,
-  FiChevronRight,
-} from 'react-icons/fi'
+import { Play } from 'lucide-react'
 import { siteUrl, getUrl } from '@/lib/utils'
-
-/* ============================================================================
-   VIDEO SECTION — "Arena Live" tactical combat-feed redesign (home2)
-   The laser-tag footage runs full-bleed behind a cinematic HUD: corner
-   brackets, a live status bar, a specs readout and a telemetry panel — the
-   AboutSection "dark luxury, zero glassmorphism" language applied to media.
-   ============================================================================ */
-
+import { Sign, Jump, copy } from '../studio/Kit'
 const POSTER = '/laser-tag-mega-arena.webp'
 
 const VideoSection = ({ locale = 'fa' }) => {
+  const player = useRef(null)
+  const [started, start] = useState(false)
   const isFa = locale === 'fa'
   const localized = (path) => getUrl(locale, path)
 
@@ -34,9 +19,9 @@ const VideoSection = ({ locale = 'fa' }) => {
         title: 'هیجان بی‌پایان با تجهیزات لیزرتگ حرفه‌ای',
         lead: 'تجربهٔ بازی اکشن و واقع‌گرایانه با جلیقه‌های ضدضربهٔ بی‌سیم، تفنگ‌های لیزری کالیبره‌شده و هستهٔ مرکزی ثبت لحظه‌ای امتیاز. انتخابی سودآور و پرمخاطب برای شهربازی‌های مدرن و مراکز تفریحی سراسر ایران.',
         specs: [
-          { icon: FiRadio, text: 'ارتباط بی‌سیم امن و بدون لگ روی فرکانس اختصاصی' },
-          { icon: FiTarget, text: 'سنسورهای فوتودیود میلی‌ثانیه‌ای با بازخورد صوت و ویبره' },
-          { icon: FiUsers, text: 'پشتیبانی همزمان تا ۴۸ بازیکن در چند تیم مجزا' },
+          { text: 'ارتباط بی‌سیم امن و بدون لگ روی فرکانس اختصاصی' },
+          { text: 'سنسورهای فوتودیود میلی‌ثانیه‌ای با بازخورد صوت و ویبره' },
+          { text: 'پشتیبانی همزمان تا ۴۸ بازیکن در چند تیم مجزا' },
         ],
         primary: 'مشخصات فنی و قیمت لیزرتگ',
         secondary: 'درخواست دمو حضوری و مشاوره',
@@ -55,9 +40,9 @@ const VideoSection = ({ locale = 'fa' }) => {
         title: 'Limitless Action with Pro Laser Tag Systems',
         lead: 'Immersive tactical gameplay with wireless smart vests, calibrated laser phasers and a real-time synchronized scoring core — a high-traffic, high-margin attraction for modern arcades and entertainment centers.',
         specs: [
-          { icon: FiRadio, text: 'Dedicated-frequency wireless link with zero latency' },
-          { icon: FiTarget, text: 'Millisecond photodiode sensors with haptic & audio feedback' },
-          { icon: FiUsers, text: 'Simultaneous support for up to 48 players across multiple teams' },
+          { text: 'Dedicated-frequency wireless link with zero latency' },
+          { text: 'Millisecond photodiode sensors with haptic & audio feedback' },
+          { text: 'Simultaneous support for up to 48 players across multiple teams' },
         ],
         primary: 'Specs & Pricing',
         secondary: 'Request Demo & Consult',
@@ -103,7 +88,28 @@ const VideoSection = ({ locale = 'fa' }) => {
           </div>
         </div>
         <div>
-          <video controls playsInline preload="none" poster={POSTER} src="/lazertagvid.mp4" />
+          <div className="park-screen">
+            <video
+              ref={player}
+              controls={started}
+              onEnded={() => start(false)}
+              playsInline
+              preload="none"
+              poster={POSTER}
+              src="/lazertagvid.mp4"
+            />
+            {!started && (
+              <button
+                aria-label={copy(locale, 'پخش ویدیو', 'Play video', 'شاهد الفيديو')}
+                onClick={() => {
+                  start(true)
+                  player.current.play().catch(() => {})
+                }}
+              >
+                <Play fill="currentColor" />
+              </button>
+            )}
+          </div>
           <aside aria-label={c.panelKicker}>
             {c.stats.map((st) => (
               <div key={st.label}>
@@ -121,4 +127,3 @@ const VideoSection = ({ locale = 'fa' }) => {
   )
 }
 export default VideoSection
-import { Sign, Jump } from '../studio/Kit'

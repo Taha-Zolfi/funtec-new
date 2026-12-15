@@ -7,6 +7,8 @@ import VideoSection from './home2/VideoSection'
 import FAQSection from './home2/FAQSection'
 import ContactSection from './home2/ContactSection'
 import SEOContentSection from './home2/SEOContentSection'
+import LandingMotion from './home2/LandingMotion'
+import './home2/landing.css'
 import Navbar2 from './home2/Navbar2'
 
 import initTranslations from '../i18n'
@@ -260,7 +262,7 @@ export default async function Page({ params }) {
             locale={currentLocale}
             resources={resources}
         >
-            <main className="home2-container" itemScope itemType="https://schema.org/WebPage">
+            <main className="home2-container park" id="park-top" itemScope itemType="https://schema.org/WebPage">
 
                 <script
                     type="application/ld+json"
@@ -275,7 +277,10 @@ export default async function Page({ params }) {
                 <Navbar2 locale={currentLocale} />
 
                 <article>
+                    <div className="park-stage">
+                    <LandingMotion locale={currentLocale}/>
                     <HeroSlider slides={slides} locale={currentLocale} />
+                    </div>
                     <Showcase locale={currentLocale} />
 
                     {/* Video Section */}
