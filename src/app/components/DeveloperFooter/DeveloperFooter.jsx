@@ -1,5 +1,5 @@
 import React from 'react';
-import './DeveloperFooter.css';
+
 
 const DeveloperFooter = ({ locale = 'fa' }) => {
     const isRtl = locale === 'fa' || locale === 'ar';

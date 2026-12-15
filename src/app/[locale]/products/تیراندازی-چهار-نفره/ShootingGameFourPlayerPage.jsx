@@ -469,13 +469,13 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                             <span className="text-sm font-semibold text-sky-300">{texts.heroBadgeText}</span>
                         </motion.div>
 
-                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
+                        <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
                             <span className="text-white">{texts.heroTitle}</span>
                             <br />
                             <span className="bg-gradient-to-l from-sky-400 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
                                 {texts.heroTitleHighlight}
                             </span>
-                        </h1>
+                        </h2>
 
                         <p className="text-xl sm:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
                             {texts.heroSubtitle}

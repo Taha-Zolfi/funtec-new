@@ -1,4 +1,3 @@
-import './UnifiedSection.css'
 import HeroSlider from './HeroSlider'
 import NewsGrid from './NewsGrid'
 import AboutSection from './AboutSection'
@@ -13,7 +12,6 @@ import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
 import { getNewsData } from '@/lib/data'
 import { getDb } from '@/lib/db'
-import './page.css'
 
 const i18nNamespaces = ['common', 'contact', 'home']
 

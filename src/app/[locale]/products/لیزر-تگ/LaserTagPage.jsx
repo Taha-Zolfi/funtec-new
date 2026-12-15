@@ -302,7 +302,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
             SECTION 1: HERO
         ═══════════════════════════════════════════════════════════════════ */}
         {slides && slides.length > 0 ? (
-          <HeroSlider slides={slides} locale={locale} />
+          <HeroSlider Heading="h2" slides={slides} locale={locale} />
         ) : (
           <header ref={heroRef} className="relative min-h-[100svh] overflow-hidden">
             <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
@@ -336,12 +336,12 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
                     </span>
                   </div>
 
-                  <h1 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+                  <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
                     خرید تجهیزات لیزرتگ
                     <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-400 to-orange-500 animate-gradient-x">
                       برای راه‌اندازی کسب‌وکار پرسود
                     </span>
-                  </h1>
+                  </h2>
 
                   <p className="mt-6 text-lg leading-relaxed text-slate-300 max-w-2xl">
                     <strong className="text-white">فان‌تک</strong> بزرگترین تولیدکننده و فروشنده <strong className="text-white">تجهیزات لیزرتگ</strong> در ایران.

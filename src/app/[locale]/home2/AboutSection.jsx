@@ -16,7 +16,7 @@ import {
   Sparkles,
   Compass
 } from 'lucide-react'
-import './AboutSection.css'
+
 
 const AboutSection = ({ locale = 'fa' }) => {
   const isRtl = locale === 'fa' || locale === 'ar'

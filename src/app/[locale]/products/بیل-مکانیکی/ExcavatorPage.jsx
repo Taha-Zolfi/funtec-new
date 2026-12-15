@@ -242,13 +242,13 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <span>تجهیزات شهربازی · فان‌تک</span>
                         </motion.div>
 
-                        <motion.h1
+                        <motion.h2
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}>
                             <span className="h1-main">بیل مکانیکی شنی</span>
                             <span className="h1-sub">جرثقیل دستی کودکان</span>
-                        </motion.h1>
+                        </motion.h2>
 
                         <motion.p className="hero-desc"
                             initial={{ opacity: 0, y: 18 }}

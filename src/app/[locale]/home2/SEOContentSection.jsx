@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import Image from 'next/image'
-import './SEOContentSection.css'
+
 import initTranslations from '../../i18n'
 import { siteUrl, getUrl } from '@/lib/utils'
 

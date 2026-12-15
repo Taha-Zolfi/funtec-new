@@ -1,9 +1,8 @@
-"use client"
+'use client'
 
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HelpCircle, MessageCircle, ArrowLeftRight } from 'lucide-react'
-import './FAQSection.css'
 
 const FAQSection = ({ locale = 'fa' }) => {
   const { t } = useTranslation('home')
@@ -11,14 +10,14 @@ const FAQSection = ({ locale = 'fa' }) => {
 
   return (
     <section className="faq-modern-visible uni-sec" id="faq">
-
       <div className="faq-container-visible">
-        
         {/* Header Section */}
         <div className="faq-header-v2">
           <div className="faq-badge-v2">
             <HelpCircle size={16} />
-            <span>{t('faqBadge') || (locale === 'fa' ? 'مرکز راهنمای فان‌تک' : 'FunTec Help Center')}</span>
+            <span>
+              {t('faqBadge') || (locale === 'fa' ? 'مرکز راهنمای فان‌تک' : 'FunTec Help Center')}
+            </span>
           </div>
           <h2 className="faq-main-title">
             {t('faqTitlePart1')} <span className="highlight-text">{t('faqTitleHighlight')}</span>
@@ -29,21 +28,15 @@ const FAQSection = ({ locale = 'fa' }) => {
         {/* FAQ Grid - All items open for SEO */}
         <div className="faq-content-grid">
           {faqs.map((faq, index) => (
-            <article key={index} className="faq-card-static" itemScope itemType="https://schema.org/Question">
-              <div className="faq-card-icon">
-                <span className="faq-number-badge">{index + 1}</span>
+            <details className="r-fold" key={index} itemScope itemType="https://schema.org/Question">
+              <summary itemProp="name">
+                <small>{String(index + 1).padStart(2, '0')}</small>
+                {faq.question}
+              </summary>
+              <div itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
+                <p itemProp="text">{faq.answer}</p>
               </div>
-              <div className="faq-card-body">
-                <h3 className="faq-question-static" itemProp="name">
-                  {faq.question}
-                </h3>
-                <div className="faq-answer-static" itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
-                  <div itemProp="text">
-                    {faq.answer}
-                  </div>
-                </div>
-              </div>
-            </article>
+            </details>
           ))}
         </div>
 
@@ -54,8 +47,8 @@ const FAQSection = ({ locale = 'fa' }) => {
             <div className="cta-content">
               <h4>{locale === 'fa' ? 'هنوز سوالی دارید؟' : 'Still have questions?'}</h4>
               <p>
-                {locale === 'fa' 
-                  ? 'کارشناسان فنی ما آماده مشاوره رایگان برای راه اندازی مرکز تفریحی شما هستند.' 
+                {locale === 'fa'
+                  ? 'کارشناسان فنی ما آماده مشاوره رایگان برای راه اندازی مرکز تفریحی شما هستند.'
                   : 'Our technical experts are ready to provide free consultation for your entertainment center.'}
               </p>
             </div>
@@ -65,7 +58,6 @@ const FAQSection = ({ locale = 'fa' }) => {
             </a>
           </div>
         </div>
-
       </div>
     </section>
   )

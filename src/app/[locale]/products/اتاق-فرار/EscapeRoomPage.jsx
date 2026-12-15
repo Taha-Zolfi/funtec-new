@@ -462,7 +462,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                     </div>
                     <div className="er-hero-content">
                         <div className="er-hero-badge">PROFESSIONAL ESCAPE ROOM</div>
-                        <h1 className="er-hero-title">{texts.heroTitle}</h1>
+                        <h2 className="er-hero-title">{texts.heroTitle}</h2>
                         <p className="er-hero-subtitle">{texts.heroSubtitle}</p>
                         <p className="er-hero-description">{texts.heroDescription}</p>
                         <div className="er-hero-actions">

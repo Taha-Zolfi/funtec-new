@@ -1,40 +1,28 @@
-import Link from 'next/link'
-import { ArrowUpLeft, ArrowLeft, ArrowRight } from 'lucide-react'
-import { getUrl } from '@/lib/utils'
+import { Title, More, Poster, copy } from '../studio/Kit'
 import { attractions } from '../attractions'
-
+import { getUrl } from '@/lib/utils'
 export default function Showcase({ locale }) {
-  const [title, all] = {
-    fa: ['محصولات منتخب', 'همه محصولات'],
-    ar: ['منتجات مختارة', 'كل المنتجات'],
-    en: ['Featured attractions', 'All products'],
-  }[locale]
   return (
-    <section className="ft-wrap ft-show">
-      <div>
-        <h2>{title}</h2>
-        <Link href={getUrl(locale, '/products')}>
-          {all}
-          {locale === 'en' ? <ArrowRight /> : <ArrowLeft />}
-        </Link>
-      </div>
-      <div>
-        {attractions.slice(0, 4).map((a) => (
-          <Link
-            prefetch={false}
-            key={a.slug}
-            href={getUrl(locale, '/products/' + a.slug)}
-            style={{ '--tone': a.color }}
-          >
-            <img src={a.image} loading="lazy" alt="" />
-            <span>
-              <small>{locale === 'fa' ? a.category : a.en}</small>
-              {a[locale]}
-            </span>
-            <ArrowUpLeft />
-          </Link>
-        ))}
-      </div>
-    </section>
+    <>
+      <section className="r-bound r-block" id="discover">
+        <Title tag="" title={copy(locale, 'محصولات منتخب', 'Pick your game', 'اختر لعبتك')}>
+          <More href={getUrl(locale, '/products')}>
+            {copy(locale, 'همه محصولات', 'All products', 'كل المنتجات')}
+          </More>
+        </Title>
+        <div className="r-grid">
+          {attractions.slice(0, 4).map((a, i) => (
+            <Poster key={a.slug} a={a} index={i} locale={locale} />
+          ))}
+        </div>
+        {locale === 'fa' && (
+          <p className="r-summary">
+            خرید تجهیزات شهربازی سرپوشیده و فضای باز با استاندارد ملی.{' '}
+            <a href="/fa/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices">لیست قیمت ۱۴۰۵</a> و{' '}
+            <a href="/fa/contact">مشاوره رایگان راه‌اندازی</a>
+          </p>
+        )}
+      </section>
+    </>
   )
 }

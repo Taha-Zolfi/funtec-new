@@ -1,8 +1,8 @@
 'use client'
 
-import Link from 'next/link'
-import { attractions, buyingNotes } from '@/app/[locale]/attractions'
-import { getUrl } from '@/lib/utils'
+import Experience from '@/app/[locale]/studio/Experience'
+import { attractions } from '@/app/[locale]/attractions'
+
 import React, { useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import DBContentBanner from '@/app/admin/components/DBContentBanner'
@@ -36,19 +36,8 @@ export default function ProductPageShell({ slug, locale, children }) {
   }, [])
 
   const current = attractions.find((a) => a.slug === slug)
-  const next = attractions[(attractions.indexOf(current) + 1) % attractions.length]
-  const [home, products, contact, more] = {
-    fa: ['خانه', 'محصولات', 'مشاوره و استعلام قیمت', 'محصول بعدی'],
-    en: ['Home', 'Products', 'Request a quote', 'Next product'],
-    ar: ['الرئيسية', 'المنتجات', 'طلب السعر', 'المنتج التالي'],
-  }[locale || 'fa']
   return (
-    <div className="ft-detail" style={{ '--tone': current?.color || 'var(--sky)' }}>
-      <nav className="ft-trail ft-wrap" aria-label={products}>
-        <Link href={getUrl(locale, '/')}>{home}</Link>
-        <Link href={getUrl(locale, '/products')}>{products}</Link>
-        <strong>{current?.[locale] || slug.replaceAll('-', ' ')}</strong>
-      </nav>
+    <>
       <DBContentBanner entityType="hardcoded_product" entitySlug={slug} locale={locale} />
       <ApplyVisualEdits
         entityType="visual"
@@ -56,19 +45,9 @@ export default function ProductPageShell({ slug, locale, children }) {
         entitySlugs={visualSlugs}
         locale={locale || 'fa'}
       />
-      {children}
-      {locale === 'fa' && current && (
-        <aside className="ft-buy ft-wrap">
-          <h2>پیش از خرید {current.fa}</h2>
-          <p>{buyingNotes[current.slug]}</p>
-        </aside>
-      )}
-      <div className="ft-next ft-wrap">
-        <Link href={getUrl(locale, '/contact')}>{contact}</Link>
-        <Link href={getUrl(locale, '/products/' + next.slug)}>
-          {more} · {next[locale]}
-        </Link>
-      </div>
-    </div>
+      <Experience key={slug} current={current} locale={locale}>
+        {children}
+      </Experience>
+    </>
   )
 }

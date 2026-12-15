@@ -295,12 +295,12 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
                   </span>
                 </div>
 
-                <h1 className="mt-6 text-5xl font-black leading-tight sm:text-6xl md:text-7xl drop-shadow-2xl">
+                <h2 className="mt-6 text-5xl font-black leading-tight sm:text-6xl md:text-7xl drop-shadow-2xl">
                   خرید و ساخت
                   <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-red-500 via-orange-600 to-red-800 animate-gradient-x">
                     کلبه وحشت و تونل وحشت
                   </span>
-                </h1>
+                </h2>
 
                 <p className="mt-6 text-lg sm:text-xl leading-relaxed text-slate-300 max-w-2xl drop-shadow-md">
                   فان‌تک؛ برترین <strong>تولید کننده کلبه وحشت</strong> و عمارت‌های تسخیر شده در ایران.

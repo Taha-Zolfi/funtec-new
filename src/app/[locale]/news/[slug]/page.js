@@ -240,13 +240,14 @@ export default async function NewsDetailsPage({ params }) {
       <TranslationsProvider namespaces={i18nNamespaces} locale={locale} resources={resources}>
         <main className="custom-news-loader">
           <Navbar2 locale={locale} />
+          <Reading locale={locale}/>
           {video && (
             <div className="custom-news-video-wrap">
               {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
               <video src={video} poster={videoPosterUrl(video)} controls playsInline preload="none" />
             </div>
           )}
-          <Component locale={locale} />
+          <div className="r-reading"><Component locale={locale} /></div>
         </main>
       </TranslationsProvider>
     );
@@ -327,8 +328,15 @@ export default async function NewsDetailsPage({ params }) {
     >
       <NewsPageVisualShell slug={decodedSlug} locale={locale}>
         <Navbar2 locale={locale} />
-        <NewsDetail initialArticle={articleData} relatedArticles={relatedArticles} locale={locale} />
+        <Reading locale={locale}/>
+        <div className="r-reading"><NewsDetail initialArticle={articleData} relatedArticles={relatedArticles} locale={locale} /></div>
       </NewsPageVisualShell>
     </TranslationsProvider>
   );
+}
+
+import {Sign,copy} from '../../studio/Kit'
+import Link from 'next/link'
+function Reading({locale}){
+return <div className="r-mast"><div className="r-bound"><Sign>FUNTEC　/　JOURNAL</Sign><Link href={(locale==='fa'?'':'/'+locale)+'/news'}>{copy(locale,'همه مقاله‌ها','All articles','كل المقالات')} ←</Link></div></div>
 }

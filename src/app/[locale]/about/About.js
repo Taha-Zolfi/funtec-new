@@ -3,7 +3,7 @@
 
 import AboutClient from './AboutClient'
 import { useTranslation } from 'react-i18next'
-import './About.css'
+
 
 export default function AboutPage() {
   const { t, i18n } = useTranslation('about');

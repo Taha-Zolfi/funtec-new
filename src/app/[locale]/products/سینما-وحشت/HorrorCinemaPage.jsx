@@ -518,7 +518,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
           </div>
           <div className="hc-hero-content">
             <div className="hc-hero-badge">PROFESSIONAL HORROR CINEMA SYSTEM</div>
-            <h1 className="hc-hero-title">{texts.heroTitle}</h1>
+            <h2 className="hc-hero-title">{texts.heroTitle}</h2>
             <p className="hc-hero-subtitle">{texts.heroSubtitle}</p>
             <p className="hc-hero-description">{texts.heroDescription}</p>
             <div className="hc-hero-actions">

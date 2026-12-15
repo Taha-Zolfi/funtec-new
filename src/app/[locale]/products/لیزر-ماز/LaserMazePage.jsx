@@ -365,7 +365,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             SECTION 1: HERO
         ═══════════════════════════════════════════════════════════════════ */}
         {slides && slides.length > 0 ? (
-          <HeroSlider slides={slides} locale={locale} />
+          <HeroSlider Heading="h2" slides={slides} locale={locale} />
         ) : (
           <header ref={heroRef} className="relative min-h-[100svh] overflow-hidden">
           <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
@@ -399,12 +399,12 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                   </span>
                 </div>
 
-                <h1 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+                <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
                   خرید لیزر ماز
                   <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-purple-300 via-fuchsia-400 to-pink-500 animate-gradient-x">
                     و استعلام قیمت تجهیزات لیزر ماز
                   </span>
-                </h1>
+                </h2>
 
                 <p className="mt-6 text-lg leading-relaxed text-slate-300 max-w-2xl">
                   <strong className="text-white">فان‌تک</strong> برترین تولید کننده لیزر ماز و تجهیزات لیزر ماز شهربازی در ایران.

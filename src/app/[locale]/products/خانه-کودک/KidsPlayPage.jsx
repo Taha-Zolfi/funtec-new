@@ -230,11 +230,11 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                 <span className="text-sm font-bold text-pink-300 tracking-wide uppercase">مرکز تخصصی فروش تجهیزات شهربازی</span>
                             </div>
 
-                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tighter leading-[1.2]">
+                            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tighter leading-[1.2]">
                                 خرید <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500">لوازم خانه کودک</span>
                                 <br />
                                 و تجهیزات مدرن
-                            </h1>
+                            </h2>
 
                             <p className="text-xl md:text-2xl text-slate-300 mb-10 leading-relaxed max-w-3xl mx-auto font-light">
                                 فان‌تک؛ معتبرترین <strong>تولید کننده خانه کودک</strong> و مجری صفر تا صد <strong>راه اندازی شهربازی سرپوشیده</strong>. بهترین <strong>قیمت لوازم خانه کودک</strong> را از ما بخواهید.

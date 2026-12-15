@@ -1,5 +1,4 @@
 import Showcase from './home2/Showcase'
-import './home2/UnifiedSection.css'
 import HeroSlider from './home2/HeroSlider'
 import NewsGrid from './home2/NewsGrid'
 import AboutSection from './home2/AboutSection'
@@ -14,7 +13,6 @@ import initTranslations from '../i18n'
 import TranslationsProvider from '../components/TranslationsProvider'
 import { getNewsData } from '@/lib/data'
 import { siteUrl, getUrl } from '@/lib/utils'
-import './home2/page.css'
 
 const i18nNamespaces = ['common', 'contact', 'home']
 
@@ -280,11 +278,8 @@ export default async function Page({ params }) {
                     <HeroSlider slides={slides} locale={currentLocale} />
                     <Showcase locale={currentLocale} />
 
-                    {/* News Section */}
-                    <section aria-labelledby="news-heading">
-                        <h2 id="news-heading" className="sr-only">آخرین اخبار صنعت شهربازی</h2>
-                        <NewsGrid locale={currentLocale} initialNews={newsData} />
-                    </section>
+                    {/* Video Section */}
+                    <VideoSection locale={currentLocale} />
 
                     {/* About Section */}
                     <AboutSection locale={currentLocale} />
@@ -295,8 +290,11 @@ export default async function Page({ params }) {
                         <ProductsSection locale={currentLocale} />
                     </section>
 
-                    {/* Video Section */}
-                    <VideoSection locale={currentLocale} />
+                    {/* News Section */}
+                    <section aria-labelledby="news-heading">
+                        <h2 id="news-heading" className="sr-only">آخرین اخبار صنعت شهربازی</h2>
+                        <NewsGrid locale={currentLocale} initialNews={newsData} />
+                    </section>
 
                     {/* FAQ Section */}
                     <FAQSection locale={currentLocale} />

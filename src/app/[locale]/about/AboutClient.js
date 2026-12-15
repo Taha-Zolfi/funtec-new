@@ -20,7 +20,7 @@ import {
   Mail
 } from "lucide-react"
 import { api } from "@/lib/api"
-import "./About.css"
+
 
 const iconMap = {
   Shield,
