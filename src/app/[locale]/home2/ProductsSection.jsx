@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
-import GridShine from './GridShine'
 import './ProductsSection.css'
 
 const ProductsSection = ({ locale = 'fa' }) => {
@@ -15,7 +14,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
 
   const createLocalizedPath = (path) => {
     if (path.startsWith('http')) return path
-    return `/${locale}${path.startsWith('/') ? '' : '/'}${path}`
+    return `${locale==='fa'?'':'/'+locale}${path.startsWith('/') ? '' : '/'}${path}`
   }
 
   const products = [
@@ -116,7 +115,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
         'name': item.name,
         'description': item.description,
         'category': item.category,
-        'image': `https://funtecco.com${item.image}`,
+        'image': `https://funtec.ir${item.image}`,
         'brand': {
           '@type': 'Brand',
           'name': 'FunTec'
@@ -125,11 +124,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
           '@type': 'Organization',
           'name': locale === 'fa' ? 'شرکت فنی مهندسی فان‌تک' : 'FunTec Engineering'
         },
-        'offers': {
-          '@type': 'AggregateOffer',
-          'priceCurrency': 'IRR',
-          'availability': 'https://schema.org/InStock'
-        }
+        'url': 'https://funtec.ir' + createLocalizedPath(item.href)
       }
     }))
   }
@@ -144,7 +139,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
-      <GridShine seed={11} count={7} />
+
       <div className="products-container">
         {/* Header */}
         <div className="products-header">
@@ -242,7 +237,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
 
         {/* View All Button */}
         <div className="products-cta scroll-animate delay-5">
-          <Link href={`/${locale}/products`} className="products-view-all-button">
+          <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="products-view-all-button">
             <span>
               {t('productsSection.viewAll') || (locale === 'fa' ? 'مشاهده کاتالوگ کامل تجهیزات شهربازی' : 'View Complete Amusement Catalog')}
               <span className="view-all-arrow">

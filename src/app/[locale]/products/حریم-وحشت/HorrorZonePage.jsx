@@ -18,29 +18,9 @@ import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
 /* ═══════════════════════════════════════════════════════════════════════════
    ANIMATED COUNTER
 ═══════════════════════════════════════════════════════════════════════════ */
-const AnimatedCounter = ({ end, suffix = '', duration = 1400 }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: '-20% 0px -20% 0px' });
-
-  useEffect(() => {
-    if (!inView) return;
-    const startTime = performance.now();
-    const step = (t) => {
-      const p = Math.min((t - startTime) / duration, 1);
-      setCount(Math.floor(p * end));
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [inView, end, duration]);
-
-  return (
-    <span ref={ref}>
-      {count.toLocaleString('fa-IR')}
-      {suffix}
-    </span>
-  );
-};
+const AnimatedCounter = ({ end, suffix = '' }) => (
+  <span>{end.toLocaleString('fa-IR')}{suffix}</span>
+);
 
 /* ═══════════════════════════════════════════════════════════════════════════
    MAIN COMPONENT
@@ -243,7 +223,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'تجهیزات حریم وحشت و کلبه وحشت فان‌تک',
-    image: 'https://funtech.ir/horrorzone.webp',
+    image: 'https://funtec.ir/horrorzone.webp',
     description: 'تولید کننده تخصصی کلبه وحشت و تونل وحشت شهربازی با تجهیزات انیماترونیک و سناریوهای تعاملی.',
     brand: { '@type': 'Brand', name: 'FunTec' },
     offers: {
@@ -251,7 +231,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
       priceCurrency: 'IRR',
       price: '850000000',
       availability: 'https://schema.org/InStock',
-      url: `https://funtech.ir/${locale}/products/حریم-وحشت`
+      url: `https://funtec.ir${locale==='fa'?'':'/'+locale}/products/حریم-وحشت`
     }
   };
 
@@ -259,9 +239,9 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtech.ir/${locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtech.ir/${locale}/products` },
-      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'حریم وحشت' : 'Horror Zone', item: `https://funtech.ir/${locale}/products/حریم-وحشت` }
+      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}` },
+      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/products` },
+      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'حریم وحشت' : 'Horror Zone', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/products/حریم-وحشت` }
     ]
   };
 
@@ -337,7 +317,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
                   </button>
 
                   <Link
-                    href={`/${locale}/catalogue`}
+                    href={`${locale==='fa'?'':'/'+locale}/catalogue`}
                     className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-8 py-4 font-bold backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
                   >
                     <Package className="h-5 w-5" />
@@ -403,15 +383,15 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
                       دانستنی‌های حریم وحشت
                     </h3>
                     <div className="space-y-3">
-                      <Link href={`/${locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                      <Link href={`${locale==='fa'?'':'/'+locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                         <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات مدرن شهربازی</span>
                         <ChevronLeft className="h-4 w-4 text-slate-500" />
                       </Link>
-                      <Link href={`/${locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                      <Link href={`${locale==='fa'?'':'/'+locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                         <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات شهربازی سرپوشیده</span>
                         <ChevronLeft className="h-4 w-4 text-slate-500" />
                       </Link>
-                      <Link href={`/${locale}/news/لیست-قیمت-تجهیزات-شهربازی-1405`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                      <Link href={`${locale==='fa'?'':'/'+locale}/news/لیست-قیمت-تجهیزات-شهربازی-1405`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                         <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">لیست قیمت تجهیزات ۱۴۰۵</span>
                         <ChevronLeft className="h-4 w-4 text-slate-500" />
                       </Link>
@@ -720,7 +700,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
                   </button>
 
                   <Link
-                    href={`/${locale}/catalogue`}
+                    href={`${locale==='fa'?'':'/'+locale}/catalogue`}
                     className="inline-flex items-center gap-4 px-12 py-7 bg-white/5 backdrop-blur-xl border border-white/10 text-white rounded-3xl font-bold text-2xl transition-all hover:bg-white/10 hover:border-white/30"
                   >
                     <Package className="w-8 h-8 text-red-500" />

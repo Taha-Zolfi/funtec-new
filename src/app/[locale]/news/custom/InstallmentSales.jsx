@@ -128,13 +128,13 @@ const InstallmentSales = ({ locale }) => {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "اخبار و مقالات",
-                "item": "https://funtec.ir/fa/news"
+                "item": "https://funtec.ir/news"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
                 "name": "فروش اقساطی تجهیزات شهربازی",
-                "item": "https://funtec.ir/fa/news/فروش-اقساطی-وسایل-شهربازی"
+                "item": "https://funtec.ir/news/فروش-اقساطی-وسایل-شهربازی"
             }
         ]
     };

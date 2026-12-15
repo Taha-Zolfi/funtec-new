@@ -3,7 +3,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HelpCircle, MessageCircle, ArrowLeftRight } from 'lucide-react'
-import GridShine from './GridShine'
 import './FAQSection.css'
 
 const FAQSection = ({ locale = 'fa' }) => {
@@ -12,7 +11,7 @@ const FAQSection = ({ locale = 'fa' }) => {
 
   return (
     <section className="faq-modern-visible uni-sec" id="faq">
-      <GridShine seed={17} count={5} />
+
       <div className="faq-container-visible">
         
         {/* Header Section */}
@@ -60,7 +59,7 @@ const FAQSection = ({ locale = 'fa' }) => {
                   : 'Our technical experts are ready to provide free consultation for your entertainment center.'}
               </p>
             </div>
-            <a href={`/${locale}/contact`} className="cta-button">
+            <a href={`${locale==='fa'?'':'/'+locale}/contact`} className="cta-button">
               {locale === 'fa' ? 'دریافت مشاوره رایگان' : 'Get Free Consultation'}
               <ArrowLeftRight size={18} className="btn-arrow" />
             </a>

@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaMapMarkerAlt, FaTelegram, FaInstagram, FaPhone, FaHeadset, FaUsers, FaBuilding, FaChevronLeft } from 'react-icons/fa'
-import GridShine from './GridShine'
 import './ContactSection.css'
 
 const iconMap = {
@@ -22,7 +21,7 @@ const ContactSection = ({ locale = 'fa' }) => {
 
   return (
     <section className="contact-section uni-sec section-visible" ref={sectionRef} id="contact">
-      <GridShine seed={23} count={7} />
+
       <div className="contact-container">
         <motion.div
           className="contact-header"

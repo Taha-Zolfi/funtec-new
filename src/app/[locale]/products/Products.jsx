@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useEffect } from 'react'
+import { attractions } from '../attractions'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
@@ -100,44 +101,15 @@ function getProductCardImage(product) {
 
 // ─── COMPONENT ──────────────────────────────────────────────────────────────
 
+const normalize = text => String(text ?? '').toLowerCase().replace(/ك/g,'ک').replace(/ي/g,'ی').replace(/[\s\u200c-]/g,'')
+
 const Products = ({ initialProducts = [], locale = 'fa' }) => {
   const { t } = useTranslation('products')
-  const [products, setProducts] = useState(initialProducts)
-  const [loading, setLoading] = useState(!initialProducts.length)
+  const products = initialProducts
   const [showPhoneModal, setShowPhoneModal] = useState(false)
   const [activeFaq, setActiveFaq] = useState(null)
 
   const isRtl = locale === 'fa' || locale === 'ar'
-
-  useEffect(() => {
-    if (!initialProducts.length) {
-      const fetchProducts = async () => {
-        try {
-          const response = await fetch(`/api/products?locale=${locale}`)
-          if (!response.ok) throw new Error('Failed to fetch products')
-          const data = await response.json()
-          const productsArray = Array.isArray(data) ? data : (data.data || [])
-          setProducts(productsArray)
-        } catch (error) {
-          console.error('Error fetching products:', error)
-        } finally {
-          setLoading(false)
-        }
-      }
-      fetchProducts()
-    } else {
-      setLoading(false)
-    }
-  }, [initialProducts.length, locale])
-
-  if (loading && products.length === 0 && initialProducts.length === 0) {
-    return (
-      <div className="products-page-loading">
-        <div className="loading-spinner"></div>
-        <p>{t('list.loading')}</p>
-      </div>
-    )
-  }
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -156,10 +128,16 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
     }
   }
 
+  const [query,setQuery] = useState('')
+  const [searchLabel,empty] = {
+    fa:['جست‌وجو در تجهیزات شهربازی','محصولی با این نام پیدا نشد.'],
+    en:['Search attractions','No matching attractions.'],
+    ar:['البحث عن المنتجات','لا توجد نتائج.']
+  }[locale]
   const filteredProducts = products.filter(product => {
     const name = (product.name || '').toLowerCase()
     const excluded = ['اسلپر', 'هند اسپید', 'هنداسپید', 'ایرهاکی']
-    return !excluded.some(ex => name.includes(ex.toLowerCase()))
+    return normalize(name+' '+product.slug).includes(normalize(query)) && !excluded.some(ex => name.includes(ex.toLowerCase()))
   })
 
   return (
@@ -176,23 +154,15 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
         itemType="https://schema.org/WebPageElement"
         aria-label={locale === 'fa' ? 'معرفی تجهیزات شهربازی فان‌تک' : 'FunTech Amusement Equipment'}
       >
-        <div className="pp-hero-particles" aria-hidden="true">
-          {Array.from({ length: 20 }).map((_, i) => (
-            <span key={i} className={`pp-particle pp-particle-${i % 5}`} style={{ '--delay': `${i * 0.3}s`, '--x': `${Math.random() * 100}%` }} />
-          ))}
-        </div>
-        <div className="pp-hero-bg-glow" aria-hidden="true" />
-        <div className="pp-hero-bg-grid" aria-hidden="true" />
-
         <motion.div
           className="pp-hero-content"
-          initial={{ opacity: 0, y: 30 }}
+          initial={false}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
         >
           <motion.span
             className="pp-hero-badge"
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
           >
@@ -222,7 +192,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
               <motion.div
                 key={i}
                 className="pp-hero-stat"
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 + i * 0.1 }}
               >
@@ -234,7 +204,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
           </div>
 
           <div className="pp-hero-actions">
-            <Link href={`/${locale}/catalogue`} className="pp-btn pp-btn-primary">
+            <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="pp-btn pp-btn-primary">
               <FiEye size={20} aria-hidden="true" />
               <span>{t('list.products2.hero.viewButton')}</span>
             </Link>
@@ -244,55 +214,6 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
             </button>
           </div>
         </motion.div>
-      </section>
-
-      {/* ── INTRO / FEATURES ─────────────────────────────────────────────── */}
-      <section className="pp-intro-section" aria-labelledby="features-heading">
-        <div className="pp-container">
-          <motion.div
-            className="pp-section-header"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <span className="pp-section-tag">
-              {locale === 'fa' ? 'چرا فان‌تک؟' : 'Why FunTech?'}
-            </span>
-            <h2 id="features-heading" dangerouslySetInnerHTML={{ __html: t('list.products2.intro.title') }} />
-            <p dangerouslySetInnerHTML={{ __html: t('list.products2.intro.description') }} />
-          </motion.div>
-
-          <div className="pp-features-grid" role="list">
-            {[
-              { icon: Factory, key: "local", stat: locale === 'fa' ? 'تولید داخلی' : 'Local Mfg.' },
-              { icon: Globe, key: "import", stat: locale === 'fa' ? 'واردات مستقیم' : 'Direct Import' },
-              { icon: Wrench, key: "service", stat: locale === 'fa' ? 'خدمات پس از فروش' : 'After-Sale' },
-              { icon: BadgeDollarSign, key: "price", stat: locale === 'fa' ? 'قیمت کارخانه' : 'Factory Price' },
-              { icon: Target, key: "consult", stat: locale === 'fa' ? 'مشاوره رایگان' : 'Free Consult' },
-              { icon: Rocket, key: "fast", stat: locale === 'fa' ? 'تحویل سریع' : 'Fast Delivery' },
-              { icon: Lightbulb, key: "innovation", stat: locale === 'fa' ? 'نوآوری' : 'Innovation' },
-              { icon: Star, key: "quality", stat: locale === 'fa' ? 'کیفیت برتر' : 'Top Quality' }
-            ].map((feature, idx) => (
-              <motion.div
-                key={feature.key}
-                className="pp-feature-card"
-                role="listitem"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.07, duration: 0.5 }}
-              >
-                <div className="pp-feature-icon-wrapper" aria-hidden="true">
-                  <feature.icon className="pp-feature-icon" size={28} />
-                </div>
-                <div className="pp-feature-stat">{feature.stat}</div>
-                <h3>{t(`list.products2.intro.features.${feature.key}.title`)}</h3>
-                <p>{t(`list.products2.intro.features.${feature.key}.description`)}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
       </section>
 
       {/* ── PRODUCTS GRID ────────────────────────────────────────────────── */}
@@ -305,7 +226,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
         <div className="pp-container">
           <motion.div
             className="pp-section-header"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
@@ -318,24 +239,28 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
             <p>{t('list.products2.display.subtitle')}</p>
           </motion.div>
 
+          <input type="search" className="ft-search" aria-label={searchLabel} placeholder={searchLabel}
+            value={query} onChange={event=>setQuery(event.target.value)} />
+          {!filteredProducts.length && <p role="status">{empty}</p>}
           <motion.div
             className="pp-products-grid"
             variants={containerVariants}
-            initial="hidden"
+            initial="visible"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
           >
             {filteredProducts.map((product, idx) => {
-              const isComingSoon = (product.name || '').includes('آتش نشان')
+              const isComingSoon = !product.slug && !product.id
               const productImage = getProductCardImage(product)
               const canonicalSlug = ['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball'].includes(product.slug)
                 ? 'بسکتبال-شهربازی'
                 : (product.slug || product.id)
-              const productHref = isComingSoon ? '#' : `/${locale}/products/${canonicalSlug}`
+              const productHref = isComingSoon ? '#' : `${locale==='fa'?'':'/'+locale}/products/${canonicalSlug}`
 
               return (
                 <motion.article
                   key={product.id}
+                  style={{'--tone': attractions.find(a=>a.slug===canonicalSlug)?.color || 'var(--sky)'}}
                   className={`pp-product-card ${isComingSoon ? 'is-coming-soon' : ''}`}
                   variants={itemVariants}
                   itemScope
@@ -431,6 +356,55 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
         </div>
       </section>
 
+      {/* ── INTRO / FEATURES ─────────────────────────────────────────────── */}
+      <section className="pp-intro-section" aria-labelledby="features-heading">
+        <div className="pp-container">
+          <motion.div
+            className="pp-section-header"
+            initial={false}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <span className="pp-section-tag">
+              {locale === 'fa' ? 'چرا فان‌تک؟' : 'Why FunTech?'}
+            </span>
+            <h2 id="features-heading" dangerouslySetInnerHTML={{ __html: t('list.products2.intro.title') }} />
+            <p dangerouslySetInnerHTML={{ __html: t('list.products2.intro.description') }} />
+          </motion.div>
+
+          <div className="pp-features-grid" role="list">
+            {[
+              { icon: Factory, key: "local", stat: locale === 'fa' ? 'تولید داخلی' : 'Local Mfg.' },
+              { icon: Globe, key: "import", stat: locale === 'fa' ? 'واردات مستقیم' : 'Direct Import' },
+              { icon: Wrench, key: "service", stat: locale === 'fa' ? 'خدمات پس از فروش' : 'After-Sale' },
+              { icon: BadgeDollarSign, key: "price", stat: locale === 'fa' ? 'قیمت کارخانه' : 'Factory Price' },
+              { icon: Target, key: "consult", stat: locale === 'fa' ? 'مشاوره رایگان' : 'Free Consult' },
+              { icon: Rocket, key: "fast", stat: locale === 'fa' ? 'تحویل سریع' : 'Fast Delivery' },
+              { icon: Lightbulb, key: "innovation", stat: locale === 'fa' ? 'نوآوری' : 'Innovation' },
+              { icon: Star, key: "quality", stat: locale === 'fa' ? 'کیفیت برتر' : 'Top Quality' }
+            ].map((feature, idx) => (
+              <motion.div
+                key={feature.key}
+                className="pp-feature-card"
+                role="listitem"
+                initial={false}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.07, duration: 0.5 }}
+              >
+                <div className="pp-feature-icon-wrapper" aria-hidden="true">
+                  <feature.icon className="pp-feature-icon" size={28} />
+                </div>
+                <div className="pp-feature-stat">{feature.stat}</div>
+                <h3>{t(`list.products2.intro.features.${feature.key}.title`)}</h3>
+                <p>{t(`list.products2.intro.features.${feature.key}.description`)}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── SEO KEYWORD BLOCKS ───────────────────────────────────────────── */}
       {locale === 'fa' && (
         <section
@@ -440,7 +414,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
           <div className="pp-container">
             <motion.div
               className="pp-section-header"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
@@ -453,7 +427,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
                 <motion.article
                   key={block.id}
                   className="pp-seo-content-block"
-                  initial={{ opacity: 0, y: 25 }}
+                  initial={false}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: idx * 0.1 }}
@@ -488,7 +462,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
           <div className="pp-container pp-faq-container">
             <motion.div
               className="pp-section-header"
-              initial={{ opacity: 0, y: 20 }}
+              initial={false}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
@@ -604,7 +578,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
           <div className="pp-cta-glow" aria-hidden="true" />
           <motion.div
             className="pp-cta-icon-row"
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={false}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
           >
@@ -614,7 +588,7 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
           </motion.div>
           <motion.h2
             id="cta-heading"
-            initial={{ opacity: 0, y: 20 }}
+            initial={false}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             dangerouslySetInnerHTML={{ __html: t('list.products2.cta.title') }}

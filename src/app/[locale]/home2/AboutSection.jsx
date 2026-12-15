@@ -16,7 +16,6 @@ import {
   Sparkles,
   Compass
 } from 'lucide-react'
-import GridShine from './GridShine'
 import './AboutSection.css'
 
 const AboutSection = ({ locale = 'fa' }) => {
@@ -88,7 +87,7 @@ const AboutSection = ({ locale = 'fa' }) => {
       aria-labelledby="about-heading"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-      <GridShine seed={7} count={5} />
+
       
       <div className="about-container">
         
@@ -257,11 +256,11 @@ const AboutSection = ({ locale = 'fa' }) => {
               </p>
             </div>
             <div className="cta-actions">
-              <Link href={`/${locale}/contact`} className="about-primary-btn">
+              <Link href={`${locale==='fa'?'':'/'+locale}/contact`} className="about-primary-btn">
                 <span>{locale === 'fa' ? 'درخواست استعلام قیمت و مشاوره' : 'Request Pricing & Consultation'}</span>
                 <ArrowIcon size={18} />
               </Link>
-              <Link href={`/${locale}/products`} className="about-secondary-btn">
+              <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="about-secondary-btn">
                 <span>{locale === 'fa' ? 'کاتالوگ محصولات' : 'View Products'}</span>
               </Link>
             </div>

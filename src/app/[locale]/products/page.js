@@ -2,9 +2,9 @@ import Products from './Products'
 import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
 import Navbar2 from '../home2/Navbar2'
-import { getProductsData } from '@/lib/data'
+import { publicProducts } from '../publicProducts'
 import { siteUrl, getUrl } from '@/lib/utils'
-import Script from 'next/script'
+
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
@@ -69,12 +69,7 @@ export default async function ProductsPage({ params }) {
   const { locale } = await params
   const { resources } = await initTranslations(locale, i18nNamespaces)
 
-  let productsData = []
-  try {
-    productsData = await getProductsData({ locale })
-  } catch (error) {
-    console.error("Error fetching products on server:", error.message)
-  }
+  const productsData = await publicProducts(locale)
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -102,7 +97,7 @@ export default async function ProductsPage({ params }) {
       resources={resources}
     >
       <main className="products-main-layout">
-        <Script
+        <script
           id="breadcrumb-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{

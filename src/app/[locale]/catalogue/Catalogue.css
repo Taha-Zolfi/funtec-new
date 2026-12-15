@@ -10,7 +10,7 @@
 }
 
 .catalogue-body {
-    background: #050507;
+    background: var(--night);
     color: #fff;
     overflow: hidden;
     height: 100dvh;
@@ -35,11 +35,7 @@
         radial-gradient(1000px 700px at 70% 55%, rgba(0, 204, 255, .14) 0%, transparent 65%),
         radial-gradient(900px 600px at 45% 80%, rgba(0, 255, 136, .08) 0%, transparent 60%),
         conic-gradient(from 230deg at 60% 40%, rgba(255, 255, 255, .03), rgba(255, 255, 255, 0), rgba(255, 255, 255, .02));
-    filter: blur(14px) saturate(120%);
-    opacity: .75;
-    transform: translate3d(0, 0, 0);
-    will-change: transform;
-    animation: drift 35s ease-in-out infinite alternate;
+    opacity: .7;
 }
 
 @keyframes drift {

@@ -1,20 +1,17 @@
 import initTranslations from '../../i18n';
 import TranslationsProvider from '../../components/TranslationsProvider';
 import AboutContent from './About';
-import Nav from '../Nav/Nav';
+import Navbar2 from '../home2/Navbar2';
 
 const i18nNamespaces = ['common', 'about'];
 
-// این تابع کاملاً صحیح است و باید باقی بماند
 export async function generateStaticParams() {
   const supportedLngs = ['fa', 'en', 'ar'];
   return supportedLngs.map((lang) => ({ locale: lang }));
 }
 
-// !!!   تغییر اصلی برای رفع خطا اینجاست   !!!
-// امضای تابع را برای دسترسی مستقیم به locale تغییر می‌دهیم
-export default async function Page({ params: { locale } }) {
-  // دیگر نیازی به params.locale نیست و خطا برطرف می‌شود
+export default async function Page({ params }) {
+  const { locale } = await params;
   const { resources } = await initTranslations(locale, i18nNamespaces);
 
   return (
@@ -23,7 +20,7 @@ export default async function Page({ params: { locale } }) {
       locale={locale} // اینجا هم از locale استفاده می‌کنیم
       resources={resources}
     >
-  <Nav />
+      <Navbar2 locale={locale} />
       <AboutContent />
     </TranslationsProvider>
   );

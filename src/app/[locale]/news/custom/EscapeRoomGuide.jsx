@@ -146,13 +146,13 @@ const EscapeRoomGuide = ({ locale }) => {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "اخبار و مقالات",
-                "item": "https://funtec.ir/fa/news"
+                "item": "https://funtec.ir/news"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
                 "name": "راهنمای راه اندازی اتاق فرار",
-                "item": "https://funtec.ir/fa/news/راهنمای-راه-اندازی-اتاق-فرار"
+                "item": "https://funtec.ir/news/راهنمای-راه-اندازی-اتاق-فرار"
             }
         ]
     };

@@ -135,7 +135,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                         <p className="ft-clean-lead">{copy.intro}</p>
                         <div className="ft-clean-actions">
                             <button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-primary"><Phone size={17} />{copy.cta}</button>
-                            <Link href={`/${locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`} className="ft-clean-secondary">{copy.article}<ArrowUpLeft size={17} /></Link>
+                            <Link href={`${locale==='fa'?'':'/'+locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`} className="ft-clean-secondary">{copy.article}<ArrowUpLeft size={17} /></Link>
                         </div>
                         <div className="ft-clean-hero-facts">
                             <div><strong>۰۶</strong><span>{copy.players}</span></div>

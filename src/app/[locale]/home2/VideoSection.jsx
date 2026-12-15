@@ -27,10 +27,7 @@ const VideoSection = ({ locale = 'fa' }) => {
     if (!el) return
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setInView(true)
-          observer.disconnect()
-        }
+        setInView(entry.isIntersecting)
       },
       { rootMargin: '200px' }
     )
@@ -48,7 +45,7 @@ const VideoSection = ({ locale = 'fa' }) => {
   }, [])
 
   const isFa = locale === 'fa'
-  const localized = (path) => `/${locale}${path.startsWith('/') ? path : `/${path}`}`
+  const localized = (path) => `${locale==='fa'?'':'/'+locale}${path.startsWith('/') ? path : `/${path}`}`
 
   const c = isFa
     ? {

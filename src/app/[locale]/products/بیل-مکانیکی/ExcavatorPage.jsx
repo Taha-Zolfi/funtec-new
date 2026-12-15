@@ -274,7 +274,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <button className="btn-primary" onClick={openModal}>
                                 دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
                             </button>
-                            <Link href={`/${locale}/catalogue`} className="btn-ghost">مشاهده کاتالوگ</Link>
+                            <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="btn-ghost">مشاهده کاتالوگ</Link>
                         </motion.div>
 
                         <motion.div className="hero-stats"
@@ -558,7 +558,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <button className="btn-primary" onClick={openModal}>
                                 دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
                             </button>
-                            <Link href={`/${locale}/catalogue`} className="btn-ghost-light">
+                            <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="btn-ghost-light">
                                 مشاهده کاتالوگ
                             </Link>
                         </div>

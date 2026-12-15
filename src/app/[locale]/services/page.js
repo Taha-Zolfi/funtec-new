@@ -4,7 +4,8 @@ import initTranslations from '../../i18n';
 import TranslationsProvider from '../../components/TranslationsProvider';
 import ServicesPage from './services';
 // [FIX] به جای api از توابع مستقیم دیتا استفاده می‌کنیم
-import { getServicesData, getProductsData } from '@/lib/data';
+import { getServicesData } from '@/lib/data';
+import Navbar2 from '../home2/Navbar2';
 
 const i18nNamespaces = ['common', 'services'];
 
@@ -19,16 +20,8 @@ export default async function Services({ params }) {
   const { resources } = await initTranslations(currentLocale, i18nNamespaces);
 
   let servicesData = [];
-  let productsData = [];
   try {
-    // [FIX] فراخوانی مستقیم توابع دیتابیس به جای fetch
-    // این کار حلقه شبکه را حذف کرده و فرآیند را آنی می‌کند
-    const [fetchedServices, fetchedProducts] = await Promise.all([
-      getServicesData({ locale: currentLocale }),
-      getProductsData({ locale: currentLocale })
-    ]);
-    servicesData = fetchedServices;
-    productsData = fetchedProducts.slice(0, 4);
+    if (process.env.DATABASE_URL) servicesData = await getServicesData({locale: currentLocale});
   } catch (error) {
     console.error("Error fetching data for services page on server:", error.message);
   }
@@ -39,7 +32,8 @@ export default async function Services({ params }) {
       locale={currentLocale} 
       resources={resources}
     >
-      <ServicesPage initialServices={servicesData} initialProducts={productsData} />
+      <Navbar2 locale={currentLocale} />
+      <ServicesPage initialServices={servicesData} />
     </TranslationsProvider>
   );
 }

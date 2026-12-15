@@ -1,3 +1,4 @@
+import Showcase from './home2/Showcase'
 import './home2/UnifiedSection.css'
 import HeroSlider from './home2/HeroSlider'
 import NewsGrid from './home2/NewsGrid'
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }) {
     const { locale } = await params
 
     const titles = {
-        fa: 'خرید تجهیزات شهربازی (۱۴۰۵) | تولید کننده وسایل شهربازی سرپوشیده | فان‌تک',
+        fa: 'خرید تجهیزات شهربازی سرپوشیده و فضای باز | تولیدکننده فان‌تک',
         en: 'Buy Amusement Park Equipment 2026 | Manufacturer | FunTec',
         ar: 'شراء معدات الملاهي 2026 | مصنع معدات ملاهي | فانتك'
     }
@@ -155,7 +156,7 @@ export default async function Page({ params }) {
                 primary_button_text: 'سفارش بازی گروهی',
                 primary_button_link: '/products',
                 secondary_button_text: 'مشاهده ویدیوها',
-                secondary_button_link: '#video',
+                secondary_button_link: '#lasertag',
                 primary_button_color: '#8b5cf6'
             },
             {
@@ -262,7 +263,6 @@ export default async function Page({ params }) {
             resources={resources}
         >
             <main className="home2-container" itemScope itemType="https://schema.org/WebPage">
-                <h1 className="sr-only">خرید تجهیزات شهربازی و راه‌اندازی مرکز تفریحی مدرن - فان‌تک</h1>
 
                 <script
                     type="application/ld+json"
@@ -278,6 +278,7 @@ export default async function Page({ params }) {
 
                 <article>
                     <HeroSlider slides={slides} locale={currentLocale} />
+                    <Showcase locale={currentLocale} />
 
                     {/* News Section */}
                     <section aria-labelledby="news-heading">

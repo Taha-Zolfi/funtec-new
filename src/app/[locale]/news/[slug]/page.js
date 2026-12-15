@@ -98,7 +98,7 @@ export async function generateMetadata({ params }) {
 
   if (customMetadata) {
     const siteUrl = 'https://funtec.ir';
-    const articleUrl = `${siteUrl}/${locale}/news/${decodedSlug}`;
+    const articleUrl = `${siteUrl}${locale==='fa'?'':'/'+locale}/news/${decodedSlug}`;
     const imageUrl = `${siteUrl}${customMetadata.image}`;
     const { article, keywords } = customMetadata;
 
@@ -109,7 +109,7 @@ export async function generateMetadata({ params }) {
       alternates: {
         canonical: articleUrl,
         languages: {
-          'fa-IR': `${siteUrl}/fa/news/${decodedSlug}`,
+          'fa-IR': `${siteUrl}/news/${decodedSlug}`,
           'en-US': `${siteUrl}/en/news/${decodedSlug}`,
           'ar-AE': `${siteUrl}/ar/news/${decodedSlug}`,
         },
@@ -167,7 +167,7 @@ export async function generateMetadata({ params }) {
   }
 
   const siteUrl = 'https://funtec.ir';
-  const articleUrl = `${siteUrl}/${locale}/news/${decodedSlug}`;
+  const articleUrl = `${siteUrl}${locale==='fa'?'':'/'+locale}/news/${decodedSlug}`;
   const articleImage = article.image
     ? (article.image.startsWith('http') ? article.image : `${siteUrl}${article.image}`)
     : `${siteUrl}/logo.png`;
@@ -197,7 +197,7 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: articleUrl,
       languages: {
-        'fa-IR': `${siteUrl}/fa/news/${decodedSlug}`,
+        'fa-IR': `${siteUrl}/news/${decodedSlug}`,
         'en-US': `${siteUrl}/en/news/${decodedSlug}`,
         'ar-AE': `${siteUrl}/ar/news/${decodedSlug}`,
       },

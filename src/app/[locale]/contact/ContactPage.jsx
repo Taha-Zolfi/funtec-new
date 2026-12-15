@@ -50,7 +50,7 @@ const ContactPage = ({ locale = 'fa' }) => {
       : locale === 'en'
         ? 'Contact FunTec - Manufacturer and builder of amusement park equipment'
         : 'اتصل بفانتك - مصنع ومنشئ معدات حدائق الملاهي',
-    "url": `https://funtec.ir/${locale}/contact`,
+    "url": `https://funtec.ir${locale==='fa'?'':'/'+locale}/contact`,
     "mainEntity": {
       "@type": "Organization",
       "name": "فان‌تک | FunTec",

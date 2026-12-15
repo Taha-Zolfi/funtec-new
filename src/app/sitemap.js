@@ -1,7 +1,8 @@
 import { getProductsWithSlugs, getNewsWithSlugs } from '@/lib/data';
 
 const siteUrl = 'https://funtec.ir';
-const locales = ['fa', 'en', 'ar'];
+// The locale layout keeps untranslated versions out of search results.
+const locales = ['fa'];
 const defaultLocale = 'fa';
 const legacyBasketballSlugs = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball']);
 const basketballSlug = 'بسکتبال-شهربازی';
@@ -16,8 +17,6 @@ function getLocalizedUrl(path, locale) {
 }
 
 export default async function sitemap() {
-  const now = new Date();
-
   const staticPages = [
     { path: '', priority: 1.0 },
     { path: 'products', priority: 1.0 },
@@ -32,20 +31,18 @@ export default async function sitemap() {
     locales.forEach((locale) => {
       staticUrls.push({
         url: getLocalizedUrl(page.path, locale),
-        lastModified: now,
         changeFrequency: 'daily',
         priority: page.priority,
       });
     });
   });
 
-  const featuredProductSlugs = ['لیزر-تگ', 'لیزر-ماز', 'آتش-نشان', 'حریم-وحشت', 'سینما-وحشت', 'خانه-کودک', 'اتاق-فرار', 'تیراندازی-چهار-نفره', 'فان-تاچ', 'بسکتبال-شهربازی'];
+  const featuredProductSlugs = ['لیزر-تگ', 'لیزر-ماز', 'آتش-نشان', 'حریم-وحشت', 'سینما-وحشت', 'خانه-کودک', 'اتاق-فرار', 'تیراندازی-چهار-نفره', 'فان-تاچ', 'بسکتبال-شهربازی', 'بیل-مکانیکی'];
   const featuredProductUrls = [];
   featuredProductSlugs.forEach((slug) => {
     locales.forEach((locale) => {
       featuredProductUrls.push({
         url: getLocalizedUrl(`products/${slug}`, locale),
-        lastModified: now,
         changeFrequency: 'daily',
         priority: 1.0,
       });
@@ -56,9 +53,9 @@ export default async function sitemap() {
   let newsUrls = [];
 
   try {
-    const products = await getProductsWithSlugs();
+    const products = process.env.DATABASE_URL ? await getProductsWithSlugs() : [];
     products.forEach((product) => {
-      let lastModified = now;
+      let lastModified;
       if (product.created_at && !isNaN(new Date(product.created_at))) {
         lastModified = new Date(product.created_at);
       }
@@ -80,7 +77,7 @@ export default async function sitemap() {
   try {
     const newsItems = await getNewsWithSlugs();
     newsItems.forEach((news) => {
-      let lastModified = now;
+      let lastModified;
       if (news.created_at && !isNaN(new Date(news.created_at))) {
         lastModified = new Date(news.created_at);
       }

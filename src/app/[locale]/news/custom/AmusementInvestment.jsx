@@ -144,7 +144,7 @@ const AmusementInvestment = ({ locale }) => {
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://funtec.ir' },
                 { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/news' },
-                { '@type': 'ListItem', position: 3, name: 'سرمایه‌گذاری در شهربازی', item: 'https://funtec.ir/fa/news/درآمد-شهربازی-سرمایه-گذاری' }
+                { '@type': 'ListItem', position: 3, name: 'سرمایه‌گذاری در شهربازی', item: 'https://funtec.ir/news/درآمد-شهربازی-سرمایه-گذاری' }
             ]
         },
         {

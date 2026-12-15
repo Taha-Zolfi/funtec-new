@@ -420,7 +420,6 @@ const getContent = (locale) => ({
 const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
     const { t: tProducts } = useTranslation('products')
     const [showPhoneModal, setShowPhoneModal] = useState(false)
-    const [mounted, setMounted] = useState(false)
 
     const texts = getContent(locale)
     const isRTL = locale === 'fa' || locale === 'ar'
@@ -442,11 +441,6 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
         }
     ]
 
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    if (!mounted) return null
 
     return (
         <>
@@ -492,7 +486,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
                             <Link
-                                href={`/${locale}/catalogue`}
+                                href={`${locale==='fa'?'':'/'+locale}/catalogue`}
                                 className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-l from-sky-500 to-blue-600 text-white font-bold text-lg rounded-full shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all duration-300 hover:-translate-y-1"
                             >
                                 <span>{texts.ctaCatalog}</span>
@@ -1033,7 +1027,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                                         {texts.ctaButton}
                                     </button>
                                     <Link
-                                        href={`/${locale}/catalogue`}
+                                        href={`${locale==='fa'?'':'/'+locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-blue-600 hover:bg-blue-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />

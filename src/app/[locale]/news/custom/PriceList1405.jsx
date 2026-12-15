@@ -172,8 +172,8 @@ const PriceList1405 = ({ locale }) => {
             '@context': 'https://schema.org', '@type': 'BreadcrumbList',
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://funtec.ir/fa' },
-                { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/fa/news' },
-                { '@type': 'ListItem', position: 3, name: 'لیست قیمت تجهیزات شهربازی ۱۴۰۵', item: 'https://funtec.ir/fa/news/لیست-قیمت-تجهیزات-شهربازی-1405' }
+                { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/news' },
+                { '@type': 'ListItem', position: 3, name: 'لیست قیمت تجهیزات شهربازی ۱۴۰۵', item: 'https://funtec.ir/news/لیست-قیمت-تجهیزات-شهربازی-1405' }
             ]
         },
         {

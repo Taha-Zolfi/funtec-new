@@ -1,0 +1,483 @@
+.ft-site {
+  --night: #070e20;
+  --surface: #101c35;
+  --line: #ffffff1a;
+  --sun: #ffd337;
+  --sky: #74afff;
+  --tone: var(--sun);
+  --muted: #bac7df;
+  background: var(--night);
+  color: #fafbff;
+  min-height: 100vh;
+  font-family: 'Yekan Bakh', sans-serif;
+}
+.ft-site :focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 4px;
+}
+.ft-site
+  :is(.home2-container, .products-main-layout, .products-page-content, .contact-page, .about-page) {
+  background: var(--night);
+}
+.ft-wrap {
+  width: min(1200px, 89%);
+  margin-inline: auto;
+}
+.ft-nav {
+  background: #070e20;
+  position: relative;
+  z-index: 90;
+  border-bottom: 1px solid var(--line);
+  color: white;
+}
+.ft-bar,
+.ft-bar nav,
+.ft-navitem,
+.ft-bar button,
+.ft-button {
+  display: flex;
+  align-items: center;
+}
+.ft-bar {
+  gap: 26px;
+  height: 82px;
+}
+.ft-bar nav {
+  margin: auto;
+  gap: clamp(16px, 2.4vw, 36px);
+  font-size: 16px;
+  font-weight: 600;
+}
+.ft-bar button {
+  gap: 8px;
+  cursor: pointer;
+}
+.ft-navitem,
+.ft-lang {
+  position: relative;
+  gap: 5px;
+}
+.ft-navitem [aria-current],
+.ft-bar button:hover,
+.ft-bar a:not(.ft-button):hover {
+  color: var(--sun);
+}
+.ft-popup,
+.ft-bar nav.open {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 15px);
+  background: #101d39;
+  border: 1px solid var(--line);
+  padding: 10px;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px #02061599;
+  min-width: 125px;
+}
+.ft-popup a {
+  display: block;
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+.ft-navitem .ft-popup {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.ft-bar .ft-menu {
+  display: none;
+}
+.ft-button {
+  background: var(--sun);
+  color: #091227 !important;
+  font-weight: 800;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 13px;
+  padding: 0 23px;
+  min-height: 54px;
+  font-size: 17px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.ft-button:hover {
+  transform: translateY(-2px);
+  background: #ffe575;
+}
+.ft-call {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 0 18px;
+}
+.ft-outline {
+  background: #132342;
+  border: 1px solid #6b95dc77;
+  color: white !important;
+}
+.ft-outline:hover {
+  background: #224683;
+}
+@media (max-width: 980px) {
+  .ft-bar {
+    height: 68px;
+    gap: 15px;
+  }
+  .ft-bar .ft-menu {
+    display: flex;
+  }
+  .ft-bar img {
+    width: 44px;
+  }
+  .ft-lang {
+    margin-inline-start: auto;
+  }
+  .ft-lang span,
+  .ft-lang button svg:last-child,
+  .ft-bar nav,
+  .ft-navitem button {
+    display: none;
+  }
+  .ft-bar nav.open {
+    display: grid;
+    top: 100%;
+    width: 100%;
+    gap: 0;
+    padding: 16px 5%;
+  }
+  .ft-navitem a {
+    padding: 10px;
+    width: 100%;
+  }
+  .ft-call {
+    padding: 0 13px;
+    font-size: 14px;
+    min-height: 39px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .ft-site *,
+  .ft-site *::before,
+  .ft-site *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* Shared surfaces across editorial, product, and company pages */
+.ft-site .uni-sec:not(.uni-sec--media),
+.ft-site .ft-journal,
+.ft-site .pp-intro-section,
+.ft-site .pp-products-section {
+  background: var(--night);
+  border-top: 1px solid var(--line);
+}
+.ft-site .uni-sec:before,
+.ft-site .contact-page-glow,
+.ft-site .about-background,
+.ft-site .product-shine,
+.ft-site .product-corner,
+.ft-site .view-all-particles {
+  display: none;
+}
+.ft-site
+  :is(
+    .about-pillar-card,
+    .product-card-inner,
+    .side-news-card,
+    .faq-card-static,
+    .seo-step,
+    .pp-product-card,
+    .pp-feature-card,
+    .pp-faq-item,
+    .contact-page-card,
+    .sidebar-block,
+    .story-card,
+    .feature-card,
+    .process-card,
+    .value-card,
+    .team-card,
+    .about-stat
+  ) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.ft-site
+  :is(
+    .news-title,
+    .about-title,
+    .products-title,
+    .faq-main-title,
+    .seo-head-title,
+    .contact-hero-title,
+    .about-hero-title,
+    .pp-hero-title,
+    .ft-journal h1
+  ) {
+  font-weight: 900;
+  line-height: 1.45;
+  letter-spacing: normal;
+  color: white;
+  -webkit-text-fill-color: currentColor;
+  background: none;
+}
+.ft-site
+  :is(
+    .about-highlight,
+    .highlight-text,
+    .pp-product-title,
+    .pp-read-more,
+    .pp-hero-badge,
+    .ft-journal h1 span,
+    .ft-detail h1 span,
+    .ft-detail h2 span
+  ) {
+  color: var(--tone);
+  -webkit-text-fill-color: currentColor;
+  background: none;
+  text-shadow: none;
+}
+.ft-site :is(.news-header, .faq-header-v2, .products-header, .about-header, .seo-head) {
+  margin-bottom: 36px;
+}
+.ft-site :is(.about-page, .contact-page, .news-page-container, .products-main-layout) {
+  padding-top: 0;
+}
+.ft-site .contact-page .contact-section,
+.ft-site .about-hero {
+  padding-block: 58px;
+  min-height: auto;
+}
+.ft-site .contact-hero,
+.ft-site .ft-journal header {
+  margin-bottom: 40px;
+}
+.ft-site .contact-page,
+.ft-site .about-page,
+.ft-site .ft-journal {
+  background: radial-gradient(ellipse 75% 570px at 50% 0, #15336c, transparent), var(--night);
+}
+.ft-site .about-btn-primary,
+.ft-site .pp-btn-primary,
+.ft-site .p-btn {
+  background: var(--sun);
+  color: var(--night);
+  box-shadow: none;
+}
+.ft-site .pp-hero-section {
+  min-height: 0;
+  padding: 60px 5%;
+  background:
+    linear-gradient(100deg, #07112e88, #07112efa 65%),
+    url('/modern-park-guide.webp') left center/cover;
+}
+.ft-site .pp-hero-content {
+  text-align: start;
+  width: min(1200px, 100%);
+  max-width: 1200px;
+}
+.ft-site .pp-hero-title {
+  font-size: clamp(29px, 4vw, 51px);
+  max-width: 840px;
+}
+.ft-site .pp-hero-desc {
+  margin-inline: 0;
+  color: #dfeaff;
+}
+.ft-site .pp-hero-actions,
+.ft-site .pp-hero-stats {
+  justify-content: flex-start;
+}
+.ft-site .pp-product-card {
+  border-top: 3px solid var(--tone);
+}
+.ft-site .pp-product-card:hover {
+  border-color: var(--tone);
+}
+.ft-detail {
+  background: var(--night);
+}
+.ft-detail .ft-trail,
+.ft-detail .ft-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  padding-block: 18px;
+  color: var(--muted);
+}
+.ft-trail a:hover,
+.ft-trail strong,
+.ft-next a {
+  color: var(--tone);
+}
+.ft-trail a::after {
+  content: '/';
+  margin-inline-start: 12px;
+  color: #7786a6;
+}
+.ft-detail .ft-next {
+  padding-block: 36px;
+  justify-content: space-between;
+  font-size: 18px;
+}
+.ft-detail .ft-next a {
+  padding: 12px 20px;
+  border: 1px solid var(--tone);
+  border-radius: 14px;
+}
+.ft-detail :is(main, .ex-page, .horror-cinema-page, .escape-room-page, .ft-clean) {
+  background-color: var(--night);
+}
+.ft-detail
+  :is(main > header, .hero, .hc-hero, .er-hero, .ft-clean-hero, main > section:first-of-type:has(h1)) {
+  min-height: min(78svh, 810px);
+  height: auto;
+  isolation: isolate;
+  border-top: 2px solid var(--tone);
+  background-color: color-mix(in srgb, var(--tone) 12%, var(--night));
+}
+.ft-detail :is(main > header, .hero, .hc-hero, .er-hero, .ft-clean-hero, main > section:has(h1))::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 82% 10%,
+    color-mix(in srgb, var(--tone) 18%, transparent),
+    transparent 65%
+  );
+}
+.ft-detail h1 {
+  line-height: 1.4;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.ft-detail h2 {
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.ft-detail
+  :is(
+    main > section,
+    .ex-page > section,
+    .escape-room-page > section,
+    .horror-cinema-page > section,
+    .ft-clean > section
+  ):not(:has(h1)) {
+  border-top: 1px solid var(--line);
+  background-color: var(--night);
+}
+.ft-detail
+  :is(
+    main > section:nth-of-type(even),
+    .ex-page > section:nth-of-type(even),
+    .escape-room-page > section:nth-of-type(even),
+    .horror-cinema-page > section:nth-of-type(even),
+    .ft-clean > section:nth-of-type(even)
+  ):not(:has(h1)) {
+  background-color: color-mix(in srgb, var(--tone) 6%, var(--night));
+}
+.ft-detail h1 ~ div :is(button, a)[class*='gradient'],
+.ft-detail h1 ~ div button:first-child {
+  color: #050c1b;
+  background: var(--tone);
+  box-shadow: none;
+  border-radius: 13px;
+}
+.ft-detail .animate-pulse,
+.ft-detail .animate-bounce,
+.ft-site .uni-sec .scroll-animate {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+.ft-site .ft-journal article > a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+@media (max-width: 640px) {
+  .ft-site .pp-hero-section {
+    padding: 34px 5%;
+  }
+  .ft-detail .ft-trail {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .ft-site .contact-page .contact-section,
+  .ft-site .about-hero {
+    padding-block: 36px;
+  }
+}
+.ft-site .ft-search {
+  display: block;
+  width: min(560px, 100%);
+  margin: 0 auto 32px;
+  padding: 16px 21px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid #446293;
+  color: white;
+  font-size: 17px;
+}
+.ft-search::placeholder {
+  color: var(--muted);
+}
+.ft-site .pp-products-section {
+  padding-block: 52px;
+}
+.ft-site .pp-section-header {
+  margin-bottom: 26px;
+}
+.ft-buy {
+  margin-top: 42px;
+  border-inline-start: 5px solid var(--tone);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: clamp(22px, 4vw, 48px);
+}
+.ft-buy h2 {
+  color: var(--tone);
+  font-size: clamp(22px, 2.3vw, 32px);
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.ft-buy p {
+  font-size: 18px;
+  line-height: 2.1;
+  max-width: 85ch;
+  color: #d9e3f7;
+}
+.ft-site .custom-news-loader h1 {
+  line-height: 1.55;
+  text-wrap: balance;
+}
+.ft-site .custom-news-loader :is(p, li) {
+  line-height: 2;
+}
+
+.ft-site :is(.aurora-page, .login-page-wrapper, .service-detail-page) {
+  background: radial-gradient(ellipse at top, #102d65, transparent 70%), var(--night);
+}
+.ft-site :is(.aurora-card, .aurora-modal, .login-card, .service-detail-content) {
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+}
+.ft-site :is(.aurora-shape, .card-aurora) {
+  display: none;
+}
+.ft-site :is(.aurora-submit-btn, .aurora-action-btn, .login-button) {
+  background: var(--sun);
+  color: var(--night);
+  border-radius: 13px;
+}

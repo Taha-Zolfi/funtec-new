@@ -1,7 +1,7 @@
 /* CustomNews.css - Premium Article Styles */
 
 .custom-news-page {
-    background: #050505;
+    background: var(--night);
     color: #fff;
     min-height: 100vh;
     font-family: 'Yekan Bakh', sans-serif;
@@ -9,7 +9,7 @@
 }
 
 .custom-news-container {
-    max-width: 1100px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 40px 20px 100px;
 }
@@ -40,7 +40,7 @@
 .hero-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, #050505 0%, transparent 100%);
+    background: linear-gradient(to top, var(--night) 0%, transparent 100%);
 }
 
 .hero-content {

@@ -1,3 +1,4 @@
+import './system.css'
 import DeveloperFooter from "../components/DeveloperFooter/DeveloperFooter";
 
 export async function generateMetadata({ params }) {
@@ -17,9 +18,9 @@ export async function generateMetadata({ params }) {
 export default async function LocaleLayout({ children, params }) {
   const { locale } = await params;
   return (
-    <>
+    <div className="ft-site" lang={locale} dir={locale==="en"?"ltr":"rtl"}>
       {children}
       <DeveloperFooter locale={locale} />
-    </>
+    </div>
   );
 }

@@ -522,7 +522,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
             <p className="hc-hero-subtitle">{texts.heroSubtitle}</p>
             <p className="hc-hero-description">{texts.heroDescription}</p>
             <div className="hc-hero-actions">
-              <Link href={`/${locale}/catalogue`} className="hc-btn-primary">
+              <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="hc-btn-primary">
                 {texts.cta}
               </Link>
               <button
@@ -712,7 +712,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
                     {texts.contactUs}
                   </button>
                   <Link
-                    href={`/${locale}/catalogue`}
+                    href={`${locale==='fa'?'':'/'+locale}/catalogue`}
                     className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-red-600 hover:bg-red-500 rounded-2xl font-bold text-xl transition text-white"
                   >
                     <Package className="w-6 h-6" />

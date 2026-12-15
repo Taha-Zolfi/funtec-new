@@ -19,34 +19,6 @@ export default function CatalogueClient({ products = [], locale }) {
 
     const deckRef = useRef(null);
 
-    // Set accent color globally (document root) when active product changes
-    useEffect(() => {
-        if (!products[active]) return;
-        const color = products[active].extra?.color || '#ff0040';
-        document.documentElement.style.setProperty('--accent', color);
-    }, [active, products]);
-
-    // Spotlight effect - Optimized with requestAnimationFrame
-    useEffect(() => {
-        if (window.innerWidth < 768) return;
-
-        let rafId;
-        const handleMouseMove = (e) => {
-            rafId = requestAnimationFrame(() => {
-                const x = (e.clientX / window.innerWidth) * 100;
-                const y = (e.clientY / window.innerHeight) * 100;
-                document.documentElement.style.setProperty('--mx', `${x}%`);
-                document.documentElement.style.setProperty('--my', `${y}%`);
-            });
-        };
-        window.addEventListener('mousemove', handleMouseMove, { passive: true });
-        return () => {
-            window.removeEventListener('mousemove', handleMouseMove);
-            cancelAnimationFrame(rafId);
-        };
-    }, []);
-
-    // Intersection Observer for active slide
     useEffect(() => {
         if (!deckRef.current) return;
 
@@ -113,7 +85,7 @@ export default function CatalogueClient({ products = [], locale }) {
     if (!products || products.length === 0) return null;
 
     return (
-        <div className="catalogue-body select-none relative h-[100dvh] md:h-screen w-full">
+        <div style={{'--accent': products[active]?.extra?.color || '#ffd337'}} className="catalogue-body select-none relative h-[100dvh] md:h-screen w-full">
             {/* Background Layers */}
             <div className="bg-wrap">
                 <div className="bg-aurora"></div>
@@ -121,7 +93,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 <div className="bg-vignette"></div>
                 <div className="bg-noise"></div>
             </div>
-            <div className="spotlight hidden md:block"></div>
+            <h1 className="sr-only">{locale==='fa'?'کاتالوگ محصولات فان‌تک':'FunTec Catalogue'}</h1>
 
             {/* Header */}
             <header className="absolute top-0 inset-x-0 z-40 pointer-events-none">
@@ -129,7 +101,7 @@ export default function CatalogueClient({ products = [], locale }) {
                     <div className="flex items-center justify-between gap-3 pointer-events-auto">
                         {/* BRANDING SECTION */}
                         {/* BRANDING SECTION */}
-                        <Link href={`/${locale}`} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
+                        <Link href={locale==='fa'?'/':'/'+locale} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
                             {/* Dynamic Logo Container */}
                             <div
                                 className="w-12 h-12 relative flex items-center justify-center transition-transform hover:scale-105"
@@ -243,7 +215,7 @@ export default function CatalogueClient({ products = [], locale }) {
 
                                 {/* Buttons */}
                                 <div className="reveal mt-7 flex flex-row gap-3 max-w-2xl transition-delay-[220ms]">
-                                    <Link href={`/${locale}/products/${p.slug || p.id}`} className="flex-1">
+                                    <Link href={`${locale==='fa'?'':'/'+locale}/products/${p.slug || p.id}`} className="flex-1">
                                         <button
                                             className="w-full rounded-2xl px-4 sm:px-5 py-3 font-bold text-black transition active:scale-[.99] hover:brightness-110"
                                             style={{ background: p.extra?.color, boxShadow: `0 18px 55px -25px ${p.extra?.color}` }}
@@ -254,7 +226,7 @@ export default function CatalogueClient({ products = [], locale }) {
                                     </Link>
                                     <button
                                         onClick={() => {
-                                            window.location.href = '/contact';
+                                            window.location.href = locale==='fa'?'/contact':'/'+locale+'/contact';
                                         }}
                                         className="flex-1 rounded-2xl px-4 sm:px-5 py-3 font-semibold bg-white/5 border border-white/10 hover:bg-white/10 transition text-white"
                                     >

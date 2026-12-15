@@ -38,32 +38,6 @@ const scaleVariants = {
   }
 }
 
-// Floating Particles Component
-const FloatingParticles = () => (
-  <div className="absolute inset-0 overflow-hidden pointer-events-none">
-    {[...Array(20)].map((_, i) => (
-      <motion.div
-        key={i}
-        className="absolute w-1 h-1 bg-blue-400/30 rounded-full"
-        initial={{
-          x: Math.random() * 100 + '%',
-          y: Math.random() * 100 + '%',
-          scale: Math.random() * 0.5 + 0.5
-        }}
-        animate={{
-          y: [null, '-20%', null],
-          opacity: [0.2, 0.8, 0.2]
-        }}
-        transition={{
-          duration: Math.random() * 5 + 5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-    ))}
-  </div>
-)
-
 // News Card Component
 const NewsCard = ({ article, index, locale, t }) => {
   const readingTime = Math.max(1, Math.ceil((article.excerpt?.split(' ').length || 0) / 100))
@@ -77,8 +51,8 @@ const NewsCard = ({ article, index, locale, t }) => {
       itemType="https://schema.org/NewsArticle"
     >
       <Link
-        href={`/${locale}/news/${article.slug || article.id}`}
-        className="block relative bg-gradient-to-br from-slate-800/80 to-slate-900/80 
+        href={`${locale==='fa'?'':'/'+locale}/news/${article.slug || article.id}`}
+        className="block relative bg-gradient-to-br from-slate-800/80 to-slate-900/80
                    backdrop-blur-xl rounded-2xl overflow-hidden border border-slate-700/50
                    hover:border-blue-500/50 transition-all duration-500
                    shadow-lg shadow-black/20 hover:shadow-blue-500/10 hover:shadow-2xl"
@@ -149,20 +123,20 @@ const NewsCard = ({ article, index, locale, t }) => {
           <div className="flex items-center justify-between pt-3 border-t border-slate-700/50">
             <div className="flex items-center gap-2 text-xs text-slate-500">
               <Eye size={14} />
-              <span>{article.views || Math.floor(Math.random() * 1000)}</span>
+              <span>{article.views ?? '—'}</span>
             </div>
 
             <div className="flex items-center gap-2 text-blue-400 text-sm font-medium
                           group-hover:text-blue-300 transition-colors">
               <span>{t('list.detailsButton') || 'ادامه مطلب'}</span>
-              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 
+              <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1
                                                  group-hover:-translate-y-1" />
             </div>
           </div>
         </div>
 
         {/* Hover Glow Effect */}
-        <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 
+        <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100
                        transition-opacity duration-500 pointer-events-none
                        bg-gradient-to-r from-blue-500/5 via-transparent to-purple-500/5" />
       </Link>
@@ -182,7 +156,7 @@ const FeaturedCard = ({ article, locale, t }) => {
       className="relative mb-16"
     >
       <Link
-        href={`/${locale}/news/${article.slug || article.id}`}
+        href={`${locale==='fa'?'':'/'+locale}/news/${article.slug || article.id}`}
         className="group block relative rounded-3xl overflow-hidden
                   bg-gradient-to-br from-slate-800/90 to-slate-900/90
                   border border-slate-700/50 hover:border-blue-500/50
@@ -202,7 +176,7 @@ const FeaturedCard = ({ article, locale, t }) => {
               priority
               unoptimized
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900/50 to-slate-900 
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900/50 to-slate-900
                            hidden lg:block" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent lg:hidden" />
 
@@ -263,7 +237,7 @@ const FeaturedCard = ({ article, locale, t }) => {
 
               {/* CTA Button */}
               <motion.div
-                className="inline-flex items-center gap-3 px-6 py-3 
+                className="inline-flex items-center gap-3 px-6 py-3
                           bg-gradient-to-r from-blue-600 to-blue-500
                           hover:from-blue-500 hover:to-blue-400
                           rounded-xl text-white font-bold shadow-lg shadow-blue-500/25
@@ -300,7 +274,7 @@ const SEOSection = ({ t }) => (
         viewport={{ once: true }}
         className="text-center mb-12"
       >
-        <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10 
+        <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/10
                         border border-blue-500/30 rounded-full text-blue-400 text-sm mb-4">
           <Zap size={14} />
           {t('list.seoSection.badge')}
@@ -329,7 +303,7 @@ const SEOSection = ({ t }) => (
           itemScope
           itemType="https://schema.org/Question"
         >
-          <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600 
+          <div className="w-14 h-14 bg-gradient-to-br from-blue-500 to-blue-600
                          rounded-2xl flex items-center justify-center mb-4
                          shadow-lg shadow-blue-500/25 group-hover:scale-110 transition-transform">
             <Newspaper size={24} className="text-white" />
@@ -361,7 +335,7 @@ const SEOSection = ({ t }) => (
           itemScope
           itemType="https://schema.org/Question"
         >
-          <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600 
+          <div className="w-14 h-14 bg-gradient-to-br from-purple-500 to-purple-600
                          rounded-2xl flex items-center justify-center mb-4
                          shadow-lg shadow-purple-500/25 group-hover:scale-110 transition-transform">
             <BookOpen size={24} className="text-white" />
@@ -393,7 +367,7 @@ const SEOSection = ({ t }) => (
           itemScope
           itemType="https://schema.org/Question"
         >
-          <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600 
+          <div className="w-14 h-14 bg-gradient-to-br from-cyan-500 to-cyan-600
                          rounded-2xl flex items-center justify-center mb-4
                          shadow-lg shadow-cyan-500/25 group-hover:scale-110 transition-transform">
             <Zap size={24} className="text-white" />
@@ -425,7 +399,7 @@ const SEOSection = ({ t }) => (
                   backdrop-blur-xl rounded-2xl border border-slate-700/30"
       >
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 bg-gradient-to-br from-yellow-500 to-orange-500 
+          <div className="w-10 h-10 bg-gradient-to-br from-yellow-500 to-orange-500
                          rounded-xl flex items-center justify-center">
             <Star size={20} className="text-white" />
           </div>
@@ -446,7 +420,7 @@ const SEOSection = ({ t }) => (
               initial={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.03 }}
-              className="px-4 py-2 bg-slate-800/80 hover:bg-blue-500/20 
+              className="px-4 py-2 bg-slate-800/80 hover:bg-blue-500/20
                         border border-slate-700/50 hover:border-blue-500/50
                         rounded-full text-sm text-slate-300 hover:text-blue-400
                         transition-all duration-300 cursor-default"
@@ -512,7 +486,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
   // Loading State
   if (loading && news.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 
+      <div className="ft-journal min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950
                      flex items-center justify-center">
         <motion.div
           initial={{ opacity: 1 }}
@@ -526,7 +500,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
               transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
             />
             <motion.div
-              className="absolute inset-2 border-4 border-t-blue-500 border-r-transparent 
+              className="absolute inset-2 border-4 border-t-blue-500 border-r-transparent
                         border-b-transparent border-l-transparent rounded-full"
               animate={{ rotate: -360 }}
               transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
@@ -544,7 +518,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
   // Empty State
   if (news.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 
+      <div className="ft-journal min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950
                      flex items-center justify-center p-8">
         <motion.div
           initial={{ opacity: 1, y: 0 }}
@@ -563,18 +537,11 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
 
   return (
     <main
-      className="min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950 
+      className="ft-journal min-h-screen bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950
                 relative overflow-hidden"
       itemScope
       itemType="https://schema.org/CollectionPage"
     >
-      {/* Background Effects */}
-      <div className="fixed inset-0 pointer-events-none">
-        <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-purple-500/5 rounded-full blur-3xl" />
-        <FloatingParticles />
-      </div>
-
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 lg:py-12">
 
         {/* Hero Section */}
@@ -596,7 +563,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
                       border border-blue-500/30 rounded-full"
           >
             <motion.div
-              animate={{ rotate: [0, 360] }}
+
               transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
             >
               <TrendingUp size={18} className="text-blue-400" />
@@ -663,13 +630,13 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
           transition={{ delay: 0.3 }}
           className="mb-12"
         >
-          <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center 
+          <div className="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center
                          justify-between p-4 bg-slate-800/50 backdrop-blur-xl rounded-2xl
                          border border-slate-700/50">
             {/* Search */}
             <div className={`relative flex-1 max-w-md transition-all duration-300
                            ${isSearchFocused ? 'ring-2 ring-blue-500/50' : ''} rounded-xl`}>
-              <Search size={20} className={`absolute right-4 top-1/2 -translate-y-1/2 
+              <Search size={20} className={`absolute right-4 top-1/2 -translate-y-1/2
                                           transition-colors duration-300
                                           ${isSearchFocused ? 'text-blue-400' : 'text-slate-500'}`} />
               <input
@@ -787,7 +754,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
                 "@type": "CollectionPage",
                 "name": t('list.hero.title') || "اخبار و مقالات فان تک",
                 "description": t('list.hero.subtitle') || "آخرین اخبار و مقالات تخصصی",
-                "url": typeof window !== 'undefined' ? window.location.href : '',
+                "url": 'https://funtec.ir'+(locale==='fa'?'':'/'+locale)+'/news',
                 "publisher": {
                   "@type": "Organization",
                   "name": "فان تک",
@@ -807,7 +774,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
                       "description": article.excerpt,
                       "image": article.image,
                       "datePublished": article.created_at,
-                      "url": `https://funtec.ir/${locale}/news/${article.slug || article.id}`
+                      "url": `https://funtec.ir${locale==='fa'?'':'/'+locale}/news/${article.slug || article.id}`
                     }
                   }))
                 }
@@ -826,7 +793,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
                     "@type": "ListItem",
                     "position": 2,
                     "name": "اخبار و مقالات",
-                    "item": "https://funtec.ir/fa/news"
+                    "item": "https://funtec.ir/news"
                   }
                 ]
               }

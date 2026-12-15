@@ -1,7 +1,7 @@
 // مسیر: src/app/layout.js
 
 import "./globals.css";
-import Script from 'next/script';
+
 
 const siteUrl = 'https://funtec.ir';
 
@@ -10,21 +10,13 @@ export const metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: "فان تک | تولید و فروش تجهیزات شهربازی",
-    template: `%s | فان تک`,
+    template: `%s`,
   },
   description: "فان تک، برترین تولید کننده و سازنده تجهیزات و وسایل شهربازی مدرن. برای اطلاع از قیمت و خرید دستگاه های شهربازی و تجهیزات پارک با ما تماس بگیرید.",
   keywords: ["تجهیزات شهربازی", "ساخت تجهیزات شهربازی", "فروش تجهیزات شهربازی", "تولید کننده تجهیزات شهربازی", "خرید تجهیزات شهربازی", "قیمت تجهیزات شهربازی", "وسایل شهربازی", "دستگاه های شهربازی", "سازنده وسایل شهربازی"],
-  alternates: {
-    canonical: siteUrl,
-    languages: {
-      'fa-IR': siteUrl,
-      'en-US': `${siteUrl}/en`,
-      'ar-SA': `${siteUrl}/ar`,
-    },
-  },
-  verification: {
-    google: 'YOUR_GOOGLE_VERIFICATION_CODE', // کد تایید گوگل سرچ کنسول را اینجا قرار دهید
-  },
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 // این RootLayout دیگر نیازی به دسترسی به locale ندارد
@@ -34,7 +26,7 @@ export default function RootLayout({ children }) {
     // اما برای سادگی می‌توان آن را اینجا نیز نگه داشت
     <html lang="fa" dir="rtl">
       <body>
-        <Script
+        <script
           id="website-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -43,15 +35,6 @@ export default function RootLayout({ children }) {
               "@type": "WebSite",
               "name": "فان تک",
               "url": "https://funtec.ir",
-              "potentialAction": {
-                "@type": "SearchAction",
-                "target": "https://funtec.ir/search?q={search_term_string}",
-                "query-input": "required name=search_term_string"
-              },
-              "mainEntityOfPage": {
-                "@type": "WebPage",
-                "@id": "https://funtec.ir"
-              },
               "hasPart": [
                 {
                   "@type": "WebPage",
@@ -71,13 +54,13 @@ export default function RootLayout({ children }) {
                 {
                   "@type": "WebPage",
                   "name": "ارتباط با فان تک",
-                  "url": "https://funtec.ir"
+                  "url": "https://funtec.ir/contact"
                 }
               ]
             })
           }}
         />
-        <Script
+        <script
           id="organization-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{

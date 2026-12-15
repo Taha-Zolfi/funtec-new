@@ -69,6 +69,7 @@ export async function generateMetadata({ params }) {
 }
 
 async function getHeroSlides(locale) {
+  if (!process.env.DATABASE_URL) return []
   try {
     const db = await getDb()
     const query = `
@@ -223,7 +224,7 @@ export default async function Home2({ params }) {
           }}
         />
         <Navbar2 locale={currentLocale} />
-        <HeroSlider slides={slides} locale={currentLocale} />
+        {slides.length ? <HeroSlider slides={slides} locale={currentLocale} /> : <h1 className="sr-only">FunTec</h1>}
 
         {/* بخش اخبار - Rockstar Style */}
         <NewsGrid locale={currentLocale} initialNews={newsData} />
