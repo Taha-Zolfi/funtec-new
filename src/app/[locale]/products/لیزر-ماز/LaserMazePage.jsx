@@ -652,15 +652,15 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                     دانستنی‌های لیزر ماز
                   </h3>
                   <div className="space-y-3">
-                    <Link href={`${locale==='fa'?'':'/'+locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-indigo-300">آینده لیزر ماز در شهربازی‌ها</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={`${locale==='fa'?'':'/'+locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-indigo-300">راهنمای جامع تجهیزات لیزر ماز</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={`${locale==='fa'?'':'/'+locale}/news/درآمد-شهربازی-سرمایه-گذاری`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/درآمد-شهربازی-سرمایه-گذاری`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-indigo-300">سودآوری لیزر ماز تجاری</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>

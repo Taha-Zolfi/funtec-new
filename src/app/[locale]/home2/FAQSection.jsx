@@ -59,7 +59,7 @@ const FAQSection = ({ locale = 'fa' }) => {
                   : 'Our technical experts are ready to provide free consultation for your entertainment center.'}
               </p>
             </div>
-            <a href={`${locale==='fa'?'':'/'+locale}/contact`} className="cta-button">
+            <a href={`/${locale}/contact`} className="cta-button">
               {locale === 'fa' ? 'دریافت مشاوره رایگان' : 'Get Free Consultation'}
               <ArrowLeftRight size={18} className="btn-arrow" />
             </a>

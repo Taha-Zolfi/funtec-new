@@ -165,7 +165,7 @@ const SetupCost = ({ locale }) => {
                 "@type": "ListItem",
                 "position": 3,
                 "name": "هزینه راه‌اندازی شهربازی",
-                "item": "https://funtec.ir/news/هزینه-راه-اندازی-شهربازی-سرپوشیده"
+                "item": "https://funtec.ir/fa/news/هزینه-راه-اندازی-شهربازی-سرپوشیده"
             }
         ]
     };

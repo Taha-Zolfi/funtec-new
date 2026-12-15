@@ -238,7 +238,7 @@ const BestLaserTag = ({ locale }) => {
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://funtec.ir' },
                 { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/news' },
-                { '@type': 'ListItem', position: 3, name: 'بهترین تولید کننده لیزرتگ', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/news/بهترین-تولید-کننده-لیزرتگ-ایران` }
+                { '@type': 'ListItem', position: 3, name: 'بهترین تولید کننده لیزرتگ', item: `https://funtec.ir/${locale}/news/بهترین-تولید-کننده-لیزرتگ-ایران` }
             ]
         },
     };

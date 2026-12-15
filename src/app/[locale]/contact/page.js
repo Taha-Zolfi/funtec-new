@@ -38,9 +38,9 @@ export async function generateMetadata({ params }) {
     description: meta.description,
     keywords: meta.keywords,
     alternates: {
-      canonical: locale === 'fa' ? '/contact' : `/${locale}/contact`,
+      canonical: `/${locale}/contact`,
       languages: {
-        'fa-IR': '/contact',
+        'fa-IR': '/fa/contact',
         'en-US': '/en/contact',
         'ar-AE': '/ar/contact',
       },
@@ -48,7 +48,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: meta.title,
       description: meta.description,
-      url: locale === 'fa' ? '/contact' : `/${locale}/contact`,
+      url: `/${locale}/contact`,
       siteName: 'فان‌تک | FunTec',
       images: [
         {

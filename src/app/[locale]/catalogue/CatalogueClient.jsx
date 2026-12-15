@@ -226,7 +226,7 @@ export default function CatalogueClient({ products = [], locale }) {
                                     </Link>
                                     <button
                                         onClick={() => {
-                                            window.location.href = locale==='fa'?'/contact':'/'+locale+'/contact';
+                                            window.location.href = '/'+locale+'/contact';
                                         }}
                                         className="flex-1 rounded-2xl px-4 sm:px-5 py-3 font-semibold bg-white/5 border border-white/10 hover:bg-white/10 transition text-white"
                                     >

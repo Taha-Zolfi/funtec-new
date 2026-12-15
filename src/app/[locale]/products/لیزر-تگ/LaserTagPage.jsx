@@ -368,6 +368,11 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
                     </Link>
                   </div>
 
+                  <a className="mt-5 inline-flex items-center gap-2 font-bold text-sky-200 underline underline-offset-8" href="#packages">
+                    قیمت و مقایسه پکیج‌های لیزر تگ
+                    <ArrowDown size={17} />
+                  </a>
+
                   <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-400">
                     {['گارانتی ۱۲ ماهه', 'پشتیبانی ۱۰ ساله', 'تعمیر زیر ۲۴ ساعت', 'ارسال رایگان'].map((badge) => (
                       <span key={badge} className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
@@ -589,15 +594,15 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
                     دانستنی‌های لیزرتگ
                   </h3>
                   <div className="space-y-3">
-                    <Link href={`${locale==='fa'?'':'/'+locale}/news/بهترین-تولید-کننده-لیزرتگ-ایران`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/بهترین-تولید-کننده-لیزرتگ-ایران`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-amber-300">بهترین تولید کننده لیزرتگ</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={`${locale==='fa'?'':'/'+locale}/news/سود-لیزرتگ-تجهیزات`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/سود-لیزرتگ-تجهیزات`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-amber-300">سود و درآمد بازی لیزری</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={`${locale==='fa'?'':'/'+locale}/news/هزینه-راه-اندازی-شهربازی-سرپوشیده`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/هزینه-راه-اندازی-شهربازی-سرپوشیده`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-amber-300">هزینه راه اندازی لیزرتگ</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>

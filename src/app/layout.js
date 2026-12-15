@@ -54,7 +54,7 @@ export default function RootLayout({ children }) {
                 {
                   "@type": "WebPage",
                   "name": "ارتباط با فان تک",
-                  "url": "https://funtec.ir/contact"
+                  "url": "https://funtec.ir/fa/contact"
                 }
               ]
             })

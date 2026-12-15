@@ -180,7 +180,7 @@ export default function AboutClient({ data, locale }) {
                 <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="about-btn about-btn-primary">
                   {locale === "fa" ? "مشاهده محصولات" : "View Products"}
                 </Link>
-                <Link href={`${locale==='fa'?'':'/'+locale}/contact`} className="about-btn about-btn-ghost">
+                <Link href={`/${locale}/contact`} className="about-btn about-btn-ghost">
                   {locale === "fa" ? "درخواست مشاوره" : "Request Consultation"}
                 </Link>
               </div>

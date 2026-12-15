@@ -336,7 +336,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         <p className="seo-cta-sub">{t('seoSection.cta.sub')}</p>
                     </div>
                     <div className="seo-cta-actions">
-                        <Link href={`${locale==='fa'?'':'/'+locale}/contact`} className="seo-btn-primary" prefetch={false}>
+                        <Link href={`/${locale}/contact`} className="seo-btn-primary" prefetch={false}>
                             {t('seoSection.cta.primaryBtn')}
                         </Link>
                         <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="seo-btn-secondary" prefetch={false}>

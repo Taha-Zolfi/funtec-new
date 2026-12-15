@@ -120,7 +120,7 @@ const ModernAmusement = ({ locale }) => {
             author: { '@type': 'Organization', name: 'فان تک', url: 'https://funtec.ir' },
             publisher: { '@type': 'Organization', name: 'فان تک', logo: { '@type': 'ImageObject', url: 'https://funtec.ir/logo.png' } },
             datePublished: '2024-01-05', dateModified: '2026-04-09',
-            mainEntityOfPage: { '@type': 'WebPage', '@id': `https://funtec.ir${locale==='fa'?'':'/'+locale}/news/تجهیزات-مدرن-شهربازی` },
+            mainEntityOfPage: { '@type': 'WebPage', '@id': `https://funtec.ir/${locale}/news/تجهیزات-مدرن-شهربازی` },
             description: 'بررسی جامع جدیدترین تجهیزات شهربازی مدرن در سال ۲۰۲۶. لیزر ماز، سینمای وحشت، VR، بازی‌های گروهی و دیوارهای تعاملی. راهنمای کامل خرید تجهیزات شهربازی جدید.',
             keywords: 'تجهیزات شهربازی مدرن, تجهیزات شهربازی جدید, لیزر ماز, خرید تجهیزات شهربازی, تولید کننده تجهیزات شهربازی, بازی‌های گروهی شهربازی, قیمت تجهیزات شهربازی'
         },
@@ -129,7 +129,7 @@ const ModernAmusement = ({ locale }) => {
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://funtec.ir' },
                 { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/news' },
-                { '@type': 'ListItem', position: 3, name: 'تجهیزات مدرن شهربازی', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/news/تجهیزات-مدرن-شهربازی` }
+                { '@type': 'ListItem', position: 3, name: 'تجهیزات مدرن شهربازی', item: `https://funtec.ir/${locale}/news/تجهیزات-مدرن-شهربازی` }
             ]
         },
         {

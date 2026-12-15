@@ -53,7 +53,7 @@ export default function EditorialNewsPage({ locale = 'fa', article }) {
   const selectedTool = article.tool.tabs[activeTool]
 
   const schemas = useMemo(() => {
-    const baseUrl = `https://funtec.ir${locale==='fa'?'':'/'+locale}/news/${article.slug}`
+    const baseUrl = `https://funtec.ir/${locale}/news/${article.slug}`
     return [
       {
         '@context': 'https://schema.org',

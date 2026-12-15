@@ -256,7 +256,7 @@ const AboutSection = ({ locale = 'fa' }) => {
               </p>
             </div>
             <div className="cta-actions">
-              <Link href={`${locale==='fa'?'':'/'+locale}/contact`} className="about-primary-btn">
+              <Link href={`/${locale}/contact`} className="about-primary-btn">
                 <span>{locale === 'fa' ? 'درخواست استعلام قیمت و مشاوره' : 'Request Pricing & Consultation'}</span>
                 <ArrowIcon size={18} />
               </Link>

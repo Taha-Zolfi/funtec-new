@@ -4,7 +4,7 @@ import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiZap, FiTarget, FiUsers, FiPlay, FiRadio, FiActivity, FiChevronLeft, FiChevronRight } from 'react-icons/fi'
-import { siteUrl } from '@/lib/utils'
+import { siteUrl, getUrl } from '@/lib/utils'
 import './VideoSection.css'
 
 /* ============================================================================
@@ -45,7 +45,7 @@ const VideoSection = ({ locale = 'fa' }) => {
   }, [])
 
   const isFa = locale === 'fa'
-  const localized = (path) => `${locale==='fa'?'':'/'+locale}${path.startsWith('/') ? path : `/${path}`}`
+  const localized = (path) => getUrl(locale,path)
 
   const c = isFa
     ? {

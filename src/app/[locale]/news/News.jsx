@@ -51,7 +51,7 @@ const NewsCard = ({ article, index, locale, t }) => {
       itemType="https://schema.org/NewsArticle"
     >
       <Link
-        href={`${locale==='fa'?'':'/'+locale}/news/${article.slug || article.id}`}
+        href={`/${locale}/news/${article.slug || article.id}`}
         className="block relative bg-gradient-to-br from-slate-800/80 to-slate-900/80
                    backdrop-blur-xl rounded-2xl overflow-hidden border border-slate-700/50
                    hover:border-blue-500/50 transition-all duration-500
@@ -156,7 +156,7 @@ const FeaturedCard = ({ article, locale, t }) => {
       className="relative mb-16"
     >
       <Link
-        href={`${locale==='fa'?'':'/'+locale}/news/${article.slug || article.id}`}
+        href={`/${locale}/news/${article.slug || article.id}`}
         className="group block relative rounded-3xl overflow-hidden
                   bg-gradient-to-br from-slate-800/90 to-slate-900/90
                   border border-slate-700/50 hover:border-blue-500/50
@@ -774,7 +774,7 @@ const News = ({ initialNews = [], locale = 'fa' }) => {
                       "description": article.excerpt,
                       "image": article.image,
                       "datePublished": article.created_at,
-                      "url": `https://funtec.ir${locale==='fa'?'':'/'+locale}/news/${article.slug || article.id}`
+                      "url": `https://funtec.ir/${locale}/news/${article.slug || article.id}`
                     }
                   }))
                 }

@@ -84,7 +84,7 @@ export default async function Page({ params }) {
                 title: 'بزرگترین تولید کننده تجهیزات شهربازی مدرن',
                 subtitle: 'خرید تجهیزات شهربازی سرپوشیده و فضای باز با استاندارد ملی. لیست قیمت ۱۴۰۵ و مشاوره رایگان راه‌اندازی.',
                 primary_button_text: 'لیست قیمت کارخانه',
-                primary_button_link: '/contact',
+                primary_button_link: '/fa/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices',
                 secondary_button_text: 'مشاهده محصولات',
                 secondary_button_link: '/products',
                 primary_button_color: '#ff6b9d'

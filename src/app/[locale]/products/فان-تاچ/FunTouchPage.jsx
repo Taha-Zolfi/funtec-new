@@ -206,7 +206,7 @@ export function LegacyFunTouchPage({ locale = 'fa' }) {
                                 <Phone className="h-5 w-5" />
                                 مشاوره خرید فان‌تاچ
                             </button>
-                            <Link href={`${locale==='fa'?'':'/'+locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`} className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-7 py-4 font-extrabold text-white transition hover:border-emerald-300/50 hover:bg-emerald-300/10">
+                            <Link href={`/${locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`} className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-7 py-4 font-extrabold text-white transition hover:border-emerald-300/50 hover:bg-emerald-300/10">
                                 مقاله مقایسه فلزی و چوبی
                                 <ArrowRight className="h-5 w-5" />
                             </Link>

@@ -299,7 +299,7 @@ const ModernIndoorPark = ({ locale }) => {
                     '@type': 'ListItem',
                     position: 3,
                     name: 'تجهیزات شهربازی مدرن',
-                    item: 'https://funtec.ir/news/تجهیزات-شهربازی-سرپوشیده-مدرن'
+                    item: 'https://funtec.ir/fa/news/تجهیزات-شهربازی-سرپوشیده-مدرن'
                 }
             ]
         },

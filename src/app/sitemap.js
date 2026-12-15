@@ -1,19 +1,16 @@
 import { getProductsWithSlugs, getNewsWithSlugs } from '@/lib/data';
 
-const siteUrl = 'https://funtec.ir';
+import { siteUrl, getUrl } from '@/lib/utils';
 // The locale layout keeps untranslated versions out of search results.
 const locales = ['fa'];
-const defaultLocale = 'fa';
+
 const legacyBasketballSlugs = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball']);
 const basketballSlug = 'بسکتبال-شهربازی';
 
 export const dynamic = 'force-dynamic';
 
 function getLocalizedUrl(path, locale) {
-  if (locale === defaultLocale) {
-    return `${siteUrl}${path ? `/${path}` : ''}`;
-  }
-  return `${siteUrl}/${locale}${path ? `/${path}` : ''}`;
+  return siteUrl + getUrl(locale, path ? '/' + path : '/');
 }
 
 export default async function sitemap() {

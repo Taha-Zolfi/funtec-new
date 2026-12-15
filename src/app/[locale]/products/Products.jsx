@@ -203,6 +203,13 @@ const Products = ({ initialProducts = [], locale = 'fa' }) => {
             ))}
           </div>
 
+          {locale === 'fa' && (
+            <p className="my-5 text-slate-200">
+              برای خرید وسایل شهربازی، اول متراژ مفید و گروه سنی مخاطبان را مشخص کنید.
+              {' '}<Link className="text-sky-300 underline underline-offset-4" href="/fa/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices">لیست قیمت وسایل شهربازی سرپوشیده</Link>
+              {' '}را با{' '}<Link className="text-sky-300 underline underline-offset-4" href="/fa/news/هزینه-راه-اندازی-شهربازی-سرپوشیده">هزینه‌های راه‌اندازی سالن</Link>{' '}مقایسه کنید.
+            </p>
+          )}
           <div className="pp-hero-actions">
             <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="pp-btn pp-btn-primary">
               <FiEye size={20} aria-hidden="true" />
