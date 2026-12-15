@@ -9,9 +9,11 @@ import Navbar2 from '../home2/Navbar2';
 
 const i18nNamespaces = ['common', 'services'];
 
+export const revalidate = 3600
+
+// CI has no live database. Populate the cache on first request.
 export async function generateStaticParams() {
-  const supportedLngs = ['fa', 'en', 'ar'];
-  return supportedLngs.map((lang) => ({ locale: lang }));
+  return []
 }
 
 export default async function Services({ params }) {
