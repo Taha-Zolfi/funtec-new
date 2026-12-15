@@ -51,7 +51,15 @@ jobs:
           cp -a .next/static "$release/.next/static"
           cp -a public "$release/public"
           rm -rf "$release/database" "$release/uploads"
+          mkdir -p "$RUNNER_TEMP/funtec-prisma-runtime/@prisma"
+          cp -a .next/standalone/node_modules/.prisma "$RUNNER_TEMP/funtec-prisma-runtime/"
+          cp -a .next/standalone/node_modules/@prisma/client "$RUNNER_TEMP/funtec-prisma-runtime/@prisma/"
+          rm -rf "$release/node_modules"
+          mkdir -p "$release/node_modules/@prisma"
+          cp -a "$RUNNER_TEMP/funtec-prisma-runtime/.prisma" "$release/node_modules/"
+          cp -a "$RUNNER_TEMP/funtec-prisma-runtime/@prisma/client" "$release/node_modules/@prisma/"
           test -f "$release/server.js"
+          test -f "$release/node_modules/.prisma/client/default.js"
           if find "$release" -type f -name '.env' -print -quit | grep -q .; then
             echo 'Refusing to package a private environment file.' >&2
             exit 1
