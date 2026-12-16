@@ -16,7 +16,7 @@ import { copy, number, cover } from '../studio/Kit'
 import { attractions } from '../attractions'
 import { getUrl } from '@/lib/utils'
 
-function Viewer({ locale }) {
+export function Viewer({ locale }) {
   const dialog = useRef(),
     canvas = useRef(),
     model = useRef(null)
