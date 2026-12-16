@@ -4,6 +4,19 @@ export const categories = {
   active: { fa: 'رقابتی و گروهی', en: 'Active & social', ar: 'جماعية وتنافسية' },
   kids: { fa: 'دنیای کودک', en: 'Kids & family', ar: 'الأطفال والعائلة' },
 };
+const artwork = {
+  'لیزر-تگ': '/seo-lasertag.webp',
+  'لیزر-ماز': '/laser-maze-detail.webp',
+  'بسکتبال-شهربازی': '/basketball-action.webp',
+  'فان-تاچ': '/ft1.webp',
+  'اتاق-فرار': '/escaperoom_hero.webp',
+  'خانه-کودک': '/kids-club-softplay.webp',
+  'حریم-وحشت': '/horrorzone.webp',
+  'سینما-وحشت': '/horrorcinema.webp',
+  'تیراندازی-چهار-نفره': '/ta2.webp',
+  'آتش-نشان': '/atashneshan.png',
+  'بیل-مکانیکی': '/bil1.webp',
+}
 const items = [
   ['لیزر-تگ','immersive','tag','#6195ff', ['لیزر تگ','Laser tag','ليزر تاغ'], ['تجربه‌ای گروهی در یک دنیای نور و هیجان.','Team play, immersive arenas and a little friendly competition.','لعب جماعي في عالم من الضوء والحماس.']],
   ['لیزر-ماز','immersive','maze','#b8ef79', ['لیزر ماز','Laser maze','متاهة الليزر'], ['چالش عبور از پرتوها؛ تمرکز، حرکت و هیجان.','A challenge of movement, focus and laser beams.','تحدٍ للحركة والتركيز بين أشعة الليزر.']],
@@ -21,7 +34,7 @@ export function getCatalogue(locale = 'fa') {
   const index = { fa: 0, en: 1, ar: 2 }[locale] ?? 0;
   return items.map(([slug,category,art,color,names,descriptions], i) => ({
     id: `catalogue-${i+1}`, slug, category, art, color, name: names[index], short_description: descriptions[index],
-    images: [], background_video: null,
+    images: [artwork[slug]], background_video: null,
   }));
 }
 export function filterCatalogue(items, query = '', category = 'all') {

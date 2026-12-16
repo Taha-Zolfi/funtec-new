@@ -4,7 +4,7 @@ import TranslationsProvider from '../../components/TranslationsProvider'
 import Navbar2 from '../home2/Navbar2'
 import { getUrl } from '@/lib/utils'
 
-const i18nNamespaces = ['common', 'home', 'products']
+const i18nNamespaces = ['common', 'home', 'products', 'about']
 
 export async function generateMetadata({ params }) {
   const { locale } = await params

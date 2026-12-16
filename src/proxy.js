@@ -6,9 +6,7 @@ const supportedLngs = ['fa', 'en', 'ar'];
 
 // Define a list of known static paths
 const staticPaths = [
-  '/',
   '/about',
-  '/contact',
   '/products',
   '/news',
   '/services',
@@ -26,6 +24,20 @@ export const config = {
 
 export async function proxy(req) {
   const pathname = req.nextUrl.pathname;
+
+  if (pathname === '/') {
+    const target = req.nextUrl.clone();
+    target.pathname = '/' + fallbackLng;
+    return NextResponse.rewrite(target);
+  }
+
+  // Keep the published lowercase contact URLs on case-sensitive servers.
+  const contact = pathname.match(/^\/(?:(fa|en|ar)\/)?contact$/);
+  if (contact) {
+    const target = req.nextUrl.clone();
+    target.pathname = `/${contact[1] || fallbackLng}/Contact`;
+    return NextResponse.rewrite(target);
+  }
 
   // 1. Check if the path already has a locale
   const pathnameHasLocale = supportedLngs.some(

@@ -41,7 +41,7 @@ body {
   /* فونت‌ها را اینجا تعریف کردیم تا روی کل بادی اعمال شود */
   font-family: 'Yekan Bakh', 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
-  direction: rtl;
+  direction: inherit;
   /* پیش‌فرض راست‌چین */
 }
 

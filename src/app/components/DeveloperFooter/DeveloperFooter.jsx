@@ -28,9 +28,9 @@ const DeveloperFooter = ({ locale = 'fa' }) => {
                 <div className="pp-dev-wrapper">
                     <p className="pp-dev-signature-text">
                         {t.text}
-                        <a target="_blank" rel="noopener noreferrer" className="pp-dev-name-link">
+                        <span className="pp-dev-name-link">
                             {t.name}
-                        </a>
+                        </span>
                     </p>
                     <span className="pp-dev-dot"></span>
                     <a href="tel:09046116920" className="pp-dev-contact-link">

@@ -144,20 +144,20 @@ export default function AboutClient({ data, locale }) {
 
   const galleryImages = useMemo(
     () => [
-      { src: "/about/gallery-1.png", alt: locale === "fa" ? "نمای داخلی مجموعه لیزرتگ" : "Laser tag arena interior" },
-      { src: "/about/gallery-2.png", alt: locale === "fa" ? "تجهیزات لیزرتگ حرفه‌ای" : "Laser tag equipment" },
-      { src: "/about/gallery-3.png", alt: locale === "fa" ? "طراحی دکور و نورپردازی" : "Set design and lighting" },
-      { src: "/about/gallery-4.png", alt: locale === "fa" ? "اتاق فرار و سناریو" : "Escape room scenario" },
-      { src: "/about/gallery-5.png", alt: locale === "fa" ? "نقشه مسیر بازی" : "Game flow map" },
-      { src: "/about/gallery-6.png", alt: locale === "fa" ? "تجربه گروهی" : "Team experience" }
+      { src: "/laser-tag-mega-arena.webp", alt: locale === "fa" ? "نمای داخلی مجموعه لیزرتگ" : "Laser tag arena interior" },
+      { src: "/laser_tag_equipment_news.webp", alt: locale === "fa" ? "تجهیزات لیزرتگ حرفه‌ای" : "Laser tag equipment" },
+      { src: "/escaperoom_lobby.webp", alt: locale === "fa" ? "طراحی دکور و نورپردازی" : "Set design and lighting" },
+      { src: "/escaperoom_hero.webp", alt: locale === "fa" ? "اتاق فرار و سناریو" : "Escape room scenario" },
+      { src: "/setup-cost-plan.webp", alt: locale === "fa" ? "نقشه مسیر بازی" : "Game flow map" },
+      { src: "/group-games-hero.webp", alt: locale === "fa" ? "تجربه گروهی" : "Team experience" }
     ],
     [locale]
   )
 
   const heroImages = {
-    main: "/about/hero-main.png",
-    device: "/about/hero-device.png",
-    team: "/about/hero-team.png"
+    main: "/modern-park-guide.webp",
+    device: "/laser-tag-equipment-2026.webp",
+    team: "/laser_tag_players.webp"
   }
 
   const featureList = Array.isArray(data.features) ? data.features : []
@@ -234,7 +234,7 @@ export default function AboutClient({ data, locale }) {
               </ul>
             </div>
             <div className="story-media">
-              <Image src="/about/vision.png" alt={locale === "fa" ? "تصویر چشم‌انداز" : "Vision visual"} width={520} height={520} />
+              <Image src="/setup-cost-result.webp" alt={locale === "fa" ? "تصویر چشم‌انداز" : "Vision visual"} width={520} height={520} />
             </div>
           </div>
         </SectionWrapper>
@@ -375,7 +375,7 @@ export default function AboutClient({ data, locale }) {
               </div>
             </div>
             <div className="cta-media">
-              <Image src="/about/cta-visual.png" alt={locale === "fa" ? "نماد همکاری" : "Collaboration"} width={420} height={420} />
+              <Image src="/price-list-deal.webp" alt={locale === "fa" ? "نماد همکاری" : "Collaboration"} width={420} height={420} />
             </div>
           </div>
         </SectionWrapper>

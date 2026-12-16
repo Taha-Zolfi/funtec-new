@@ -1,3 +1,4 @@
+import { getCustomNewsSync } from '@/lib/staticContent'
 import News from './News'
 import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
@@ -62,10 +63,12 @@ export default async function NewsPage({ params }) {
 
   let newsData = []
   try {
-    newsData = await getNewsData({ locale })
+    if (process.env.DATABASE_URL) newsData = await getNewsData({ locale })
   } catch (error) {
     console.error("Error fetching news on server:", error.message)
   }
+
+  if (!newsData.length) newsData = getCustomNewsSync(locale)
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
