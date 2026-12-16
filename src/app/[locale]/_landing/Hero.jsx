@@ -69,7 +69,7 @@ export default function Hero({ locale, t, children }) {
 
   return (
     <section className={s.hero} aria-label={t.label} data-paused={paused} data-scene={index}
-      onTouchStart={event => { start.current = event.touches.length === 1 ? event.touches[0] : null }}
+      onTouchStart={event => { start.current = !event.target.closest('dialog') && event.touches.length === 1 ? event.touches[0] : null }}
       onTouchEnd={swipe}>
       <div className={s.stage} aria-hidden="true">
         <picture key={scene.image}>

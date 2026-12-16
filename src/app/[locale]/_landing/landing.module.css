@@ -116,6 +116,7 @@
 
 /* The stage is independent of the copy so the equipment stays in the frame. */
 .hero {
+  touch-action: pan-y pinch-zoom;
   position: relative;
   isolation: isolate;
   background: #02061a;
