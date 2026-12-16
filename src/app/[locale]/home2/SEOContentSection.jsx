@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
-
+import GridShine from './GridShine'
+import './SEOContentSection.css'
 import initTranslations from '../../i18n'
 import { siteUrl, getUrl } from '@/lib/utils'
 
@@ -72,11 +73,11 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
 
     return (
         <section
-            id="guide" className="seo-content-section uni-sec"
+            className="seo-content-section uni-sec"
             dir={direction}
             aria-labelledby="seo-section-title"
         >
-
+            <GridShine seed={29} count={6} />
 
             <script
                 type="application/ld+json"
@@ -98,7 +99,6 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         dangerouslySetInnerHTML={{ __html: t('seoSection.intro') }}
                     />
                     <p className="seo-price-pill">{t('seoSection.priceListHighlight')}</p>
-                {locale==='fa'&&<nav className="park-toc" aria-label="فهرست راهنمای خرید">{[['roadmap','مسیر راه‌اندازی'],['returns','مقایسه هزینه‌ها'],['planning','راهنمای خرید'],['locations','شهرهای تحت پوشش'],['guide-faq','پرسش‌ها']].map(([id,text])=><a href={'#'+id} key={id}>{text} ↓</a>)}</nav>}
                 </header>
                 {/* 2. Hero banner */}
                 <figure className="seo-banner">
@@ -116,7 +116,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                 </figure>
 
                 {/* 3. Setup roadmap (HowTo) */}
-                <div id="roadmap" className="seo-block">
+                <div className="seo-block">
                     <div className="seo-block-head">
                         <span className="seo-kicker">
                             <SeoIcon name="route" /> نقشه راه سرمایه‌گذاری
@@ -145,7 +145,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                                 <li key={i}>{item}</li>
                             ))}
                         </ul>
-                        <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="seo-textlink" prefetch={false}>
+                        <Link href={`/${locale}/products`} className="seo-textlink" prefetch={false}>
                             {t('seoSection.factory.linkBtn')}<span aria-hidden="true"> ←</span>
                         </Link>
                     </div>
@@ -168,7 +168,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         <h3>{t('seoSection.laserTag.title')}</h3>
                         <p dangerouslySetInnerHTML={{ __html: t('seoSection.laserTag.desc1') }} />
                         <p dangerouslySetInnerHTML={{ __html: t('seoSection.laserTag.desc2') }} />
-                        <Link href={`${locale==='fa'?'':'/'+locale}/products/لیزر-تگ`} className="seo-textlink" prefetch={false}>
+                        <Link href={`/${locale}/products/لیزر-تگ`} className="seo-textlink" prefetch={false}>
                             {t('seoSection.laserTag.linkBtn')}<span aria-hidden="true"> ←</span>
                         </Link>
                     </div>
@@ -195,7 +195,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                                 <span className="seo-chip" key={i}>{tag}</span>
                             ))}
                         </div>
-                        <Link href={`${locale==='fa'?'':'/'+locale}/products/اتاق-فرار`} className="seo-textlink" prefetch={false}>
+                        <Link href={`/${locale}/products/اتاق-فرار`} className="seo-textlink" prefetch={false}>
                             {t('seoSection.escapeRoom.linkBtn')}<span aria-hidden="true"> ←</span>
                         </Link>
                     </div>
@@ -212,7 +212,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                 </article>
 
                 {/* 7. ROI table */}
-                <div id="returns" className="seo-block">
+                <div className="seo-block">
                     <div className="seo-block-head">
                         <span className="seo-kicker">
                             <SeoIcon name="chart" /> تحلیل اقتصادی ۱۴۰۵
@@ -245,7 +245,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                     <p className="seo-table-note">{t('seoSection.roiTable.note')}</p>
                 </div>
                 {/* 8. Long-form article with sticky sidebar */}
-                <div id="planning" className="seo-longform">
+                <div className="seo-longform">
                     <aside className="seo-aside" aria-hidden="true">
                         <div className="seo-aside-sticky">
                             <figure className="seo-character">
@@ -297,7 +297,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                     </article>
                 </div>
                 {/* 9. Coverage */}
-                <div id="locations" className="seo-block">
+                <div className="seo-block">
                     <div className="seo-block-head">
                         <span className="seo-kicker">
                             <SeoIcon name="pin" /> پوشش سراسری
@@ -315,7 +315,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                 </div>
 
                 {/* 10. Investor FAQ */}
-                <div id="guide-faq" className="seo-block">
+                <div className="seo-block">
                     <div className="seo-block-head">
                         <h3 className="seo-block-title">{t('seoSection.faq.title')}</h3>
                     </div>
@@ -340,7 +340,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         <Link href={`/${locale}/contact`} className="seo-btn-primary" prefetch={false}>
                             {t('seoSection.cta.primaryBtn')}
                         </Link>
-                        <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="seo-btn-secondary" prefetch={false}>
+                        <Link href={`/${locale}/products`} className="seo-btn-secondary" prefetch={false}>
                             {t('seoSection.cta.secondaryBtn')}
                         </Link>
                     </div>

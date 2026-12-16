@@ -1,13 +1,4 @@
-import { publicProducts } from '../publicProducts'
-import { getUrl } from '@/lib/utils'
-
-export async function generateMetadata({params}) {
-    const {locale}=await params
-    return {
-        title: {fa:'کاتالوگ تجهیزات شهربازی فان‌تک',en:'FunTec Catalogue',ar:'كتالوج فان تك'}[locale],
-        alternates: { canonical:getUrl(locale,'/catalogue') }
-    }
-}
+import { getProductsData } from '@/lib/data';
 import CatalogueClient from './CatalogueClient';
 
 // Configuration for visual styling (Colors, Expanded Descriptions, Specs)
@@ -96,7 +87,7 @@ const DEFAULT_CONFIG = {
 
 export default async function CataloguePage({ params }) {
     const { locale } = await params; // Next.js 15 requires awaiting params
-    const productsRaw = await publicProducts(locale);
+    const productsRaw = await getProductsData({ locale: locale || 'fa' });
 
     // Process data: Merge DB data with Catalogue Config
     const products = productsRaw.map(p => {
@@ -116,7 +107,7 @@ export default async function CataloguePage({ params }) {
             name: p.name || config.name, // Use DB name preferred
             description: config.desc || p.short_description, // Prefer config extended desc
             extra: {
-                color: p.color || config.color,
+                color: config.color,
                 specs: config.specs,
             },
             sortWeight: config.weight || 99

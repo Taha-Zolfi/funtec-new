@@ -1,3 +1,4 @@
+import './UnifiedSection.css'
 import HeroSlider from './HeroSlider'
 import NewsGrid from './NewsGrid'
 import AboutSection from './AboutSection'
@@ -12,6 +13,7 @@ import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
 import { getNewsData } from '@/lib/data'
 import { getDb } from '@/lib/db'
+import './page.css'
 
 const i18nNamespaces = ['common', 'contact', 'home']
 
@@ -67,7 +69,6 @@ export async function generateMetadata({ params }) {
 }
 
 async function getHeroSlides(locale) {
-  if (!process.env.DATABASE_URL) return []
   try {
     const db = await getDb()
     const query = `
@@ -222,7 +223,7 @@ export default async function Home2({ params }) {
           }}
         />
         <Navbar2 locale={currentLocale} />
-        {slides.length ? <HeroSlider slides={slides} locale={currentLocale} /> : <h1 className="sr-only">FunTec</h1>}
+        <HeroSlider slides={slides} locale={currentLocale} />
 
         {/* بخش اخبار - Rockstar Style */}
         <NewsGrid locale={currentLocale} initialNews={newsData} />

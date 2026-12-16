@@ -172,7 +172,7 @@ const PriceList1405 = ({ locale }) => {
             '@context': 'https://schema.org', '@type': 'BreadcrumbList',
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://funtec.ir/fa' },
-                { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/news' },
+                { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/fa/news' },
                 { '@type': 'ListItem', position: 3, name: 'لیست قیمت تجهیزات شهربازی ۱۴۰۵', item: 'https://funtec.ir/fa/news/لیست-قیمت-تجهیزات-شهربازی-1405' }
             ]
         },
@@ -314,15 +314,9 @@ const PriceList1405 = ({ locale }) => {
                         <div className="pt-24">
                             <Heading center sub="قیمت لیزرتگ، ایرهاکی رباتیک، هند اسپید، اتاق فرار، سافت پلی، VR و سایر تجهیزات شهربازی مدرن">
                                 <span className="text-transparent bg-clip-text bg-gradient-to-l from-blue-400 to-purple-400">
-                                    لیست قیمت وسایل شهربازی سرپوشیده و تجهیزات شهربازی ۱۴۰۵
+                                    قیمت تجهیزات شهربازی ۱۴۰۵
                                 </span>
                             </Heading>
-
-                            <p className="max-w-3xl mx-auto mb-8 text-slate-300 text-center">
-                                این بازه‌ها برای برآورد اولیه‌اند. برای مقایسهٔ هزینهٔ نهایی، حمل، نصب، آماده‌سازی فضا و مدت ضمانت را در پیش‌فاکتور بررسی کنید.
-                                {' '}<Link href="/products" className="text-sky-300 underline">مشاهدهٔ امکانات دستگاه‌ها</Link>
-                                {' '}یا{' '}<Link href="/fa/contact" className="text-sky-300 underline">استعلام قیمت روز</Link>
-                            </p>
 
                             {/* Category Filter */}
                             <div className="flex flex-wrap justify-center gap-2 mb-12">

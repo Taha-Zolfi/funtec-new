@@ -2,9 +2,9 @@ import Products from './Products'
 import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
 import Navbar2 from '../home2/Navbar2'
-import { publicProducts } from '../publicProducts'
+import { getProductsData } from '@/lib/data'
 import { siteUrl, getUrl } from '@/lib/utils'
-
+import Script from 'next/script'
 
 export async function generateMetadata({ params }) {
   const { locale } = await params
@@ -60,16 +60,21 @@ export const revalidate = 3600
 
 const i18nNamespaces = ['common', 'products']
 
-// CI has no live database. Populate the cache on first request.
 export async function generateStaticParams() {
-  return []
+  const supportedLngs = ['fa', 'en', 'ar']
+  return supportedLngs.map((lang) => ({ locale: lang }))
 }
 
 export default async function ProductsPage({ params }) {
   const { locale } = await params
   const { resources } = await initTranslations(locale, i18nNamespaces)
 
-  const productsData = await publicProducts(locale)
+  let productsData = []
+  try {
+    productsData = await getProductsData({ locale })
+  } catch (error) {
+    console.error("Error fetching products on server:", error.message)
+  }
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -97,7 +102,7 @@ export default async function ProductsPage({ params }) {
       resources={resources}
     >
       <main className="products-main-layout">
-        <script
+        <Script
           id="breadcrumb-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{

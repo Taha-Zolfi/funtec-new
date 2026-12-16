@@ -32,7 +32,7 @@ const initTranslations = async (locale, namespaces, i18nInstance, resources) => 
     defaultNS: namespaces[0],
     fallbackNS: namespaces[0],
     ns: namespaces,
-    preload: resources ? Object.keys(resources) : [finalLocale],
+    preload: resources ? Object.keys(resources) : ['fa', 'en', 'ar'],
   });
 
   const result = {

@@ -194,10 +194,10 @@ export function LegacyFunTouchPage({ locale = 'fa' }) {
                             <AnimatedIcon icon={Hexagon} className="h-8 w-8 rounded-full bg-emerald-400/15 text-emerald-200" />
                             بازی گروهی شش‌ضلعی با سازه فلزی
                         </div>
-                        <h2 className="mb-7 text-4xl font-black leading-tight md:text-6xl">
+                        <h1 className="mb-7 text-4xl font-black leading-tight md:text-6xl">
                             <span className="text-emerald-400 drop-shadow-[0_0_24px_rgba(34,197,94,0.35)]">فان‌تاچ فان‌تک</span>
                             <span className="text-white">، دستگاه لمس سریع برای رقابت گروهی و انفرادی</span>
-                        </h2>
+                        </h1>
                         <p className="max-w-3xl text-lg leading-9 text-slate-200 md:text-xl">
                             دستگاهی ماژولار با بلوک‌های شش‌ضلعی، مانیتور بزرگ، RGB مستقل و سازه تمام فلزی که برای درآمدزایی مداوم در شهربازی، خانه بازی و مراکز تفریحی ساخته شده است.
                         </p>

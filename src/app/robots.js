@@ -13,7 +13,7 @@ export default function robots() {
           '/en/login',
           '/ar/login',
           '/api/',
-          '/admin',
+          '/_next/',
         ],
       },
     ],

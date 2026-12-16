@@ -1,6 +1,6 @@
 "use client"
 
-
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { 
@@ -16,7 +16,8 @@ import {
   Sparkles,
   Compass
 } from 'lucide-react'
-
+import GridShine from './GridShine'
+import './AboutSection.css'
 
 const AboutSection = ({ locale = 'fa' }) => {
   const isRtl = locale === 'fa' || locale === 'ar'
@@ -87,7 +88,7 @@ const AboutSection = ({ locale = 'fa' }) => {
       aria-labelledby="about-heading"
       dir={isRtl ? 'rtl' : 'ltr'}
     >
-
+      <GridShine seed={7} count={5} />
       
       <div className="about-container">
         
@@ -95,7 +96,6 @@ const AboutSection = ({ locale = 'fa' }) => {
             1. EDITORIAL HEADER & BRAND STATURE
             =================================================================== */}
         <header className="about-header">
-          <div className="park-intro">
           <div className="about-badge-wrap">
             <span className="about-badge">
               <Sparkles size={14} className="badge-icon" />
@@ -122,7 +122,6 @@ const AboutSection = ({ locale = 'fa' }) => {
             )}
           </h2>
 
-          </div>
           <p className="about-lead">
             {locale === 'fa' ? (
               <>
@@ -262,7 +261,7 @@ const AboutSection = ({ locale = 'fa' }) => {
                 <span>{locale === 'fa' ? 'درخواست استعلام قیمت و مشاوره' : 'Request Pricing & Consultation'}</span>
                 <ArrowIcon size={18} />
               </Link>
-              <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="about-secondary-btn">
+              <Link href={`/${locale}/products`} className="about-secondary-btn">
                 <span>{locale === 'fa' ? 'کاتالوگ محصولات' : 'View Products'}</span>
               </Link>
             </div>

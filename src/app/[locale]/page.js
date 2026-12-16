@@ -1,4 +1,5 @@
-import {Intro,ArcadeLibrary} from './home2/Arcade'
+import './home2/UnifiedSection.css'
+import HeroSlider from './home2/HeroSlider'
 import NewsGrid from './home2/NewsGrid'
 import AboutSection from './home2/AboutSection'
 import ProductsSection from './home2/ProductsSection'
@@ -6,13 +7,13 @@ import VideoSection from './home2/VideoSection'
 import FAQSection from './home2/FAQSection'
 import ContactSection from './home2/ContactSection'
 import SEOContentSection from './home2/SEOContentSection'
-import './home2/arcade.css'
 import Navbar2 from './home2/Navbar2'
 
 import initTranslations from '../i18n'
 import TranslationsProvider from '../components/TranslationsProvider'
 import { getNewsData } from '@/lib/data'
 import { siteUrl, getUrl } from '@/lib/utils'
+import './home2/page.css'
 
 const i18nNamespaces = ['common', 'contact', 'home']
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }) {
     const { locale } = await params
 
     const titles = {
-        fa: 'خرید تجهیزات شهربازی سرپوشیده و فضای باز | تولیدکننده فان‌تک',
+        fa: 'خرید تجهیزات شهربازی (۱۴۰۵) | تولید کننده وسایل شهربازی سرپوشیده | فان‌تک',
         en: 'Buy Amusement Park Equipment 2026 | Manufacturer | FunTec',
         ar: 'شراء معدات الملاهي 2026 | مصنع معدات ملاهي | فانتك'
     }
@@ -82,7 +83,7 @@ export default async function Page({ params }) {
                 title: 'بزرگترین تولید کننده تجهیزات شهربازی مدرن',
                 subtitle: 'خرید تجهیزات شهربازی سرپوشیده و فضای باز با استاندارد ملی. لیست قیمت ۱۴۰۵ و مشاوره رایگان راه‌اندازی.',
                 primary_button_text: 'لیست قیمت کارخانه',
-                primary_button_link: '/fa/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices',
+                primary_button_link: '/contact',
                 secondary_button_text: 'مشاهده محصولات',
                 secondary_button_link: '/products',
                 primary_button_color: '#ff6b9d'
@@ -154,7 +155,7 @@ export default async function Page({ params }) {
                 primary_button_text: 'سفارش بازی گروهی',
                 primary_button_link: '/products',
                 secondary_button_text: 'مشاهده ویدیوها',
-                secondary_button_link: '#lasertag',
+                secondary_button_link: '#video',
                 primary_button_color: '#8b5cf6'
             },
             {
@@ -260,7 +261,8 @@ export default async function Page({ params }) {
             locale={currentLocale}
             resources={resources}
         >
-            <main className="home2-container arcade" id="park-top" itemScope itemType="https://schema.org/WebPage">
+            <main className="home2-container" itemScope itemType="https://schema.org/WebPage">
+                <h1 className="sr-only">خرید تجهیزات شهربازی و راه‌اندازی مرکز تفریحی مدرن - فان‌تک</h1>
 
                 <script
                     type="application/ld+json"
@@ -275,10 +277,16 @@ export default async function Page({ params }) {
                 <Navbar2 locale={currentLocale} />
 
                 <article>
-                    <Intro locale={currentLocale} slides={slides} />
-                    <ArcadeLibrary locale={currentLocale} slides={slides} />
-                    {/* Video Section */}
-                    <VideoSection locale={currentLocale} />
+                    <HeroSlider slides={slides} locale={currentLocale} />
+
+                    {/* News Section */}
+                    <section aria-labelledby="news-heading">
+                        <h2 id="news-heading" className="sr-only">آخرین اخبار صنعت شهربازی</h2>
+                        <NewsGrid locale={currentLocale} initialNews={newsData} />
+                    </section>
+
+                    {/* About Section */}
+                    <AboutSection locale={currentLocale} />
 
                     {/* Products Section */}
                     <section aria-labelledby="products-heading">
@@ -286,14 +294,8 @@ export default async function Page({ params }) {
                         <ProductsSection locale={currentLocale} />
                     </section>
 
-                    {/* About Section */}
-                    <AboutSection locale={currentLocale} />
-
-                    {/* News Section */}
-                    <section aria-labelledby="news-heading">
-                        <h2 id="news-heading" className="sr-only">آخرین اخبار صنعت شهربازی</h2>
-                        <NewsGrid locale={currentLocale} initialNews={newsData} />
-                    </section>
+                    {/* Video Section */}
+                    <VideoSection locale={currentLocale} />
 
                     {/* FAQ Section */}
                     <FAQSection locale={currentLocale} />

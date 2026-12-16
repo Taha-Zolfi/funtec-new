@@ -131,7 +131,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 <div className="ft-clean-hero-inner">
                     <div className="ft-clean-hero-copy">
                         <div className="ft-clean-kicker"><span>01</span>{copy.kicker}</div>
-                        <h2>{copy.title}</h2>
+                        <h1>{copy.title}</h1>
                         <p className="ft-clean-lead">{copy.intro}</p>
                         <div className="ft-clean-actions">
                             <button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-primary"><Phone size={17} />{copy.cta}</button>

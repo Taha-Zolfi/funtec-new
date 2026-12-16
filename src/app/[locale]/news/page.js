@@ -51,9 +51,9 @@ export const revalidate = 3600
 
 const i18nNamespaces = ['common', 'news']
 
-// CI has no live database. Populate the cache on first request.
 export async function generateStaticParams() {
-  return []
+  const supportedLngs = ['fa', 'en', 'ar']
+  return supportedLngs.map((lang) => ({ locale: lang }))
 }
 
 export default async function NewsPage({ params }) {

@@ -21,9 +21,29 @@ import HeroSlider from '../../home2/HeroSlider';
 /* ═══════════════════════════════════════════════════════════════════════════
    ANIMATED COUNTER
 ═══════════════════════════════════════════════════════════════════════════ */
-const AnimatedCounter = ({ end, suffix = '' }) => (
-  <span>{end.toLocaleString('fa-IR')}{suffix}</span>
-);
+const AnimatedCounter = ({ end, suffix = '', duration = 1400 }) => {
+  const [count, setCount] = useState(0);
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: '-20% 0px -20% 0px' });
+
+  useEffect(() => {
+    if (!inView) return;
+    const startTime = performance.now();
+    const step = (t) => {
+      const p = Math.min((t - startTime) / duration, 1);
+      setCount(Math.floor(p * end));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [inView, end, duration]);
+
+  return (
+    <span ref={ref}>
+      {count.toLocaleString('fa-IR')}
+      {suffix}
+    </span>
+  );
+};
 
 
 
@@ -335,7 +355,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
     description: 'طراحی، تولید و نصب سیستم‌های لیزر ماز حرفه‌ای برای مراکز تفریحی در ایران.',
     image: '/lasermaze.webp',
     telephone: '+989194609590',
-    url: 'https://funtec.ir',
+    url: 'https://funtech.ir',
     address: { '@type': 'PostalAddress', addressCountry: 'IR', addressLocality: 'تهران' },
     priceRange: '$$$',
     openingHours: 'Sa-Th 09:00-21:00'
@@ -345,9 +365,9 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/products` },
-      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'لیزر ماز' : 'Laser Maze', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/products/لیزر-ماز` }
+      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtech.ir/${locale}` },
+      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtech.ir/${locale}/products` },
+      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'لیزر ماز' : 'Laser Maze', item: `https://funtech.ir/${locale}/products/لیزر-ماز` }
     ]
   };
 
@@ -365,7 +385,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             SECTION 1: HERO
         ═══════════════════════════════════════════════════════════════════ */}
         {slides && slides.length > 0 ? (
-          <HeroSlider Heading="h2" slides={slides} locale={locale} />
+          <HeroSlider slides={slides} locale={locale} />
         ) : (
           <header ref={heroRef} className="relative min-h-[100svh] overflow-hidden">
           <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
@@ -399,12 +419,12 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                   </span>
                 </div>
 
-                <h2 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
+                <h1 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
                   خرید لیزر ماز
                   <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-purple-300 via-fuchsia-400 to-pink-500 animate-gradient-x">
                     و استعلام قیمت تجهیزات لیزر ماز
                   </span>
-                </h2>
+                </h1>
 
                 <p className="mt-6 text-lg leading-relaxed text-slate-300 max-w-2xl">
                   <strong className="text-white">فان‌تک</strong> برترین تولید کننده لیزر ماز و تجهیزات لیزر ماز شهربازی در ایران.
@@ -423,7 +443,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                   </button>
 
                   <Link
-                    href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                    href={`/${locale}/catalogue`}
                     className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 font-bold hover:bg-white/10 transition"
                   >
                     <Package className="h-5 w-5" />
@@ -1126,7 +1146,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                     تماس با واحد فروش
                   </button>
                   <Link
-                    href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                    href={`/${locale}/catalogue`}
                     className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-green-500 hover:bg-green-400 rounded-2xl font-bold text-xl transition"
                   >
                     <Package className="w-6 h-6 text-white" />

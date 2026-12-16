@@ -292,10 +292,16 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
     const { t: tProducts } = useTranslation('products')
     const [showPhoneModal, setShowPhoneModal] = useState(false)
     const [activeAccordion, setActiveAccordion] = useState(null)
+    const [mounted, setMounted] = useState(false)
 
     const texts = getContent(locale)
     const isRTL = locale === 'fa' || locale === 'ar'
 
+    useEffect(() => {
+        setMounted(true)
+    }, [])
+
+    if (!mounted) return null
 
     return (
         <>
@@ -315,6 +321,22 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                         <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-orange-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
                     </div>
 
+                    {/* Floating Fire Particles */}
+                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                        {[...Array(15)].map((_, i) => (
+                            <div
+                                key={i}
+                                className="absolute w-1 h-1 bg-orange-400/60 rounded-full"
+                                style={{
+                                    left: `${10 + Math.random() * 80}%`,
+                                    bottom: '-5%',
+                                    animation: `floatUp ${4 + Math.random() * 3}s ease-in-out infinite`,
+                                    animationDelay: `${Math.random() * 5}s`
+                                }}
+                            />
+                        ))}
+                    </div>
+
                     {/* Content */}
                     <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
                         {/* Badge */}
@@ -323,13 +345,13 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                         </div>
 
                         {/* Title */}
-                        <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
+                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
                             <span className="text-white">{texts.heroTitle}</span>
                             <br />
                             <span className="bg-gradient-to-l from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
                                 {texts.heroTitleHighlight}
                             </span>
-                        </h2>
+                        </h1>
 
                         {/* Subtitle */}
                         <p className="text-xl sm:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
@@ -342,7 +364,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                         {/* CTA Buttons */}
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
                             <Link
-                                href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                                href={`/${locale}/catalogue`}
                                 className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-l from-orange-500 to-orange-600 text-white font-bold text-lg rounded-full shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 hover:-translate-y-1"
                             >
                                 <span>{texts.ctaCatalog}</span>
@@ -723,7 +745,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                                         {texts.ctaButton}
                                     </button>
                                     <Link
-                                        href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                                        href={`/${locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-orange-600 hover:bg-orange-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />

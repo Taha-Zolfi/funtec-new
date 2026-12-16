@@ -188,7 +188,6 @@ export async function addFireFightingGame() {
 export async function getNewsData({ locale = 'fa', limit = 10 } = {}) {
   const db = await getDb();
   const customNews = await getMergedHardcodedNews(locale);
-  if (!process.env.DATABASE_URL) return customNews;
 
   const news = await db.all(`
     SELECT n.id, n.slug, n.is_featured, n.views, n.created_at, n.image, n.video,
@@ -216,7 +215,7 @@ export async function getProductsWithSlugs() {
 
 export async function getNewsWithSlugs() {
   const db = await getDb();
-  const dbNews = process.env.DATABASE_URL ? await db.all('SELECT id, slug, created_at FROM news') : [];
+  const dbNews = await db.all('SELECT id, slug, created_at FROM news');
   const customNews = await getMergedHardcodedNews('fa'); // Use any locale to get slugs
   const customNewsSlugs = customNews.map(n => ({ id: n.id, slug: n.slug, created_at: n.created_at }));
   return [...customNewsSlugs, ...dbNews];

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next'
 import Script from 'next/script'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaMapMarkerAlt, FaTelegram, FaInstagram, FaPhone, FaHeadset, FaUsers, FaBuilding, FaChevronLeft, FaEnvelope } from 'react-icons/fa'
-
+import './ContactPage.css'
 
 const iconMap = {
   FaMapMarkerAlt, FaTelegram, FaInstagram, FaPhone, FaHeadset, FaUsers, FaBuilding,
@@ -99,13 +99,13 @@ const ContactPage = ({ locale = 'fa' }) => {
           {/* Hero Section */}
           <motion.div
             className="contact-hero"
-            initial={false}
+            initial={{ opacity: 1, scale: 1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1 }}
           >
             <motion.div
               className="contact-hero-badge"
-              initial={false}
+              initial={{ opacity: 1, y: 0 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
@@ -124,7 +124,7 @@ const ContactPage = ({ locale = 'fa' }) => {
             <div className="contact-depts-section">
               <motion.div
                 className="section-label"
-                initial={false}
+                initial={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
                 <div className="label-line"></div>
@@ -138,7 +138,7 @@ const ContactPage = ({ locale = 'fa' }) => {
                     <motion.div
                       key={index}
                       className={`contact-page-card dept-card ${dept.phones.length > 3 ? 'wide-dept' : ''}`}
-                      initial={false}
+                      initial={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ delay: index * 0.1 }}
                     >
@@ -175,7 +175,7 @@ const ContactPage = ({ locale = 'fa' }) => {
               {/* Social Links */}
               <motion.div
                 className="sidebar-block social-sidebar"
-                initial={false}
+                initial={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
                 <h4 className="side-title">{t('socialTitle')}</h4>
@@ -208,7 +208,7 @@ const ContactPage = ({ locale = 'fa' }) => {
               {/* Addresses */}
               <motion.div
                 className="sidebar-block address-sidebar"
-                initial={false}
+                initial={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
               >
@@ -231,7 +231,7 @@ const ContactPage = ({ locale = 'fa' }) => {
               {/* Extra Info / Call to Action */}
               <motion.div
                 className="sidebar-offer"
-                initial={false}
+                initial={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
               >
                 <div className="offer-glow"></div>

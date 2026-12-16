@@ -50,7 +50,7 @@ export async function listAllHardcodedOverrides() {
 }
 
 export async function applyHardcodedOverrides(entityKey, slugs, locale) {
-    if (!process.env.DATABASE_URL || !Array.isArray(slugs) || slugs.length === 0) return [];
+    if (!Array.isArray(slugs) || slugs.length === 0) return [];
     try {
         const rows = await prisma.pageContent.findMany({
             where: {
@@ -67,7 +67,6 @@ export async function applyHardcodedOverrides(entityKey, slugs, locale) {
 }
 
 export async function getHardcodedNewsOverrides() {
-    if (!process.env.DATABASE_URL) return new Map();
     try {
         const rows = await prisma.pageContent.findMany({
             where: { entityType: 'hardcoded_news' }

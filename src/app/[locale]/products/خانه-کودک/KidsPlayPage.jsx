@@ -182,7 +182,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: 'تجهیزات و لوازم خانه کودک فان‌تک',
-        image: 'https://funtec.ir/modern-park-guide.webp',
+        image: 'https://funtech.ir/modern-park-guide.webp',
         description: 'بزرگترین تولید کننده خانه کودک و تجهیزات شهربازی در ایران. فروش ویژه جرثقیل دستی کودکان و دستگاه های خانه کودک با استاندارد.',
         brand: { '@type': 'Brand', name: 'FunTec' },
         offers: {
@@ -190,7 +190,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
             priceCurrency: 'IRR',
             price: '550000000',
             availability: 'https://schema.org/InStock',
-            url: `https://funtec.ir${locale==='fa'?'':'/'+locale}/products/خانه-کودک`
+            url: `https://funtech.ir/${locale}/products/خانه-کودک`
         }
     }
 
@@ -230,11 +230,11 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                 <span className="text-sm font-bold text-pink-300 tracking-wide uppercase">مرکز تخصصی فروش تجهیزات شهربازی</span>
                             </div>
 
-                            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tighter leading-[1.2]">
+                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tighter leading-[1.2]">
                                 خرید <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500">لوازم خانه کودک</span>
                                 <br />
                                 و تجهیزات مدرن
-                            </h2>
+                            </h1>
 
                             <p className="text-xl md:text-2xl text-slate-300 mb-10 leading-relaxed max-w-3xl mx-auto font-light">
                                 فان‌تک؛ معتبرترین <strong>تولید کننده خانه کودک</strong> و مجری صفر تا صد <strong>راه اندازی شهربازی سرپوشیده</strong>. بهترین <strong>قیمت لوازم خانه کودک</strong> را از ما بخواهید.
@@ -308,7 +308,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                 </h2>
                                 <p className="text-slate-400 max-w-md">گلچینی از بهترین تجهیزات مناسب کودکان با بالاترین استاندارد.</p>
                             </div>
-                            <Link href={`${locale==='fa'?'':'/'+locale}/products`} className="flex items-center gap-2 text-pink-400 hover:text-pink-300 font-bold transition-colors">
+                            <Link href={`/${locale}/products`} className="flex items-center gap-2 text-pink-400 hover:text-pink-300 font-bold transition-colors">
                                 مشاهده تمام محصولات <ChevronLeft className="w-4 h-4" />
                             </Link>
                         </div>
@@ -599,7 +599,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                         تماس با واحد فروش
                                     </button>
                                     <Link
-                                        href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                                        href={`/${locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-2xl font-black text-xl shadow-2xl transition-all hover:-translate-y-1"
                                     >
                                         <Package className="w-6 h-6" />

@@ -462,11 +462,11 @@ Our equipment includes smart central control system, diverse electronic and mech
                     </div>
                     <div className="er-hero-content">
                         <div className="er-hero-badge">PROFESSIONAL ESCAPE ROOM</div>
-                        <h2 className="er-hero-title">{texts.heroTitle}</h2>
+                        <h1 className="er-hero-title">{texts.heroTitle}</h1>
                         <p className="er-hero-subtitle">{texts.heroSubtitle}</p>
                         <p className="er-hero-description">{texts.heroDescription}</p>
                         <div className="er-hero-actions">
-                            <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="er-btn-primary">
+                            <Link href={`/${locale}/catalogue`} className="er-btn-primary">
                                 {texts.cta}
                             </Link>
                             <button
@@ -736,7 +736,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                                         {texts.contactUs}
                                     </button>
                                     <Link
-                                        href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                                        href={`/${locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-purple-600 hover:bg-purple-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />

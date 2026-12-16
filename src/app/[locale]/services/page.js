@@ -4,16 +4,13 @@ import initTranslations from '../../i18n';
 import TranslationsProvider from '../../components/TranslationsProvider';
 import ServicesPage from './services';
 // [FIX] به جای api از توابع مستقیم دیتا استفاده می‌کنیم
-import { getServicesData } from '@/lib/data';
-import Navbar2 from '../home2/Navbar2';
+import { getServicesData, getProductsData } from '@/lib/data';
 
 const i18nNamespaces = ['common', 'services'];
 
-export const revalidate = 3600
-
-// CI has no live database. Populate the cache on first request.
 export async function generateStaticParams() {
-  return []
+  const supportedLngs = ['fa', 'en', 'ar'];
+  return supportedLngs.map((lang) => ({ locale: lang }));
 }
 
 export default async function Services({ params }) {
@@ -22,8 +19,16 @@ export default async function Services({ params }) {
   const { resources } = await initTranslations(currentLocale, i18nNamespaces);
 
   let servicesData = [];
+  let productsData = [];
   try {
-    if (process.env.DATABASE_URL) servicesData = await getServicesData({locale: currentLocale});
+    // [FIX] فراخوانی مستقیم توابع دیتابیس به جای fetch
+    // این کار حلقه شبکه را حذف کرده و فرآیند را آنی می‌کند
+    const [fetchedServices, fetchedProducts] = await Promise.all([
+      getServicesData({ locale: currentLocale }),
+      getProductsData({ locale: currentLocale })
+    ]);
+    servicesData = fetchedServices;
+    productsData = fetchedProducts.slice(0, 4);
   } catch (error) {
     console.error("Error fetching data for services page on server:", error.message);
   }
@@ -34,8 +39,7 @@ export default async function Services({ params }) {
       locale={currentLocale} 
       resources={resources}
     >
-      <Navbar2 locale={currentLocale} />
-      <ServicesPage initialServices={servicesData} />
+      <ServicesPage initialServices={servicesData} initialProducts={productsData} />
     </TranslationsProvider>
   );
 }

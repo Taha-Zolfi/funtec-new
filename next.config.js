@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 
 const nextConfig = {
-  outputFileTracingRoot: __dirname,
   output: 'standalone',
   // 2. Image optimization (Clean and functional)
   images: {

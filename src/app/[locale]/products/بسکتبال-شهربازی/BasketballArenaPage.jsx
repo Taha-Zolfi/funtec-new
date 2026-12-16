@@ -142,7 +142,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         <div className={styles.heroInner}>
           <div className={styles.heroCopy}>
             <div className={styles.eyebrow}><span>FLY BALL / 5 LANE</span><b>محصول سفارشی فان تک</b></div>
-            <h2 id="basketball-title"><span>دربی بسکتبال پنج نفره</span><em>فلای بال</em></h2>
+            <h1 id="basketball-title"><span>دربی بسکتبال پنج نفره</span><em>فلای بال</em></h1>
             <p className={styles.heroLead}>
               پنج بازیکن، پنج لاین مستقل و یک نتیجه مشترک روی مانیتور مرکزی. سازه تمام فلز با چهار سناریوی بازی.
             </p>

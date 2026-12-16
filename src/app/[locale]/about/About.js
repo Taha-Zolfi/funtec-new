@@ -1,9 +1,16 @@
 // src/app/[locale]/about/About.js
 "use client"; // Required because it uses the useTranslation hook.
 
-import AboutClient from './AboutClient'
-import { useTranslation } from 'react-i18next'
+import dynamic from "next/dynamic";
+import { useTranslation } from 'react-i18next';
+import "./About.css";
 
+// Dynamically import the client component to ensure it's not rendered on the server.
+// This is crucial for animations and hooks like useEffect/useState.
+const AboutClient = dynamic(() => import("./AboutClient"), {
+  ssr: false,
+  loading: () => <div className="about-loading"><div className="loading-spinner"></div></div>,
+});
 
 export default function AboutPage() {
   const { t, i18n } = useTranslation('about');

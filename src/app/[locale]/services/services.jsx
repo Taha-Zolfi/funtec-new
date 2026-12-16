@@ -6,7 +6,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { api } from "@/lib/api";
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, X, Star, CheckCircle2, Info, XCircle, MessageSquare } from 'lucide-react';
-
+import "./services.css";
 
 // Toast Notification
 const Toast = ({ message, type = 'success', onClose }) => {

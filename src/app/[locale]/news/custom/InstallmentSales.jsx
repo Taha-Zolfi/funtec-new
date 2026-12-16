@@ -128,7 +128,7 @@ const InstallmentSales = ({ locale }) => {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "اخبار و مقالات",
-                "item": "https://funtec.ir/news"
+                "item": "https://funtec.ir/fa/news"
             },
             {
                 "@type": "ListItem",

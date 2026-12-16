@@ -11,7 +11,6 @@ import { siteUrl, getUrl } from '@/lib/utils';
 import { getDb } from '@/lib/db';
 
 async function getHeroSlides(pageSlug, locale) {
-  if (!process.env.DATABASE_URL) return [];
   try {
     const db = await getDb()
     const query = `
@@ -70,7 +69,6 @@ export const revalidate = 3600;
 
 export async function generateStaticParams() {
   try {
-    if (!process.env.DATABASE_URL) return [];
     const products = await getProductsWithSlugs();
     const supportedLngs = ['fa', 'en', 'ar'];
 
@@ -205,7 +203,7 @@ export default async function ProductDetailsPage(props) {
 
   // Preserve existing links while consolidating the product under its search-friendly URL.
   if (legacyBasketballSlugs.has(slug)) {
-    permanentRedirect(getUrl(locale, `/products/${encodeURIComponent(basketballSlug)}`));
+    permanentRedirect(`/${locale}/products/${encodeURIComponent(basketballSlug)}`);
   }
 
   const { resources } = await initTranslations(locale, i18nNamespaces);

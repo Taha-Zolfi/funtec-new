@@ -1,19 +1,23 @@
 import { getProductsWithSlugs, getNewsWithSlugs } from '@/lib/data';
 
-import { siteUrl, getUrl } from '@/lib/utils';
-// The locale layout keeps untranslated versions out of search results.
-const locales = ['fa'];
-
+const siteUrl = 'https://funtec.ir';
+const locales = ['fa', 'en', 'ar'];
+const defaultLocale = 'fa';
 const legacyBasketballSlugs = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball']);
 const basketballSlug = 'بسکتبال-شهربازی';
 
 export const dynamic = 'force-dynamic';
 
 function getLocalizedUrl(path, locale) {
-  return siteUrl + getUrl(locale, path ? '/' + path : '/');
+  if (locale === defaultLocale) {
+    return `${siteUrl}${path ? `/${path}` : ''}`;
+  }
+  return `${siteUrl}/${locale}${path ? `/${path}` : ''}`;
 }
 
 export default async function sitemap() {
+  const now = new Date();
+
   const staticPages = [
     { path: '', priority: 1.0 },
     { path: 'products', priority: 1.0 },
@@ -28,18 +32,20 @@ export default async function sitemap() {
     locales.forEach((locale) => {
       staticUrls.push({
         url: getLocalizedUrl(page.path, locale),
+        lastModified: now,
         changeFrequency: 'daily',
         priority: page.priority,
       });
     });
   });
 
-  const featuredProductSlugs = ['لیزر-تگ', 'لیزر-ماز', 'آتش-نشان', 'حریم-وحشت', 'سینما-وحشت', 'خانه-کودک', 'اتاق-فرار', 'تیراندازی-چهار-نفره', 'فان-تاچ', 'بسکتبال-شهربازی', 'بیل-مکانیکی'];
+  const featuredProductSlugs = ['لیزر-تگ', 'لیزر-ماز', 'آتش-نشان', 'حریم-وحشت', 'سینما-وحشت', 'خانه-کودک', 'اتاق-فرار', 'تیراندازی-چهار-نفره', 'فان-تاچ', 'بسکتبال-شهربازی'];
   const featuredProductUrls = [];
   featuredProductSlugs.forEach((slug) => {
     locales.forEach((locale) => {
       featuredProductUrls.push({
         url: getLocalizedUrl(`products/${slug}`, locale),
+        lastModified: now,
         changeFrequency: 'daily',
         priority: 1.0,
       });
@@ -50,9 +56,9 @@ export default async function sitemap() {
   let newsUrls = [];
 
   try {
-    const products = process.env.DATABASE_URL ? await getProductsWithSlugs() : [];
+    const products = await getProductsWithSlugs();
     products.forEach((product) => {
-      let lastModified;
+      let lastModified = now;
       if (product.created_at && !isNaN(new Date(product.created_at))) {
         lastModified = new Date(product.created_at);
       }
@@ -74,7 +80,7 @@ export default async function sitemap() {
   try {
     const newsItems = await getNewsWithSlugs();
     newsItems.forEach((news) => {
-      let lastModified;
+      let lastModified = now;
       if (news.created_at && !isNaN(new Date(news.created_at))) {
         lastModified = new Date(news.created_at);
       }

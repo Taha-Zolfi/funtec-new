@@ -1,26 +1,14 @@
-'use client'
+"use client"
 
 import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
-import {
-  FaMapMarkerAlt,
-  FaTelegram,
-  FaInstagram,
-  FaPhone,
-  FaHeadset,
-  FaUsers,
-  FaBuilding,
-  FaChevronLeft,
-} from 'react-icons/fa'
+import { motion, AnimatePresence } from 'framer-motion'
+import { FaMapMarkerAlt, FaTelegram, FaInstagram, FaPhone, FaHeadset, FaUsers, FaBuilding, FaChevronLeft } from 'react-icons/fa'
+import GridShine from './GridShine'
+import './ContactSection.css'
 
 const iconMap = {
-  FaMapMarkerAlt,
-  FaTelegram,
-  FaInstagram,
-  FaPhone,
-  FaHeadset,
-  FaUsers,
-  FaBuilding,
+  FaMapMarkerAlt, FaTelegram, FaInstagram, FaPhone, FaHeadset, FaUsers, FaBuilding,
 }
 
 const ContactSection = ({ locale = 'fa' }) => {
@@ -34,14 +22,19 @@ const ContactSection = ({ locale = 'fa' }) => {
 
   return (
     <section className="contact-section uni-sec section-visible" ref={sectionRef} id="contact">
+      <GridShine seed={23} count={7} />
       <div className="contact-container">
-        <div className="contact-header">
+        <motion.div
+          className="contact-header"
+        >
           <div className="contact-badge">
             <span>{t('mainTitle')}</span>
           </div>
           <h2 className="contact-title">{t('mainTitle')}</h2>
-          <p className="contact-subtitle">{t('subtitle')}</p>
-        </div>
+          <p className="contact-subtitle">
+            {t('subtitle')}
+          </p>
+        </motion.div>
 
         <div className="contact-grid">
           {/* Right Column: Departments & Info */}
@@ -52,32 +45,36 @@ const ContactSection = ({ locale = 'fa' }) => {
                 {departments.map((dept, index) => {
                   const Icon = iconMap[dept.icon]
                   return (
-                    <div
+                    <motion.div
                       key={index}
                       className={`contact-card dept-card ${dept.phones.length > 3 ? 'wide-card' : ''}`}
                     >
                       <div className="card-glass-effect"></div>
                       <div className="dept-header">
-                        <div className="dept-icon-wrapper">{Icon && <Icon className="dept-icon" />}</div>
+                        <div className="dept-icon-wrapper">
+                          {Icon && <Icon className="dept-icon" />}
+                        </div>
                         <h3 className="dept-title">{dept.title}</h3>
                       </div>
 
                       <div className={`dept-phones-grid ${dept.phones.length > 3 ? 'many-phones' : ''}`}>
                         {dept.phones.map((phone, phoneIndex) => (
-                          <a
+                          <motion.a
                             key={phoneIndex}
                             href={`tel:${phone.replace(/\s/g, '')}`}
                             className="phone-item"
+                            whileHover={{ scale: 1.02, x: locale === 'fa' ? -5 : 5 }}
+                            whileTap={{ scale: 0.98 }}
                           >
                             <div className="phone-icon-box">
                               <FaPhone />
                             </div>
                             <span className="phone-number">{phone}</span>
                             <FaChevronLeft className="phone-arrow" />
-                          </a>
+                          </motion.a>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   )
                 })}
               </div>
@@ -94,10 +91,13 @@ const ContactSection = ({ locale = 'fa' }) => {
                   </div>
                   <div className="address-items">
                     {addresses.map((address, index) => (
-                      <div key={index} className="address-item">
+                      <motion.div
+                        key={index}
+                        className="address-item"
+                      >
                         <span className="addr-title">{address.title}:</span>
                         <p className="addr-text">{address.text}</p>
-                      </div>
+                      </motion.div>
                     ))}
                   </div>
                 </div>
@@ -114,17 +114,19 @@ const ContactSection = ({ locale = 'fa' }) => {
                     {socialLinks.map((link, index) => {
                       const Icon = iconMap[link.icon]
                       return (
-                        <a
+                        <motion.a
                           key={index}
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
                           className={`social-btn ${link.className || ''}`}
+                          whileHover={{ y: -5 }}
+                          whileTap={{ scale: 0.9 }}
                           title={link.handle}
                         >
                           <div className="social-btn-glass"></div>
                           {Icon && <Icon />}
-                        </a>
+                        </motion.a>
                       )
                     })}
                   </div>

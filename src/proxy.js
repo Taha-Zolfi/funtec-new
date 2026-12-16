@@ -27,11 +27,6 @@ export const config = {
 export async function proxy(req) {
   const pathname = req.nextUrl.pathname;
 
-  if (/^\/(?:fa\/|en\/|ar\/)?Contact\/?$/.test(pathname)) {
-    const target = req.nextUrl.clone();
-    target.pathname = pathname.replace('Contact', 'contact');
-    return NextResponse.redirect(target, 308);
-  }
   // 1. Check if the path already has a locale
   const pathnameHasLocale = supportedLngs.some(
     (locale) => pathname.startsWith(`/${locale}/`) || pathname === `/${locale}`

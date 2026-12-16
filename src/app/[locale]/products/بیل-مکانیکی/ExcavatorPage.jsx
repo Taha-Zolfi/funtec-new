@@ -242,13 +242,13 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <span>تجهیزات شهربازی · فان‌تک</span>
                         </motion.div>
 
-                        <motion.h2
+                        <motion.h1
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}>
                             <span className="h1-main">بیل مکانیکی شنی</span>
                             <span className="h1-sub">جرثقیل دستی کودکان</span>
-                        </motion.h2>
+                        </motion.h1>
 
                         <motion.p className="hero-desc"
                             initial={{ opacity: 0, y: 18 }}
@@ -274,7 +274,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <button className="btn-primary" onClick={openModal}>
                                 دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
                             </button>
-                            <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="btn-ghost">مشاهده کاتالوگ</Link>
+                            <Link href={`/${locale}/catalogue`} className="btn-ghost">مشاهده کاتالوگ</Link>
                         </motion.div>
 
                         <motion.div className="hero-stats"
@@ -558,7 +558,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <button className="btn-primary" onClick={openModal}>
                                 دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
                             </button>
-                            <Link href={`${locale==='fa'?'':'/'+locale}/catalogue`} className="btn-ghost-light">
+                            <Link href={`/${locale}/catalogue`} className="btn-ghost-light">
                                 مشاهده کاتالوگ
                             </Link>
                         </div>

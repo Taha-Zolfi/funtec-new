@@ -1,7 +1,6 @@
 "use client"
 
-import { useRef, useEffect, useMemo, useState } from 'react'
-import { getUrl as getPath } from '@/lib/utils'
+import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -41,13 +40,15 @@ const iconMap = {
   zap: Zap,
 }
 
-
+function getPath(locale, path) {
+  return `/${locale}${path}`
+}
 
 export default function EditorialNewsPage({ locale = 'fa', article }) {
   const [activeTool, setActiveTool] = useState(0)
   const [activeImage, setActiveImage] = useState(null)
   const [openFaq, setOpenFaq] = useState(null)
-  const progress = useRef(null)
+  const [progress, setProgress] = useState(0)
   const [tocOpen, setTocOpen] = useState(false)
   const [showPhoneModal, setShowPhoneModal] = useState(false)
   const selectedTool = article.tool.tabs[activeTool]
@@ -85,7 +86,7 @@ export default function EditorialNewsPage({ locale = 'fa', article }) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'فان‌تک', item: 'https://funtec.ir' },
-          { '@type': 'ListItem', position: 2, name: 'اخبار و راهنما', item: `https://funtec.ir${locale==='fa'?'':'/'+locale}/news` },
+          { '@type': 'ListItem', position: 2, name: 'اخبار و راهنما', item: `https://funtec.ir/${locale}/news` },
           { '@type': 'ListItem', position: 3, name: article.title, item: baseUrl },
         ],
       },
@@ -96,8 +97,7 @@ export default function EditorialNewsPage({ locale = 'fa', article }) {
     const updateProgress = () => {
       const root = document.documentElement
       const available = root.scrollHeight - window.innerHeight
-      const ratio = available > 0 ? Math.min(1, Math.max(0, window.scrollY / available)) : 0
-      if (progress.current) progress.current.style.transform = `scaleX(${ratio})`
+      setProgress(available > 0 ? Math.min(100, Math.max(0, (window.scrollY / available) * 100)) : 0)
     }
     updateProgress()
     window.addEventListener('scroll', updateProgress, { passive: true })
@@ -132,7 +132,7 @@ export default function EditorialNewsPage({ locale = 'fa', article }) {
       ))}
 
       <div className={styles.progressTrack} aria-hidden="true">
-        <i ref={progress} />
+        <i style={{ width: `${progress}%` }} />
       </div>
 
       <header className={styles.hero}>

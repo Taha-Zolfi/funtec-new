@@ -420,6 +420,7 @@ const getContent = (locale) => ({
 const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
     const { t: tProducts } = useTranslation('products')
     const [showPhoneModal, setShowPhoneModal] = useState(false)
+    const [mounted, setMounted] = useState(false)
 
     const texts = getContent(locale)
     const isRTL = locale === 'fa' || locale === 'ar'
@@ -441,6 +442,11 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
         }
     ]
 
+    useEffect(() => {
+        setMounted(true)
+    }, [])
+
+    if (!mounted) return null
 
     return (
         <>
@@ -469,13 +475,13 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                             <span className="text-sm font-semibold text-sky-300">{texts.heroBadgeText}</span>
                         </motion.div>
 
-                        <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
+                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
                             <span className="text-white">{texts.heroTitle}</span>
                             <br />
                             <span className="bg-gradient-to-l from-sky-400 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
                                 {texts.heroTitleHighlight}
                             </span>
-                        </h2>
+                        </h1>
 
                         <p className="text-xl sm:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
                             {texts.heroSubtitle}
@@ -486,7 +492,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
 
                         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
                             <Link
-                                href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                                href={`/${locale}/catalogue`}
                                 className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-l from-sky-500 to-blue-600 text-white font-bold text-lg rounded-full shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all duration-300 hover:-translate-y-1"
                             >
                                 <span>{texts.ctaCatalog}</span>
@@ -1027,7 +1033,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                                         {texts.ctaButton}
                                     </button>
                                     <Link
-                                        href={`${locale==='fa'?'':'/'+locale}/catalogue`}
+                                        href={`/${locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-blue-600 hover:bg-blue-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />
