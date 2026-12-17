@@ -138,5 +138,129 @@
     "description": "Direct manufacturing and sale of amusement park rides, lasertag, laser maze, and kids' playhouse equipment with the best price and quality.",
     "addressLocality": "Tehran",
     "streetAddress": "Valiasr Square, Corner of Fathi Shaghaghi St, Bolourin Tower"
+  },
+  "seoSection": {
+    "badge": "Amusement industry guide",
+    "mainTitle": "Choosing group games and equipment for an amusement park in Iran",
+    "intro": "FunTec builds laser tag systems, escape rooms and virtual reality attractions in Tehran. Our team works with operators across Iran, from selecting equipment to installing it on site.",
+    "priceListHighlight": "Request 2026 equipment prices and installment options",
+    "roadmap": {
+      "title": "Opening an amusement park, step by step",
+      "step1": {
+        "title": "Check feasibility",
+        "desc": "Review the location and estimate the cost of equipment for your venue."
+      },
+      "step2": {
+        "title": "Plan in 2D and 3D",
+        "desc": "Place attractions, waiting areas and walkways on the floor plan to see how visitors will move."
+      },
+      "step3": {
+        "title": "Build and certify",
+        "desc": "Manufacture the selected equipment and prepare the national standards documentation."
+      },
+      "step4": {
+        "title": "Install and train",
+        "desc": "Our technicians assemble the equipment on site and teach operators how to run it."
+      }
+    },
+    "factory": {
+      "title": "Production and safety standards",
+      "desc1": "Operators need technical records when they apply for safety certification. FunTec supplies a technical calculation booklet and warranty with its equipment.",
+      "desc2": "When comparing prices, check the materials and finish of the equipment as well as the cost of installation and parts.",
+      "list": [
+        "Industrial CO₂ welding",
+        "Electrostatic powder coating",
+        "Protected electronic circuits"
+      ],
+      "linkBtn": "Explore factory equipment and certifications"
+    },
+    "laserTag": {
+      "title": "Running a laser tag arena",
+      "desc1": "Players wear wireless smart vests and carry electronic phasers. The scoring system records every round so teams can compare their results.",
+      "desc2": "Choose from several game scenarios in the FunTec software. Ask our team for prices on vests and phasers for the number of players you expect.",
+      "linkBtn": "See laser tag systems"
+    },
+    "escapeRoom": {
+      "title": "Escape rooms and virtual reality",
+      "desc1": "Our designers build interactive escape rooms around a story, a series of puzzles and the dimensions of your space. A laser maze adds a movement challenge to the experience.",
+      "desc2": "For a seated experience, combine virtual reality headsets with motion simulators.",
+      "tags": [
+        "Horror stories",
+        "Puzzle scenarios",
+        "360° VR"
+      ],
+      "linkBtn": "Explore escape rooms"
+    },
+    "roiTable": {
+      "title": "Estimated monthly revenue for 2026",
+      "intro": "These examples compare the space and ticket price for four attractions. Actual revenue depends on attendance, opening hours and local prices.",
+      "caption": "Floor area, average ticket and estimated monthly revenue for FunTec attractions in Iran",
+      "headers": [
+        "Attraction",
+        "Floor area",
+        "Average ticket",
+        "Monthly revenue"
+      ],
+      "rows": [
+        [
+          "Team laser tag",
+          "150–200 m²",
+          "150,000 tomans",
+          "650 million tomans"
+        ],
+        [
+          "Escape room",
+          "80–100 m²",
+          "200,000 tomans",
+          "350 million tomans"
+        ],
+        [
+          "VR (4 stations)",
+          "20 m²",
+          "80,000 tomans",
+          "180 million tomans"
+        ],
+        [
+          "Laser maze",
+          "12 m²",
+          "50,000 tomans",
+          "90 million tomans"
+        ]
+      ],
+      "note": "Figures are estimates before costs. Revenue varies by venue."
+    },
+    "article": {
+      "title": "What makes group games profitable?",
+      "lead": "Families and groups of friends often want to play together. When planning an indoor park, consider the number of people each attraction can entertain per hour and how often players will want to return.",
+      "h1": "1. Demand for team games",
+      "p1": "Laser tag gives friends a reason to form teams. Escape rooms ask everyone to contribute to the same puzzle. Both give visitors a shared experience.",
+      "h2": "2. Equipment costs and payback",
+      "p2": "Compare the factory price and installation quote with the number of paid sessions you expect on weekdays and weekends. Allow time between groups for staff to reset the game.",
+      "h3": "3. Technology and maintenance",
+      "p3": "Modular equipment makes individual parts easier to replace. New software scenarios give returning players a fresh challenge without changing the entire installation.",
+      "h4": "4. Service across Iran",
+      "p4": "FunTec supplies spare parts and technical support for group attractions throughout Iran. Ask which parts your operators should keep on site.",
+      "conclusion": "Bring your floor plan, available budget and expected visitor numbers to a consultation. The team can then compare suitable attractions and estimate payback for your venue."
+    },
+    "location": {
+      "title": "FunTec service coverage",
+      "desc": "We install laser mazes and laser tag systems in Tehran, Mashhad, Isfahan, Shiraz and across Iran."
+    },
+    "faq": {
+      "title": "Investor questions",
+      "q1": "Where can I buy equipment directly?",
+      "a1": "Our Tehran head office handles factory-direct equipment sales.",
+      "q2": "Can I purchase in installments?",
+      "a2": "Yes. Ask the sales team about the payment terms for your order.",
+      "q3": "What warranty comes with the equipment?",
+      "a3": "FunTec provides a factory warranty and after-sales service. Confirm the coverage for each product in the quote."
+    },
+    "cta": {
+      "tag": "Free consultation",
+      "title": "Planning an amusement venue?",
+      "sub": "Our specialists can provide the 2026 price list, a proposed layout and a payback estimate for your site.",
+      "primaryBtn": "Request advice and pricing",
+      "secondaryBtn": "View all products"
+    }
   }
 }

@@ -1,127 +1,220 @@
 'use client'
 
-import { useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, Pause, Play, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, Pause, Play, LayoutGrid } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
-import s from './landing.module.css'
+import s from './hero.module.css'
 
-const scenes = [
-  { image: 'park', link: '#products' },
-  { image: 'maze', link: '/products/لیزر-ماز' },
-  { image: 'arcade', link: '/products/بسکتبال-شهربازی' },
+// The order in each scene is the lead object, companion, foreground right and left.
+const worlds = [
+  ['general', 'ferris', 'carousel', 'bumper-car', 'tokens'],
+  ['lasertag', 'phaser', 'vest', 'beacon', 'beam'],
+  ['horror', 'mask', 'lantern', 'door'],
+  ['lasermaze', 'prism', 'node', 'cube'],
+  ['kids', 'crane', 'balls', 'slide', 'blocks'],
+  ['group', 'basketball', 'buzzer', 'trophy'],
+  ['investment', 'building', 'blueprint', 'chart', 'coins'],
 ]
 
-function Firework() {
+function Sky() {
   return (
-    <svg viewBox="-54 -54 108 108" className={s.firework} fill="none" stroke="currentColor" strokeLinecap="round">
-      {Array.from({ length: 12 }, (_, i) =>
-        <path key={i} transform={`rotate(${i * 30})`}
-          d="M0 -7L0 -47m0 -4v-.5 M2 -9L8 -34m1 -5v-.5 M3 -7L16 -42" />
-      )}
+    <svg aria-hidden="true" className={s.sky} viewBox="0 0 1600 960" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="track" x1="0" x2="1" y1="0" y2="0">
+          <stop stopColor="var(--glow)" />
+          <stop offset=".14" stopColor="var(--beam)" />
+          <stop offset=".5" stopColor="var(--glow)" stopOpacity=".15" />
+          <stop offset=".84" stopColor="var(--beam)" />
+          <stop offset="1" stopColor="var(--glow)" />
+        </linearGradient>
+        <path id="loop" d="M-45 402C178 1078 1511 991 1650 330" />
+        <path id="rim" d="M-40 909 Q800 630 1640 909" />
+        <path id="flare" d="M0 -12 Q1 -1 9 0 Q1 1 0 12 Q-1 1 -9 0 Q-1 -1 0 -12" />
+      </defs>
+      <g fill="none" stroke="url(#track)">
+        <use href="#loop" strokeWidth="28" opacity=".34" className={s.haze} />
+        <use href="#loop" strokeWidth="2" opacity=".75" />
+        <use href="#loop" className={s.runner} stroke="white" strokeWidth="2" />
+        <use href="#loop" transform="translate(-65 -64) rotate(5 800 520)" opacity=".55" />
+        <use href="#loop" transform="translate(78 -65) rotate(-5 800 520)" opacity=".45" />
+        <use href="#rim" strokeWidth="26" opacity=".5" className={s.haze} />
+        <use href="#rim" strokeWidth="1.5" opacity=".68" />
+        <use href="#rim" transform="translate(0 11)" opacity=".34" />
+        <ellipse cx="800" cy="483" rx="930" ry="350" transform="rotate(-16 800 483)" opacity=".24" />
+      </g>
+      <g fill="white">
+        {[
+          [355, 180],
+          [1225, 235],
+          [107, 485],
+          [542, 738],
+          [1122, 714],
+          [1466, 542],
+          [835, 132],
+          [387, 599],
+          [1325, 862],
+        ].map(([x, y], i) => (
+          <use key={x} href="#flare" className={s.flare} x={x} y={y} style={{ animationDelay: -i * 0.7 + 's' }} />
+        ))}
+      </g>
     </svg>
   )
 }
 
-function Video({ t }) {
-  const dialog = useRef(null)
-  const [mounted, setMounted] = useState(false)
-  function show() {
-    setMounted(true)
-    dialog.current.showModal()
-  }
-  return (
-    <>
-      <button type="button" className={s.watch} onClick={show} aria-haspopup="dialog">
-        <span><Play size={16} fill="currentColor" /></span>{t.watch}
-      </button>
-      <dialog ref={dialog} className={s.modal} aria-labelledby="video-title"
-        onClick={event => { if (event.target === dialog.current) dialog.current.close() }}
-        onClose={() => setMounted(false)}>
-        <div>
-          <h2 id="video-title">{t.video}</h2>
-          <button type="button" aria-label={t.close} onClick={() => dialog.current.close()}><X /></button>
-        </div>
-        {mounted && <video src="/lazertagvid.mp4" controls autoPlay playsInline aria-label={t.video} />}
-      </dialog>
-    </>
-  )
-}
-
-export default function Hero({ locale, t, children }) {
+export default function Hero({ t, locale }) {
+  const section = useRef(null)
+  const touch = useRef(null)
   const [index, setIndex] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const start = useRef(null)
+  const [running, setRunning] = useState(false)
+  const [visible, setVisible] = useState(true)
+  const [theme, ...objects] = worlds[index]
   const rtl = locale !== 'en'
-  const Forward = rtl ? ArrowLeft : ArrowRight
-  const scene = scenes[index]
-  const [eyebrow, title, highlight, text, action] = t.slides[index]
+  const Arrow = rtl ? ArrowLeft : ArrowRight
+  const href = (path) => (path.startsWith('#') ? path : getUrl(locale, path))
 
-  function step(delta) {
-    setIndex(value => (value + delta + scenes.length) % scenes.length)
+  useEffect(() => {
+    const element = section.current
+    const media = matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setRunning(!media.matches && !element.contains(document.activeElement))
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
+    observer.observe(element)
+    sync()
+    media.addEventListener('change', sync)
+    return () => {
+      observer.disconnect()
+      media.removeEventListener('change', sync)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!running || !visible) return
+    const next = (index + 1) % worlds.length
+    // Warm up just the upcoming world after the initial page has settled.
+    const preload = setTimeout(() => {
+      if (navigator.connection?.saveData || document.hidden) return
+      const [world, ...items] = worlds[next]
+      items.forEach((item) => {
+        const image = new Image()
+        image.fetchPriority = 'low'
+        image.src = '/images/landing/' + world + '-' + item + '.webp'
+      })
+    }, 6500)
+    const advance = setTimeout(() => setIndex(next), 9800)
+    return () => {
+      clearTimeout(preload)
+      clearTimeout(advance)
+    }
+  }, [index, running, visible])
+
+  function select(i) {
+    setIndex((i + worlds.length) % worlds.length)
+  }
+  function move(event) {
+    if (event.pointerType !== 'mouse' || !running) return
+    const rect = event.currentTarget.getBoundingClientRect()
+    event.currentTarget.style.setProperty('--x', ((event.clientX - rect.left) / rect.width - 0.5) * 32 + 'px')
+    event.currentTarget.style.setProperty('--y', ((event.clientY - rect.top) / rect.height - 0.5) * 32 + 'px')
   }
   function swipe(event) {
-    if (!start.current) return
-    const x = event.changedTouches[0].clientX - start.current.clientX
-    const y = event.changedTouches[0].clientY - start.current.clientY
-    start.current = null
-    if (Math.abs(x) > Math.max(50, Math.abs(y) * 1.6)) step(Math.sign(x) * (rtl ? 1 : -1))
+    const start = touch.current
+    touch.current = null
+    if (!start) return
+    const end = event.changedTouches[0]
+    const dx = end.clientX - start.clientX
+    if (Math.abs(dx) > 46 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 1.6)
+      select(index + (rtl ? 1 : -1) * Math.sign(dx))
   }
 
   return (
-    <section className={s.hero} aria-label={t.label} data-paused={paused} data-scene={index}
-      onTouchStart={event => { start.current = !event.target.closest('dialog') && event.touches.length === 1 ? event.touches[0] : null }}
-      onTouchEnd={swipe}>
-      <div className={s.stage} aria-hidden="true">
-        <picture key={scene.image}>
-          {index === 0 && <source media="(max-width: 760px)" type="image/avif" srcSet="/images/landing/park-mobile.avif" />}
-          <source media="(max-width: 760px)" srcSet={`/images/landing/${scene.image}-mobile.webp`} />
-          <img src={`/images/landing/${scene.image}.webp`} alt="" fetchPriority="high" width="1881" height="836" />
-        </picture>
-        {index === 0 && <><Firework /><Firework /></>}
-        <div className={s.sparks}>{Array.from({ length: 22 }, (_, i) =>
-          <i key={i} style={{ left: (i * 43) % 97 + '%', top: (i * 29) % 93 + '%', animationDelay: -i * .71 + 's' }} />
-        )}</div>
+    <section
+      className={s.hero}
+      aria-label={t.label}
+      ref={section}
+      data-scene={theme}
+      data-moving={running && visible}
+      onPointerMove={move}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.removeProperty('--x')
+        event.currentTarget.style.removeProperty('--y')
+      }}
+      onTouchStart={(event) => {
+        touch.current = event.touches.length === 1 ? event.touches[0] : null
+      }}
+      onTouchEnd={swipe}
+      onTouchCancel={() => {
+        touch.current = null
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault()
+          select(index + ((event.key === 'ArrowLeft') === rtl ? 1 : -1))
+        }
+      }}
+    >
+      <Sky />
+      <div className={s.objects} aria-hidden="true" key={theme}>
+        {objects.map((asset, i) => (
+          <div className={s.float} key={asset} data-object={asset}>
+            <div>
+              <img
+                src={'/images/landing/' + theme + '-' + asset + '.webp'}
+                alt=""
+                fetchPriority={i < 2 ? 'high' : 'auto'}
+                draggable="false"
+              />
+            </div>
+          </div>
+        ))}
       </div>
-      <div className={s.wrap}>
-        <div className={s.copy}>
-          <div aria-live="polite" aria-atomic="true">
-            <div className={s.message} key={index}>
-              <h1>
-                <span className={s.kicker}>{eyebrow}</span>{' '}
-                <span className={s.headline}>{title}</span>{' '}
-                <span className={s.highlight}>{highlight}
-                  <svg viewBox="0 0 360 28" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
-                    <path d="M2 25Q134 -6 319 6L310 7L353 11Q367 13 351 15C206 7 110 17 10 28L21 24Z" />
-                  </svg>
-                </span>
-              </h1>
-              <p>{text}</p>
+      <div className={s.center} aria-live={running ? 'off' : 'polite'} aria-atomic="true">
+        {t.slides.map(({ lines, intro, primary, secondary }, i) => {
+          const Title = i === 0 ? 'h1' : 'h2'
+          return (
+            <div key={i} hidden={i !== index} className={s.slide}>
+              <Title className={s.title}>
+                {lines[0]} <span>{lines[1]}</span>
+              </Title>
+              <p>{intro}</p>
+              <div className={s.actions} onFocus={() => setRunning(false)}>
+                <a href={href(primary[1])}>
+                  {primary[0]}
+                  <Arrow size={20} />
+                </a>
+                <a href={href(secondary[1])}>
+                  {secondary[1] === '/products' && <LayoutGrid size={18} />}
+                  {secondary[0]}
+                </a>
+              </div>
             </div>
-          </div>
-          <div className={s.actions}>
-            <a className={s.primary} href={index ? getUrl(locale, scene.link) : scene.link}>
-              {action}<Forward size={21} />
-            </a>
-            <Video t={t} />
-          </div>
+          )
+        })}
+      </div>
+      <div className={s.controlBar}>
+        <button aria-label={t.previous} onClick={() => select(index - 1)}>
+          {rtl ? <ChevronRight /> : <ChevronLeft />}
+        </button>
+        <div className={s.dots}>
+          {t.slides.map(({ lines }, i) => (
+            <button
+              key={i}
+              aria-current={i === index ? 'true' : undefined}
+              aria-label={lines.join(' ')}
+              onClick={() => select(i)}
+            >
+              <span />
+            </button>
+          ))}
         </div>
-        <div className={s.base}>
-          <div className={s.controls} dir="ltr">
-            <button type="button" aria-label={rtl ? t.next : t.previous} onClick={() => step(rtl ? 1 : -1)}><ArrowLeft /></button>
-            <button type="button" aria-label={rtl ? t.previous : t.next} onClick={() => step(rtl ? -1 : 1)}><ArrowRight /></button>
-            <div className={s.counter}>
-              <b>0{index + 1}</b>
-              <span><i style={{ transform: `translateX(${100 * index}%)` }} /></span>
-              0{scenes.length}
-            </div>
-            <button type="button" className={s.pause} aria-label={paused ? t.resume : t.pause}
-              onClick={() => setPaused(!paused)}>{paused ? <Play /> : <Pause />}</button>
-          </div>
-          <a href="#products" className={s.scroll} aria-label={t.scroll}>
-            <span /><ChevronDown size={16} />
-          </a>
-          {children}
-        </div>
+        <button aria-label={t.next} onClick={() => select(index + 1)}>
+          {rtl ? <ChevronLeft /> : <ChevronRight />}
+        </button>
+        <button
+          className={s.motion}
+          aria-label={running ? t.pause : t.resume}
+          onClick={() => setRunning(!running)}
+        >
+          {running ? <Pause size={15} fill="currentColor" /> : <Play size={15} fill="currentColor" />}
+        </button>
       </div>
     </section>
   )

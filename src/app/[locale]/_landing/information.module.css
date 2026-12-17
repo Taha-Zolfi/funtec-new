@@ -1,0 +1,239 @@
+.index {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(22px, 2.36vw, 47px);
+  overflow: auto;
+  padding: 21px 5%;
+  font-weight: 700;
+  font-size: 15px;
+  color: #d6def5;
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+.index a {
+  white-space: nowrap;
+}
+.index a:hover,
+.footer a:hover,
+.addresses a:hover {
+  color: var(--gold);
+}
+.answers,
+.investors,
+.departments,
+.addresses {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.answers details,
+.investors details,
+.departments > div,
+.addresses > * {
+  padding: clamp(22px, 2.35vw, 37px);
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, #14182a, #0e1120);
+  border-radius: 23px;
+}
+.answers details:hover,
+.investors details:hover {
+  border-color: #7da9ef69;
+}
+.answers summary,
+.investors summary,
+.buying summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: space-between;
+  font-size: clamp(17px, 1.28vw, 20px);
+  line-height: 1.7;
+  font-weight: 800;
+}
+.answers svg,
+.investors svg,
+.buying svg {
+  color: var(--blue);
+  transition: transform 0.3s;
+}
+.answers details[open] svg,
+.investors details[open] svg,
+.buying details[open] svg {
+  transform: rotate(45deg);
+}
+.answers details p,
+.investors details p,
+.buying details p {
+  font-size: 16px;
+}
+.investors {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 26px;
+}
+.investors summary {
+  color: var(--gold);
+}
+.buying {
+  margin-top: 60px;
+}
+.buying h3 {
+  margin-bottom: 20px;
+}
+.buying details {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.departments {
+  grid-template-columns: 1.75fr 1fr;
+}
+.phones {
+  display: grid;
+  gap: 10px;
+  margin-top: 22px;
+}
+.departments > div:first-child .phones {
+  grid-template-columns: 1fr 1fr;
+}
+.phones a,
+.addresses a,
+.addresses h3,
+.departments h3 {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.departments > div h3,
+.addresses > div h3,
+.addresses address h3 {
+  font-size: 21px;
+  font-style: normal;
+}
+.phones a {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 13px 15px;
+  background: #0608128c;
+  font-weight: 700;
+  font-size: 18px;
+  justify-content: center;
+}
+.phones a:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+.phones svg,
+.addresses svg,
+.departments svg {
+  color: var(--blue);
+}
+.addresses {
+  margin-top: 20px;
+  grid-template-columns: 1fr 1.2fr 0.66fr;
+}
+.addresses address {
+  font-style: normal;
+}
+.addresses a {
+  margin-top: 18px;
+  justify-content: flex-start;
+  width: fit-content;
+}
+.addresses a svg {
+  width: 19px;
+  height: 19px;
+  color: var(--gold);
+}
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: 50px;
+  padding-top: 40px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-weight: 700;
+}
+.footer div {
+  margin-inline-end: auto;
+}
+.footer small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-weight: 400;
+}
+.footer a:last-child {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+@media (max-width: 1230px) {
+  .index {
+    justify-content: safe center;
+  }
+}
+@media (max-width: 960px) {
+  .departments,
+  .investors {
+    grid-template-columns: 1fr;
+  }
+  .addresses {
+    grid-template-columns: 1fr 1fr;
+  }
+  .addresses > div {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .addresses a {
+    margin-top: 0;
+  }
+  .phones {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .answers,
+  .addresses {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .addresses > div {
+    grid-column: auto;
+  }
+  .answers details p,
+  .investors details p,
+  .buying details p {
+    font-size: 15px;
+  }
+  .footer {
+    gap: 18px;
+    font-size: 14px;
+  }
+  .phones a {
+    font-size: 15px;
+    padding-inline: 4px;
+    gap: 7px;
+  }
+  .phones svg {
+    width: 13px;
+  }
+  .footer div {
+    flex: 1 0 65%;
+  }
+}
+@media (max-width: 420px) {
+  .departments .phones,
+  .departments > div:first-child .phones {
+    grid-template-columns: 1fr;
+  }
+  .phones a {
+    font-size: 17px;
+  }
+}

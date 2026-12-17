@@ -13,7 +13,7 @@ export default function Shelf({ children, heading, previous, next, rtl }) {
       const offset = Math.abs(row.scrollLeft)
       const start = offset < 2
       const end = offset + row.clientWidth >= row.scrollWidth - 2
-      setEdges(last => last.start === start && last.end === end ? last : { start, end })
+      setEdges((last) => (last.start === start && last.end === end ? last : { start, end }))
     }
     const observer = new ResizeObserver(update)
     observer.observe(row)
@@ -42,7 +42,9 @@ export default function Shelf({ children, heading, previous, next, rtl }) {
           </button>
         </div>
       </div>
-      <div className={s.shelf} ref={track}>{children}</div>
+      <div className={s.shelf} ref={track}>
+        {children}
+      </div>
     </>
   )
 }
