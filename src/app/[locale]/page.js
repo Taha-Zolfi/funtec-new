@@ -37,13 +37,7 @@ export default async function LandingPage({ params }) {
   ])
   const products = getCatalogue(locale)
   const video = videoCopy(locale)
-  const faq = home.seoSection.faq
-  const investors = [1, 2, 3].map((n) => ({ question: faq['q' + n], answer: faq['a' + n] }))
-  const questions = [
-    ...home.faqs,
-    ...t.questions.map(([question, answer]) => ({ question, answer })),
-    ...investors,
-  ]
+  const questions = [...home.faqs, ...t.questions.map(([question, answer]) => ({ question, answer }))]
   const schema = homeSchema(locale, products, questions, home.seoSection, video, contact)
   const common = { locale, t }
 
@@ -76,7 +70,7 @@ export default async function LandingPage({ params }) {
         <Products {...common} products={products} content={home.productsSection} />
         <Arena locale={locale} video={video} />
         <Questions {...common} home={home} />
-        <Guide locale={locale} guide={home.seoSection} investors={investors} />
+        <Guide locale={locale} guide={home.seoSection} />
         <Contact {...common} contact={contact} />
       </main>
     </div>

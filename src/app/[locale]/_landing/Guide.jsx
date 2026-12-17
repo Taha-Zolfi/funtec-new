@@ -16,7 +16,6 @@ import {
 import { getUrl } from '@/lib/utils'
 import Coverage from './Coverage'
 import Revenue from './Revenue'
-import { Answers } from './Information'
 import s from './landing.module.css'
 import g from './guide.module.css'
 
@@ -60,7 +59,7 @@ const regions = {
   },
 }
 
-export default function Guide({ locale, guide, investors }) {
+export default function Guide({ locale, guide }) {
   const { roadmap, roiTable, article, location, cta } = guide
   const region = regions[locale]
   const Arrow = locale === 'en' ? ArrowRight : ArrowLeft
@@ -225,10 +224,6 @@ export default function Guide({ locale, guide, investors }) {
         </div>
 
         <Coverage cities={region.cities} location={location} />
-        <div className={g.questions}>
-          <h3>{guide.faq.title}</h3>
-          <Answers items={investors} investors />
-        </div>
         <div className={[s.strip, g.invite].join(' ')}>
           <div>
             <span className={s.label}>{cta.tag}</span>

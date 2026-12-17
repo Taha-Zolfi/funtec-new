@@ -48,7 +48,7 @@ for (const [locale, path] of Object.entries(paths)) {
     }
     const faq = graph.find((node) => node['@type'] === 'FAQPage')
     const home = await translations(locale, 'home')
-    assert.equal(faq.mainEntity.length, home.faqs.length + 5 + 3)
+    assert.equal(faq.mainEntity.length, home.faqs.length + 5)
     const film = graph.find((node) => node['@type'] === 'VideoObject')
     assert.equal(film.contentUrl, origin + '/lazertagvid.mp4')
     assert.equal(graph.find((node) => node['@type'] === 'HowTo').step.length, 4)
@@ -90,7 +90,11 @@ for (const [locale, path] of Object.entries(paths)) {
       if (typeof value === 'string') assert.ok(guide.includes(escape(value)), value)
       else Object.values(value).forEach(checkGuide)
     }
-    checkGuide(home.seoSection)
+    const { faq: investorQuestions, ...investmentGuide } = home.seoSection
+    checkGuide(investmentGuide)
+    assert.ok(!guide.includes(escape(investorQuestions.title)))
+    assert.equal(guide.match(/<details\b/g)?.length ?? 0, 0)
+    assert.equal(faq.match(/<details\b/g).length, home.faqs.length + 5)
     assert.ok(faq.includes('aria-controls="qa-list"'))
     assert.equal(guide.match(/<option /g).length, home.seoSection.roiTable.rows.length)
     assert.equal(guide.match(/type="range"/g).length, 2)
