@@ -35,8 +35,10 @@ export default function Header({ locale, nav, products, featured }) {
     function onScroll() {
       const current = Math.max(0, window.scrollY)
       if (current > 20 && Math.abs(current - previous) < 8) return
-      root.dataset.scrolled = String(current > 20)
-      root.dataset.away = String(current > 135 && previous < current)
+      const scrolled = String(current > 20)
+      const away = String(current > 135 && previous < current)
+      if (root.dataset.scrolled !== scrolled) root.dataset.scrolled = scrolled
+      if (root.dataset.away !== away) root.dataset.away = away
       previous = current
     }
     onScroll()

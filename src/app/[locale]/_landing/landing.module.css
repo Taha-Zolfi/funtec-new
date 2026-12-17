@@ -371,6 +371,15 @@
     transform: rotate(90deg);
   }
 }
+/* Keep the original CSS backgrounds for deep links, print and no-JS visits. */
+@media screen and (scripting: enabled) {
+  .page main:not(.venueReady):not(:has(:target)) {
+    --venue-image: none;
+  }
+}
+.section[data-distant] :is(.heading, article, .strip, figure, ol li, .bulletin img) {
+  animation-name: none;
+}
 /* Shared section framing */
 .section {
   padding-block: var(--gap);

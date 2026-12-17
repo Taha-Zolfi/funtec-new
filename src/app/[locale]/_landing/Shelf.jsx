@@ -9,11 +9,16 @@ export default function Shelf({ children, heading, previous, next, rtl }) {
   const [edges, setEdges] = useState({ start: true, end: false })
   useEffect(() => {
     const row = track.current
+    let start = true,
+      end = false
     function update() {
       const offset = Math.abs(row.scrollLeft)
-      const start = offset < 2
-      const end = offset + row.clientWidth >= row.scrollWidth - 2
-      setEdges((last) => (last.start === start && last.end === end ? last : { start, end }))
+      const atStart = offset < 2
+      const atEnd = offset + row.clientWidth >= row.scrollWidth - 2
+      if (atStart === start && atEnd === end) return
+      start = atStart
+      end = atEnd
+      setEdges({ start, end })
     }
     const observer = new ResizeObserver(update)
     observer.observe(row)

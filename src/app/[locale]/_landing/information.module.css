@@ -655,3 +655,7 @@
     font-size: 12px;
   }
 }
+
+:global([data-distant]) .figure img {
+  animation-name: none;
+}

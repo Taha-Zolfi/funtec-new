@@ -95,6 +95,12 @@
   stroke-dasharray: 14 2100;
   animation: pulse 7s linear infinite;
 }
+/* Keep the moving stroke from repainting the full blurred sky. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero[data-moving='true'] .runner {
+    will-change: transform;
+  }
+}
 .flare {
   animation: twinkle 4s infinite ease-in-out alternate;
   filter: drop-shadow(0 0 6px var(--beam));

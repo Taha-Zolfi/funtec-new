@@ -171,7 +171,7 @@
   overflow: hidden;
   background:
     linear-gradient(100deg, #020617df, #092786bb, #020416df),
-    url('/setup-cost-result.webp') center 53% / cover;
+    var(--venue-image, url('/setup-cost-result.webp')) center 53% / cover;
 }
 .aboutStatsStrip > div {
   position: relative;
@@ -271,4 +271,8 @@
   .guideColumns article > div {
     margin-bottom: 18px;
   }
+}
+
+:global([data-distant]) .model img:last-child {
+  animation-name: none;
 }

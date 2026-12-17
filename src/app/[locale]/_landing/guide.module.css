@@ -539,7 +539,7 @@
   padding-block: 6%;
   background:
     linear-gradient(115deg, #101137bd, #0a1435f2 60%),
-    url('/setup-cost-result.webp') center/cover;
+    var(--venue-image, url('/setup-cost-result.webp')) center/cover;
 }
 .invite.invite h3 {
   font-size: clamp(23px, 2vw, 32px);
@@ -570,6 +570,9 @@
   }
   .pulse {
     animation: pulse 2s ease-out infinite;
+  }
+  .map[data-idle] :is(.pulse, .route) {
+    animation-play-state: paused;
   }
 }
 @media (max-width: 1060px) {

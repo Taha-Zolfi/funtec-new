@@ -24,20 +24,21 @@ export default function QuestionSearch({ locale }) {
   function filter(input) {
     const query = normalize(input.value)
     const group = document.getElementById('qa-list')
+    const scrollToTop = window.matchMedia('(min-width:821px)').matches && group.getBoundingClientRect().top < 0
     if (query && !saved.current) saved.current = new Set(group.querySelectorAll('details[open]'))
     let matches = 0
     group.querySelectorAll('details').forEach((row) => {
-      row.hidden = !normalize(row.textContent).includes(query)
+      const hidden = !!query && !normalize(row.textContent).includes(query)
+      if (row.hidden !== hidden) row.hidden = hidden
       if (!row.hidden) {
         matches++
-        if (query) row.open = true
-        else if (saved.current) row.open = saved.current.has(row)
+        if (query && !row.open) row.open = true
+        else if (!query && saved.current) row.open = saved.current.has(row)
       }
     })
     if (!query) saved.current = null
     setResults(input.value ? matches : null)
-    if (group.getBoundingClientRect().top < 0 && window.matchMedia('(min-width:821px)').matches)
-      document.getElementById('faq').scrollIntoView({ behavior: 'instant' })
+    if (scrollToTop) document.getElementById('faq').scrollIntoView({ behavior: 'instant' })
   }
   return (
     <div className={s.search}>

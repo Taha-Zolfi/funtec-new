@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { MapPin } from 'lucide-react'
 import { iran } from './iran'
 import g from './guide.module.css'
@@ -19,6 +19,27 @@ const points = [
 const [hubX, hubY] = points[0]
 
 export default function Coverage({ cities, location }) {
+  const map = useRef(null)
+  useEffect(() => {
+    const node = map.current
+    let near = false
+    function sync() {
+      node.toggleAttribute('data-idle', !near || document.hidden)
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        near = entry.isIntersecting
+        sync()
+      },
+      { rootMargin: '180px 0px' },
+    )
+    observer.observe(node)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [])
   const [active, select] = useState(0)
   const [cx, cy] = points[active]
   return (
@@ -35,7 +56,7 @@ export default function Coverage({ cities, location }) {
           ))}
         </div>
       </div>
-      <div className={g.map} aria-hidden="true">
+      <div ref={map} className={g.map} aria-hidden="true">
         <svg viewBox="0 0 450 425" direction="ltr">
           <defs>
             <pattern id="territory" width="6" height="6" patternUnits="userSpaceOnUse">

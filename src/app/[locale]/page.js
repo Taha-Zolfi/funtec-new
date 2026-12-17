@@ -3,6 +3,7 @@ import { getCatalogue } from '@/lib/catalogue'
 import { serializeJsonLd } from '@/lib/serializeJsonLd'
 import Header from './_landing/Header'
 import Hero from './_landing/Hero'
+import ViewportEffects from './_landing/ViewportEffects'
 import News from './_landing/News'
 import Company from './_landing/Company'
 import { Products, Arena } from './_landing/Products'
@@ -77,6 +78,7 @@ export default async function LandingPage({ params }) {
         <Questions {...common} home={home} />
         <Guide locale={locale} guide={home.seoSection} />
         <Contact {...common} contact={contact} />
+        <ViewportEffects />
       </main>
     </div>
   )
