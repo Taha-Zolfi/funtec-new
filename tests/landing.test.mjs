@@ -46,6 +46,15 @@ for (const [locale, path] of Object.entries(paths)) {
     for (const product of products) {
       assert.ok(html.includes(`href="${product.url.slice(origin.length)}"`), product.name)
     }
+    const header = html.match(/<header\b.*?<\/header>/s)[0]
+    const menu = header.match(/<nav\b.*?<\/nav>/s)[0]
+    assert.equal(menu.match(/data-art=/g).length, 4)
+    for (const slug of ['لیزر-تگ', 'لیزر-ماز', 'بسکتبال-شهربازی', 'حریم-وحشت']) {
+      const prefix = locale === 'fa' ? '' : path
+      assert.ok(menu.includes('href="' + prefix + '/products/' + slug + '"'), slug)
+    }
+    assert.ok(menu.includes('href="/funtec-products.pdf"'))
+    assert.equal(header.match(/hrefLang=/gi).length, 3)
     const faq = graph.find((node) => node['@type'] === 'FAQPage')
     const home = await translations(locale, 'home')
     assert.equal(faq.mainEntity.length, home.faqs.length + 5)

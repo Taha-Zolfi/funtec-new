@@ -61,7 +61,12 @@ export default async function LandingPage({ params }) {
       <a className={s.skip} href="#main">
         {t.skip}
       </a>
-      <Header nav={t.nav} locale={locale} products={[products[2], products[0], products[1], products[6]]} />
+      <Header
+        nav={t.nav}
+        locale={locale}
+        featured={t.featured}
+        products={[products[0], products[1], products[2], products[6]]}
+      />
       <main id="main">
         <Hero t={t.hero} locale={locale} />
         <Directory {...common} />

@@ -1,37 +1,32 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import Image from 'next/image'
-import {
-  ChevronDown,
-  Menu,
-  X,
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Boxes,
-  BookOpen,
-  Phone,
-  House,
-  Users,
-  Download,
-} from 'lucide-react'
+import ProductMenu from './ProductMenu'
+import { ChevronDown, Menu, X, Globe2, Check, Boxes, BookOpen, Phone, House, Users } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import s from './landing.module.css'
 
-const artwork = {
-  'بسکتبال-شهربازی': 'group-basketball',
-  'لیزر-تگ': 'lasertag-vest',
-  'لیزر-ماز': 'lasermaze-cube',
-  'حریم-وحشت': 'horror-mask',
-}
 const languages = { fa: 'فارسی', en: 'English', ar: 'العربية' }
 
-export default function Header({ locale, nav, products }) {
+// Leave Tab and Escape to the disclosure and the header's focus management.
+function moveInMenu(event) {
+  const { key, currentTarget, target } = event
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return
+  const links = Array.from(currentTarget.querySelectorAll('a'))
+  const from = links.indexOf(target)
+  if (from < 0 && (key === 'Home' || key === 'End')) return
+  event.preventDefault()
+  currentTarget.open = true
+  let next = from + (key === 'ArrowDown' ? 1 : -1)
+  if (key === 'Home') next = 0
+  if (key === 'End' || (from < 0 && key === 'ArrowUp')) next = links.length - 1
+  links[(next + links.length) % links.length].focus()
+}
+
+export default function Header({ locale, nav, products, featured }) {
   const header = useRef(null)
   const toggle = useRef(null)
   const [open, setOpen] = useState(false)
-  const Arrow = locale === 'en' ? ArrowRight : ArrowLeft
   const url = (path) => getUrl(locale, path)
 
   useEffect(() => {
@@ -107,39 +102,13 @@ export default function Header({ locale, nav, products }) {
             <House size={19} />
             {nav.home}
           </a>
-          <details>
+          <details onKeyDown={moveInMenu}>
             <summary>
               <Boxes size={19} />
               {nav.products}
               <ChevronDown size={15} />
             </summary>
-            <div className={s.dropdown}>
-              <div className={s.choices}>
-                {products.map((item) => (
-                  <a key={item.slug} href={url('/products/' + item.slug)}>
-                    <Image
-                      src={artwork[item.slug] ? '/images/landing/' + artwork[item.slug] + '.webp' : item.images[0]}
-                      width={76}
-                      height={76}
-                      sizes="76px"
-                      alt=""
-                    />
-                    {item.name}
-                    <Arrow size={17} />
-                  </a>
-                ))}
-              </div>
-              <div className={s.catalogueLinks}>
-                <a href="/funtec-products.pdf">
-                  <Download size={17} />
-                  {nav.catalogue} PDF
-                </a>
-                <a className={s.all} href={url('/products')}>
-                  {nav.all}
-                  <Arrow size={17} />
-                </a>
-              </div>
-            </div>
+            <ProductMenu locale={locale} nav={nav} products={products} featured={featured} />
           </details>
           <a href={url('/news')}>
             <BookOpen size={19} />
@@ -155,13 +124,17 @@ export default function Header({ locale, nav, products }) {
           </a>
         </nav>
         <div dir={locale === 'en' ? 'ltr' : 'rtl'} className={s.tools}>
-          <details className={s.language}>
+          <details className={s.language} onKeyDown={moveInMenu}>
             <summary aria-label={languages[locale] + ' · ' + nav.language}>
               <img width="23" height="16" src={'/' + locale + 'flag.webp'} alt="" />
               <span>{languages[locale]}</span>
               <ChevronDown size={14} />
             </summary>
             <div className={s.dropdown}>
+              <div className={s.languageTitle}>
+                <Globe2 size={17} />
+                {nav.language}
+              </div>
               {Object.entries(languages).map(([code, name]) => (
                 <a
                   key={code}
@@ -171,8 +144,8 @@ export default function Header({ locale, nav, products }) {
                   aria-current={code === locale ? 'page' : undefined}
                 >
                   <img width="23" height="16" src={'/' + code + 'flag.webp'} alt="" />
-                  {name}
-                  {code === locale && <Check size={17} />}
+                  <span>{name}</span>
+                  {code === locale ? <Check size={17} /> : <small>{code.toUpperCase()}</small>}
                 </a>
               ))}
             </div>
