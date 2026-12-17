@@ -1,10 +1,26 @@
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight, BookOpen, Check, Compass, MapPin, TrendingUp } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Check,
+  Compass,
+  TrendingUp,
+  MessageSquareText,
+  DraftingCompass,
+  Factory,
+  Rocket,
+  Aperture,
+  ChartColumnIncreasing,
+} from 'lucide-react'
 import { getUrl } from '@/lib/utils'
+import Coverage from './Coverage'
+import Revenue from './Revenue'
 import { Answers } from './Information'
 import s from './landing.module.css'
 import g from './guide.module.css'
 
+const milestones = [MessageSquareText, DraftingCompass, Factory, Rocket]
 const regions = {
   fa: {
     caption: 'تولید و راه‌اندازی تجهیزات شهربازی مدرن با استاندارد ملی',
@@ -50,52 +66,66 @@ export default function Guide({ locale, guide, investors }) {
   const Arrow = locale === 'en' ? ArrowRight : ArrowLeft
   const url = (path) => getUrl(locale, path)
   const chapters = [
-    [guide.factory, '/seo-factory.webp', '/products'],
-    [guide.laserTag, '/seo-lasertag.webp', '/products/لیزر-تگ'],
-    [guide.escapeRoom, '/seo-escaperoom.webp', '/products/اتاق-فرار'],
+    [guide.factory, '/seo-factory.webp', '/setup-cost-plan.webp', '/products'],
+    [guide.laserTag, '/seo-lasertag.webp', '/laser_tag_players.webp', '/products/لیزر-تگ'],
+    [guide.escapeRoom, '/seo-escaperoom.webp', '/escape_room_horror_corridor.webp', '/products/اتاق-فرار'],
   ]
   return (
     <section id="guide" className={s.section} aria-labelledby="guide-title">
       <div className={s.wrap}>
-        <div className={s.heading}>
-          <div className={s.kicker}>
-            <BookOpen size={16} />
-            {guide.badge}
+        <div className={g.cover}>
+          <figure className={g.banner}>
+            <Image width={1440} height={780} src="/seo-hero.webp" alt="" sizes="92vw" />
+            <figcaption>
+              <Aperture size={15} />
+              {region.caption}
+            </figcaption>
+          </figure>
+          <div>
+            <div className={s.kicker}>
+              <BookOpen size={16} />
+              {guide.badge}
+            </div>
+            <h2 id="guide-title">{guide.mainTitle}</h2>
+            <p>{guide.intro}</p>
+            <a href={url('/contact')} className={s.more}>
+              {guide.priceListHighlight}
+              <Arrow />
+            </a>
           </div>
-          <h2 id="guide-title">{guide.mainTitle}</h2>
-          <p>{guide.intro}</p>
-          <a href={url('/contact')} className={s.more}>
-            {guide.priceListHighlight}
-            <Arrow />
-          </a>
         </div>
-        <figure className={g.banner}>
-          <Image width={1440} height={480} src="/seo-hero.webp" alt="" sizes="90vw" />
-          <figcaption>{region.caption}</figcaption>
-        </figure>
 
         <div className={g.chapter} id="roadmap">
-          <div className={s.kicker}>
-            <Compass size={17} />
-            {region.planning}
+          <div className={s.heading}>
+            <div className={s.kicker}>
+              <Compass size={17} />
+              {region.planning}
+            </div>
+            <h3>{roadmap.title}</h3>
           </div>
-          <h3>{roadmap.title}</h3>
           <ol className={g.steps}>
-            {[roadmap.step1, roadmap.step2, roadmap.step3, roadmap.step4].map(({ title, desc }, i) => (
-              <li key={title}>
-                <span>{(i + 1).toLocaleString(locale, { minimumIntegerDigits: 2 })}</span>
-                <h4>{title}</h4>
-                <p>{desc}</p>
-              </li>
-            ))}
+            {[roadmap.step1, roadmap.step2, roadmap.step3, roadmap.step4].map(({ title, desc }, i) => {
+              const Icon = milestones[i]
+              return (
+                <li key={title}>
+                  <span>
+                    <Icon size={34} strokeWidth={1.6} />
+                    <b>{(i + 1).toLocaleString(locale, { minimumIntegerDigits: 2 })}</b>
+                  </span>
+                  <h4>{title}</h4>
+                  <p>{desc}</p>
+                </li>
+              )
+            })}
           </ol>
         </div>
 
-        {chapters.map(([text, image, path]) => (
+        {chapters.map(([text, image, detail, path]) => (
           <section className={g.feature} key={path}>
-            <div className={s.crop}>
-              <Image width={750} height={550} alt="" src={image} sizes="(max-width: 760px) 92vw, 45vw" />
-            </div>
+            <figure className={g.photos}>
+              <Image width={750} height={550} alt="" src={image} sizes="(max-width: 820px) 85vw, 40vw" />
+              <Image width={370} height={270} alt="" src={detail} sizes="(max-width: 820px) 37vw, 20vw" />
+            </figure>
             <div>
               <h3>{text.title}</h3>
               <p>{text.desc1}</p>
@@ -126,8 +156,12 @@ export default function Guide({ locale, guide, investors }) {
         ))}
 
         <div className={g.chapter} id="revenue">
-          <h3>{roiTable.title}</h3>
-          <p>{roiTable.intro}</p>
+          <div className={s.heading}>
+            <ChartColumnIncreasing className={g.chart} />
+            <h3>{roiTable.title}</h3>
+            <p>{roiTable.intro}</p>
+          </div>
+          <Revenue locale={locale} rows={roiTable.rows} category={roiTable.headers[0]} />
           <div className={g.table} tabIndex={0} role="region" aria-label={roiTable.title}>
             <table>
               <caption className="sr-only">{roiTable.caption}</caption>
@@ -157,7 +191,7 @@ export default function Guide({ locale, guide, investors }) {
 
         <div className={g.editorial}>
           <aside>
-            <Image alt="" width={400} height={500} src="/seo-character.webp" sizes="340px" />
+            <Image alt="" width={400} height={500} src="/images/landing/investment-chart.webp" unoptimized />
             <h4>
               <TrendingUp />
               {region.market}
@@ -179,7 +213,10 @@ export default function Guide({ locale, guide, investors }) {
             <p>{article.lead}</p>
             {[1, 2, 3, 4].map((n) => (
               <div key={n}>
-                <h4>{article['h' + n]}</h4>
+                <h4>
+                  <span>{n.toLocaleString(locale, { minimumIntegerDigits: 2 })}</span>
+                  {article['h' + n]}
+                </h4>
                 <p>{article['p' + n]}</p>
               </div>
             ))}
@@ -187,23 +224,12 @@ export default function Guide({ locale, guide, investors }) {
           </article>
         </div>
 
-        <div className={g.chapter}>
-          <h3>{location.title}</h3>
-          <p>{location.desc}</p>
-          <ul className={g.tags}>
-            {region.cities.map((city) => (
-              <li key={city}>
-                <MapPin size={16} />
-                {city}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className={g.chapter}>
+        <Coverage cities={region.cities} location={location} />
+        <div className={g.questions}>
           <h3>{guide.faq.title}</h3>
           <Answers items={investors} investors />
         </div>
-        <div className={s.strip}>
+        <div className={[s.strip, g.invite].join(' ')}>
           <div>
             <span className={s.label}>{cta.tag}</span>
             <h3>{cta.title}</h3>

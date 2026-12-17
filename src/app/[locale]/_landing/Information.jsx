@@ -1,3 +1,6 @@
+import QuestionSearch from './QuestionSearch'
+import Image from 'next/image'
+import { Newspaper, Factory, Boxes, Clapperboard, BookOpen, ChartNoAxesCombined } from 'lucide-react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -40,14 +43,38 @@ const labels = {
 export function Directory({ locale, t }) {
   return (
     <nav className={i.index} aria-label={t.links}>
-      <a href="#news">{t.news}</a>
-      <a href="#about">{t.about}</a>
-      <a href="#products">{t.nav.products}</a>
-      <a href="#video">{t.hero.video}</a>
-      <a href="#faq">{t.faqTitle}</a>
-      <a href="#guide">{labels[locale][0]}</a>
-      <a href="#revenue">{labels[locale][3]}</a>
-      <a href="#contact">{t.nav.contact}</a>
+      <a href="#news">
+        <Newspaper size={19} />
+        {t.news}
+      </a>
+      <a href="#about">
+        <Factory size={19} />
+        {t.about}
+      </a>
+      <a href="#products">
+        <Boxes size={19} />
+        {t.nav.products}
+      </a>
+      <a href="#video">
+        <Clapperboard size={19} />
+        {t.hero.video}
+      </a>
+      <a href="#faq">
+        <CircleHelp size={19} />
+        {t.faqTitle}
+      </a>
+      <a href="#guide">
+        <BookOpen size={19} />
+        {labels[locale][0]}
+      </a>
+      <a href="#revenue">
+        <ChartNoAxesCombined size={19} />
+        {labels[locale][3]}
+      </a>
+      <a href="#contact">
+        <Phone size={19} />
+        {t.nav.contact}
+      </a>
     </nav>
   )
 }
@@ -73,28 +100,36 @@ export function Questions({ locale, home, t }) {
   return (
     <section className={s.section} id="faq" aria-labelledby="faq-title">
       <div className={s.wrap}>
-        <div className={s.heading}>
-          <div className={s.kicker}>
-            <CircleHelp size={17} />
-            {home.faqBadge}
+        <div className={i.help}>
+          <div className={i.companion}>
+            <div className={i.figure}>
+              <Image src="/images/landing/answers.webp" alt="" width={300} height={300} unoptimized />
+            </div>
+            <div className={s.kicker}>
+              <CircleHelp size={17} />
+              {home.faqBadge}
+            </div>
+            <h2 id="faq-title">
+              {home.faqTitlePart1} <span>{home.faqTitleHighlight}</span>
+            </h2>
+            <p>{home.faqSubtitle}</p>
+            <QuestionSearch locale={locale} />
           </div>
-          <h2 id="faq-title">
-            {home.faqTitlePart1} <span>{home.faqTitleHighlight}</span>
-          </h2>
-          <p>{home.faqSubtitle}</p>
-        </div>
-        <Answers items={home.faqs} />
-        <div className={i.buying}>
-          <h3>{t.faqSubtitle}</h3>
-          {t.questions.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                {question}
-                <Plus size={19} />
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
+          <div id="qa-list">
+            <Answers items={home.faqs} />
+            <div className={i.buying}>
+              <h3>{t.faqSubtitle}</h3>
+              {t.questions.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>
+                    {question}
+                    <Plus size={19} />
+                  </summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
         <div className={s.strip}>
           <MessageCircle size={31} />
@@ -117,7 +152,10 @@ export function Contact({ locale, contact, t }) {
   return (
     <section className={s.section} id="contact" aria-labelledby="contact-title">
       <div className={s.wrap}>
-        <div className={s.heading}>
+        <div className={i.support}>
+          <div className={i.figure}>
+            <Image src="/images/landing/concierge.webp" alt="" width={320} height={320} unoptimized />
+          </div>
           <div className={s.kicker}>
             <Phone size={16} />
             {t.nav.contact}

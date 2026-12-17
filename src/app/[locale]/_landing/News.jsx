@@ -45,16 +45,29 @@ async function latest(locale) {
 export default async function News({ locale, news }) {
   const Arrow = locale === 'en' ? ArrowRight : ArrowLeft
   const articles = await latest(locale)
+  const categories = {
+    fa: ['اتاق فرار', 'لیزرتگ', 'فناوری بازی', 'قیمت تجهیزات', 'سرمایه‌گذاری'],
+    en: ['Escape rooms', 'Laser tag', 'Technology', 'Equipment prices', 'Investment'],
+    ar: ['غرف الهروب', 'ليزر تاغ', 'التقنية', 'أسعار المعدات', 'الاستثمار'],
+  }
   return (
     <section id="news" className={s.section} aria-labelledby="news-heading">
       <div className={s.wrap}>
-        <div className={s.heading}>
-          <div className={s.kicker}>
-            <BookOpen size={16} />
-            {news.badge}
+        <div className={s.mast}>
+          <div>
+            <div className={s.kicker}>
+              <BookOpen size={16} />
+              {news.badge}
+            </div>
+            <h2 id="news-heading">{news.title}</h2>
+            <p>{news.subtitle}</p>
           </div>
-          <h2 id="news-heading">{news.title}</h2>
-          <p>{news.subtitle}</p>
+          <div aria-hidden="true" className={s.bulletin}>
+            <Image width={290} height={290} src="/images/landing/bulletin.webp" alt="" unoptimized />
+            <i />
+            <i />
+            <i />
+          </div>
         </div>
         <div className={s.journal}>
           {articles.map(({ slug, image, title, excerpt, category, created_at, views }, i) => {
@@ -69,13 +82,13 @@ export default async function News({ locale, news }) {
                       alt=""
                       width={840}
                       height={490}
-                      sizes={i === 0 ? '(max-width: 900px) 92vw, 46vw' : '144px'}
+                      sizes={i === 0 ? '(max-width: 900px) 92vw, 46vw' : '(max-width: 900px) 44vw, 24vw'}
                       unoptimized={!image.startsWith('/') || image.startsWith('/api/')}
                     />
                   </div>
-                  <div>
+                  <div className={s.byline}>
                     <div className={s.meta}>
-                      {category || news.category}
+                      {category || categories[locale][HARDCODED_NEWS_SLUGS.indexOf(slug)] || news.category}
                       {live && created_at && (
                         <time dateTime={created_at}>{new Date(created_at).toLocaleDateString(locale)}</time>
                       )}
@@ -86,6 +99,13 @@ export default async function News({ locale, news }) {
                         </span>
                       )}
                     </div>
+                    {i !== 0 && (
+                      <span className={s.go}>
+                        <Arrow />
+                      </span>
+                    )}
+                  </div>
+                  <div>
                     <h3>{title}</h3>
                     {i === 0 && (
                       <>

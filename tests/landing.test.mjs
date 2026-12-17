@@ -91,6 +91,12 @@ for (const [locale, path] of Object.entries(paths)) {
       else Object.values(value).forEach(checkGuide)
     }
     checkGuide(home.seoSection)
+    assert.ok(faq.includes('aria-controls="qa-list"'))
+    assert.equal(guide.match(/<option /g).length, home.seoSection.roiTable.rows.length)
+    assert.equal(guide.match(/type="range"/g).length, 2)
+    assert.ok(guide.includes('<bdi>' + new Intl.NumberFormat(locale).format(150000 * 60 * 30) + '</bdi>'))
+    assert.equal(guide.match(/aria-pressed=/g).length, 8)
+    assert.equal(guide.match(/aria-pressed="true"/g).length, 1)
     assert.equal(guide.match(/<tbody>.*?<\/tbody>/s)[0].match(/<tr>/g).length, 4)
     for (const department of contact.departments) {
       for (const number of department.phones) {
