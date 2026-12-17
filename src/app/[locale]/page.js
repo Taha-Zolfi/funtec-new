@@ -1,312 +1,84 @@
-import './home2/UnifiedSection.css'
-import HeroSlider from './home2/HeroSlider'
-import NewsGrid from './home2/NewsGrid'
-import AboutSection from './home2/AboutSection'
-import ProductsSection from './home2/ProductsSection'
-import VideoSection from './home2/VideoSection'
-import FAQSection from './home2/FAQSection'
-import ContactSection from './home2/ContactSection'
-import SEOContentSection from './home2/SEOContentSection'
-import Navbar2 from './home2/Navbar2'
+import { notFound } from 'next/navigation'
+import { getCatalogue } from '@/lib/catalogue'
+import { serializeJsonLd } from '@/lib/serializeJsonLd'
+import Header from './_landing/Header'
+import Hero from './_landing/Hero'
+import News from './_landing/News'
+import Company from './_landing/Company'
+import { Products, Arena } from './_landing/Products'
+import { Questions, Contact, Directory } from './_landing/Information'
+import Guide from './_landing/Guide'
+import { copy } from './_landing/copy'
+import { homeMetadata, homeSchema } from './_landing/seo'
+import { videoCopy } from './_landing/equipment'
+import s from './_landing/landing.module.css'
 
-import initTranslations from '../i18n'
-import TranslationsProvider from '../components/TranslationsProvider'
-import { getNewsData } from '@/lib/data'
-import { siteUrl, getUrl } from '@/lib/utils'
-import './home2/page.css'
+export const revalidate = 3600
+export const dynamicParams = false
+export const viewport = { themeColor: '#04081a' }
 
-const i18nNamespaces = ['common', 'contact', 'home']
-
-export async function generateMetadata({ params }) {
-    const { locale } = await params
-
-    const titles = {
-        fa: 'خرید تجهیزات شهربازی (۱۴۰۵) | تولید کننده وسایل شهربازی سرپوشیده | فان‌تک',
-        en: 'Buy Amusement Park Equipment 2026 | Manufacturer | FunTec',
-        ar: 'شراء معدات الملاهي 2026 | مصنع معدات ملاهي | فانتك'
-    }
-
-    const descriptions = {
-        fa: 'بزرگترین مرکز خرید تجهیزات شهربازی در ایران. تولید کننده وسایل شهربازی سرپوشیده، لیزرتگ و اتاق فرار با استاندارد ملی. لیست قیمت ۱۴۰۵ + مشاوره رایگان راه‌اندازی و شرایط اقساطی.',
-        en: 'Leading manufacturer of amusement park equipment. Buy indoor rides, laser tag, and escape rooms. 2026 price list and professional consultation.',
-        ar: 'أكبر مركز لشراء معدات الملاهي في إيران. مصنع معدات الملاهي الداخلية، ليزر تاغ وغرف الهروب مع المعايير الوطنية. قائمة أسعار 2026.'
-    }
-
-    const canonical = `${siteUrl}${getUrl(locale, '')}`
-
-    return {
-        title: titles[locale] || titles.fa,
-        description: descriptions[locale] || descriptions.fa,
-        alternates: {
-            canonical: canonical,
-            languages: {
-                'fa-IR': `${siteUrl}`,
-                'en-US': `${siteUrl}/en`,
-                'ar-SA': `${siteUrl}/ar`,
-            },
-        },
-        keywords: locale === 'fa'
-            ? 'بازی های گروهی شهربازی, بازی های تیمی شهربازی, دستگاه های گروهی شهربازی, تفریحات تیمی شهربازی, تجهیزات بازی گروهی, خرید دستگاه بازی گروهی, قیمت دستگاه بازی گروهی, تولید کننده بازی های گروهی شهربازی, خرید تجهیزات شهربازی, قیمت وسایل شهربازی, تولید کننده تجهیزات شهربازی, وسایل شهربازی سرپوشیده, خرید لیزر تگ, طراحی اتاق فرار, لیست قیمت ۱۴۰۵ شهربازی, فان تک, تجهیزات شهربازی تهران'
-            : 'group amusement park games, team building games, group play equipment, amusement rides manufacturer, buy group game machines, FunTec',
-        openGraph: {
-            title: titles[locale] || titles.fa,
-            description: descriptions[locale] || descriptions.fa,
-            url: canonical,
-            siteName: 'FunTec',
-            images: [
-                {
-                    url: `${siteUrl}/seo-hero.webp`,
-                    width: 1200,
-                    height: 630,
-                    alt: 'تولید تجهیزات شهربازی فان‌تک',
-                },
-            ],
-            type: 'website',
-            locale: locale === 'fa' ? 'fa_IR' : locale === 'en' ? 'en_US' : 'ar_SA',
-        }
-    }
+export function generateStaticParams() {
+  return Object.keys(copy).map((locale) => ({ locale }))
 }
 
-export default async function Page({ params }) {
-    const { locale } = await params
-    const currentLocale = locale || 'fa'
+export async function generateMetadata({ params }) {
+  const { locale } = await params
+  if (!Object.hasOwn(copy, locale)) notFound()
+  return homeMetadata(locale)
+}
 
-    // SEO-Optimized Hardcoded Hero Slides (7 High-Impact Slides)
-    const heroData = {
-        fa: [
-            {
-                id: 1,
-                theme: 'general',
-                image: '/seo-hero.webp',
-                image_mobile: '/seo-hero.webp',
-                logo: '/logow.webp',
-                title: 'بزرگترین تولید کننده تجهیزات شهربازی مدرن',
-                subtitle: 'خرید تجهیزات شهربازی سرپوشیده و فضای باز با استاندارد ملی. لیست قیمت ۱۴۰۵ و مشاوره رایگان راه‌اندازی.',
-                primary_button_text: 'لیست قیمت کارخانه',
-                primary_button_link: '/contact',
-                secondary_button_text: 'مشاهده محصولات',
-                secondary_button_link: '/products',
-                primary_button_color: '#ff6b9d'
-            },
-            {
-                id: 2,
-                theme: 'lasertag',
-                image: '/laser-tag-profit-hero.webp',
-                image_mobile: '/laser-tag-profit-hero.webp',
-                logo: '/logow.webp',
-                title: 'خرید لیزرتگ و تجهیزات بازی لیزری',
-                subtitle: 'تولید کننده لیزرتگ حرفه‌ای با سیستم بیسیم و جلیقه‌های هوشمند. راه اندازی لیزرتگ در شهربازی و مراکز تفریحی.',
-                primary_button_text: 'خرید تجهیزات لیزرتگ',
-                primary_button_link: '/products/لیزر-تگ',
-                secondary_button_text: 'هزینه راه اندازی',
-                secondary_button_link: '/contact',
-                primary_button_color: '#3b82f6'
-            },
-            {
-                id: 3,
-                theme: 'horror',
-                image: '/horrorzone.webp',
-                image_mobile: '/horrorzone.webp',
-                logo: '/logow.webp',
-                title: 'تولید کننده کلبه وحشت و تونل وحشت',
-                subtitle: 'ساخت و راه اندازی حریم وحشت شهربازی با ترسناک‌ترین سناریوها. قیمت کلبه وحشت و طراحی اختصاصی اتاق وحشت.',
-                primary_button_text: 'تجهیزات کلبه وحشت',
-                primary_button_link: '/products/حریم-وحشت',
-                secondary_button_text: 'گالری طراحی‌ها',
-                secondary_button_link: '/products',
-                primary_button_color: '#dc2626'
-            },
-            {
-                id: 4,
-                theme: 'lasermaze',
-                image: '/laser-maze-detail.webp',
-                image_mobile: '/laser-maze-detail.webp',
-                logo: '/logow.webp',
-                title: 'فروش لیزر ماز و تفریحات مدرن شهربازی',
-                subtitle: 'خرید دستگاه لیزر ماز تجاری با چالش‌های متنوع. هزینه ساخت لیزر ماز و راه اندازی در خانه کودک و مراکز خرید.',
-                primary_button_text: 'قیمت لیزر ماز',
-                primary_button_link: '/products/لیزر-ماز',
-                secondary_button_text: 'مشخصات فنی',
-                secondary_button_link: '/products',
-                primary_button_color: '#10b981'
-            },
-            {
-                id: 5,
-                theme: 'kids',
-                image: '/kids-club-softplay.webp',
-                image_mobile: '/kids-club-softplay.webp',
-                logo: '/logow.webp',
-                title: 'تجهیزات خانه کودک و سافت پلی کودکان',
-                subtitle: 'تولید کننده لوازم خانه کودک و وسایل بازی کودکان شهربازی. خرید جرثقیل دستی کودکان و تجهیزات سودآور برای خانه کودک.',
-                primary_button_text: 'وسایل خانه کودک',
-                primary_button_link: '/contact',
-                secondary_button_text: 'لیست تجهیزات',
-                secondary_button_link: '/products',
-                primary_button_color: '#f59e0b'
-            },
-            {
-                id: 6,
-                theme: 'group',
-                image: '/group-games-hero.webp',
-                image_mobile: '/group-games-hero.webp',
-                logo: '/logow.webp',
-                title: 'دستگاه های گروهی و بازی های تیمی شهربازی',
-                subtitle: 'خرید دستگاه بازی گروهی برای شهربازی سرپوشیده. قیمت دستگاه های گروهی و بازی های تیمی با بازگشت سرمایه سریع.',
-                primary_button_text: 'سفارش بازی گروهی',
-                primary_button_link: '/products',
-                secondary_button_text: 'مشاهده ویدیوها',
-                secondary_button_link: '#video',
-                primary_button_color: '#8b5cf6'
-            },
-            {
-                id: 7,
-                theme: 'investment',
-                image: '/investment-park.webp',
-                image_mobile: '/investment-park.webp',
-                logo: '/logow.webp',
-                title: 'مشاوره و راه اندازی شهربازی سرپوشیده',
-                subtitle: 'سرمایه لازم برای راه اندازی شهربازی و خرید وسایل شهربازی برای سرمایه گذاری. بورس تجهیزات شهربازی با قیمت کارخانه.',
-                primary_button_text: 'مشاوره رایگان سرمایه گذاری',
-                primary_button_link: '/contact',
-                secondary_button_text: 'طرح های اقتصادی',
-                secondary_button_link: '/contact',
-                primary_button_color: '#06b6d4'
-            }
-        ],
-        en: [
-            { id: 1, theme: 'general', image: '/seo-hero.webp', image_mobile: '/seo-hero.webp', logo: '/logow.webp', title: 'Premium Amusement Equipment Manufacturer', subtitle: 'Best quality indoor and outdoor rides since 2026.', primary_button_text: 'View Products', primary_button_link: '/products' },
-            { id: 2, theme: 'lasertag', image: '/laser-tag-profit-hero.webp', image_mobile: '/laser-tag-profit-hero.webp', logo: '/logow.webp', title: 'Professional Laser Tag Gear', subtitle: 'Get the latest wireless laser tag systems.', primary_button_text: 'Shop Now', primary_button_link: '/products' },
-            { id: 3, theme: 'horror', image: '/horrorzone.webp', image_mobile: '/horrorzone.webp', logo: '/logow.webp', title: 'Horror Attraction Designer', subtitle: 'Creating the scariest horror experiences worldwide.', primary_button_text: 'Learn More', primary_button_link: '/products' },
-            { id: 4, theme: 'lasermaze', image: '/laser-maze-detail.webp', image_mobile: '/laser-maze-detail.webp', logo: '/logow.webp', title: 'Interactive Laser Maze', subtitle: 'Innovative puzzles for amusement parks.', primary_button_text: 'Details', primary_button_link: '/products' },
-            { id: 5, theme: 'kids', image: '/kids-club-softplay.webp', image_mobile: '/kids-club-softplay.webp', logo: '/logow.webp', title: 'Kids Club & Soft Play Equipment', subtitle: 'Safe and fun play solutions for children.', primary_button_text: 'Catalog', primary_button_link: '/products' },
-            { id: 6, theme: 'group', image: '/group-games-hero.webp', image_mobile: '/group-games-hero.webp', logo: '/logow.webp', title: 'Team Based Arcade Games', subtitle: 'High ROI group gaming machines.', primary_button_text: 'Products', primary_button_link: '/products' },
-            { id: 7, theme: 'investment', image: '/investment-park.webp', image_mobile: '/investment-park.webp', logo: '/logow.webp', title: 'Investment & Park Setup', subtitle: 'Expert consultation for your business.', primary_button_text: 'Get Started', primary_button_link: '/contact' }
-        ],
-        ar: [
-            { id: 1, theme: 'general', image: '/seo-hero.webp', image_mobile: '/seo-hero.webp', logo: '/logow.webp', title: 'أكبر مصنع لمعدات الملاهي', subtitle: 'شراء معدات ملاهي داخلية بأسعار تنافسية.', primary_button_text: 'منتجاتنا', primary_button_link: '/products' },
-            { id: 2, theme: 'lasertag', image: '/laser-tag-profit-hero.webp', image_mobile: '/laser-tag-profit-hero.webp', logo: '/logow.webp', title: 'معدات ليزر تاغ احترافية', subtitle: 'أحدث تقنيات الليزر للمدن الترفيهية.', primary_button_text: 'اطلب الآن', primary_button_link: '/products' },
-            { id: 3, theme: 'horror', image: '/horrorzone.webp', image_mobile: '/horrorzone.webp', logo: '/logow.webp', title: 'تصميم وتشغيل غرف الرعب', subtitle: 'تجربة رعب حقيقية مع سيناريوهات مخصصة.', primary_button_text: 'المزيد', primary_button_link: '/products' },
-            { id: 4, theme: 'lasermaze', image: '/laser-maze-detail.webp', image_mobile: '/laser-maze-detail.webp', logo: '/logow.webp', title: 'متاهة الليزر التفاعلية', subtitle: 'ألعاب ذکاء وإثارة للمدن الترفيهیة.', primary_button_text: 'التفاصيل', primary_button_link: '/products' },
-            { id: 5, theme: 'kids', image: '/kids-club-softplay.webp', image_mobile: '/kids-club-softplay.webp', logo: '/logow.webp', title: 'معدات رعاية الأطفال واللعب اللين', subtitle: 'حلول آمنة وممتعة لمراکز الأطفال.', primary_button_text: 'کتالوج', primary_button_link: '/products' },
-            { id: 6, theme: 'group', image: '/group-games-hero.webp', image_mobile: '/group-games-hero.webp', logo: '/logow.webp', title: 'آلات الألعاب الجماعية', subtitle: 'عائد استثماري عالٍ للألعاب الجماعية.', primary_button_text: 'منتجات', primary_button_link: '/products' },
-            { id: 7, theme: 'investment', image: '/investment-park.webp', image_mobile: '/investment-park.webp', logo: '/logow.webp', title: 'الاستثمار وتجهيز المدن الترفيهية', subtitle: 'استشارات احترافية لمشروعك الترفيهي.', primary_button_text: 'ابدأ الآن', primary_button_link: '/contact' }
-        ]
-    }
+export default async function LandingPage({ params }) {
+  const { locale } = await params
+  if (!Object.hasOwn(copy, locale)) notFound()
+  const t = copy[locale]
+  const [{ default: home }, { default: contact }] = await Promise.all([
+    import('@/locales/' + locale + '/home.json'),
+    import('@/locales/' + locale + '/contact.json'),
+  ])
+  const products = getCatalogue(locale)
+  const video = videoCopy(locale)
+  const faq = home.seoSection.faq
+  const investors = [1, 2, 3].map((n) => ({ question: faq['q' + n], answer: faq['a' + n] }))
+  const questions = [
+    ...home.faqs,
+    ...t.questions.map(([question, answer]) => ({ question, answer })),
+    ...investors,
+  ]
+  const schema = homeSchema(locale, products, questions, home.seoSection, video, contact)
+  const common = { locale, t }
 
-    const slides = heroData[currentLocale] || heroData.fa
-
-    const { t, resources } = await initTranslations(currentLocale, i18nNamespaces)
-
-    let newsData = []
-    try {
-        newsData = await getNewsData({ locale: currentLocale })
-        newsData = newsData.filter(item => item.title && item.slug).slice(0, 5)
-    } catch (error) { }
-
-    // Enhanced Schema Markup
-    const organizationSchema = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "فان‌تک - تولید کننده تجهیزات شهربازی",
-        "alternateName": "FunTec",
-        "url": siteUrl,
-        "logo": `${siteUrl}/logo.png`,
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+98-919-460-9590",
-            "contactType": "sales",
-            "areaServed": "IR",
-            "availableLanguage": ["Persian", "English", "Arabic"]
-        }
-    };
-
-    const localBusinessSchema = {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "شرکت فان‌تک - بورس تجهیزات شهربازی",
-        "image": `${siteUrl}/seo-hero.webp`,
-        "telephone": "+98-919-177-1727",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "میدان ولی عصر، نبش خیابان فتحی شقاقی، برج بلورین",
-            "addressLocality": "تهران",
-            "addressRegion": "تهران",
-            "postalCode": "1431714111",
-            "addressCountry": "IR"
-        },
-        "url": `${siteUrl}${getUrl(currentLocale, '')}`,
-        "priceRange": "$$$"
-    };
-
-    const serviceSchema = {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "serviceType": "تولید و راه‌اندازی تجهیزات شهربازی",
-        "provider": { "@type": "LocalBusiness", "name": "فان‌تک" },
-        "areaServed": { "@type": "Country", "name": "Iran" },
-        "hasOfferCatalog": {
-            "@type": "OfferCatalog",
-            "name": "محصولات تفریحی",
-            "itemListElement": [
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "خرید لیزرتگ" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ساخت اتاق فرار" } },
-                { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "تجهیزات شهربازی سرپوشیده" } }
-            ]
-        }
-    };
-
-    return (
-        <TranslationsProvider
-            namespaces={i18nNamespaces}
-            locale={currentLocale}
-            resources={resources}
-        >
-            <main className="home2-container" itemScope itemType="https://schema.org/WebPage">
-                <h1 className="sr-only">خرید تجهیزات شهربازی و راه‌اندازی مرکز تفریحی مدرن - فان‌تک</h1>
-
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify([
-                            organizationSchema,
-                            localBusinessSchema,
-                            serviceSchema
-                        ])
-                    }}
-                />
-                <Navbar2 locale={currentLocale} />
-
-                <article>
-                    <HeroSlider slides={slides} locale={currentLocale} />
-
-                    {/* News Section */}
-                    <section aria-labelledby="news-heading">
-                        <h2 id="news-heading" className="sr-only">آخرین اخبار صنعت شهربازی</h2>
-                        <NewsGrid locale={currentLocale} initialNews={newsData} />
-                    </section>
-
-                    {/* About Section */}
-                    <AboutSection locale={currentLocale} />
-
-                    {/* Products Section */}
-                    <section aria-labelledby="products-heading">
-                        <h2 id="products-heading" className="sr-only">لیست تجهیزات شهربازی و لیزرتگ</h2>
-                        <ProductsSection locale={currentLocale} />
-                    </section>
-
-                    {/* Video Section */}
-                    <VideoSection locale={currentLocale} />
-
-                    {/* FAQ Section */}
-                    <FAQSection locale={currentLocale} />
-
-                    {/* Core SEO Content - 2000+ Words */}
-                    <SEOContentSection locale={currentLocale} />
-
-                    {/* Contact Section */}
-                    <ContactSection locale={currentLocale} />
-                </article>
-            </main>
-        </TranslationsProvider>
-    )
+  return (
+    <div className={s.page} id="top" dir={locale === 'en' ? 'ltr' : 'rtl'}>
+      <link
+        rel="preload"
+        href="/fonts/YekanBakh-Black.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/YekanBakh-Regular.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
+      <a className={s.skip} href="#main">
+        {t.skip}
+      </a>
+      <Header nav={t.nav} locale={locale} products={[products[2], products[0], products[1], products[6]]} />
+      <main id="main">
+        <Hero t={t.hero} locale={locale} />
+        <Directory {...common} />
+        <News locale={locale} news={home.newsSection} />
+        <Company {...common} />
+        <Products {...common} products={products} content={home.productsSection} />
+        <Arena locale={locale} video={video} />
+        <Questions {...common} home={home} />
+        <Guide locale={locale} guide={home.seoSection} investors={investors} />
+        <Contact {...common} contact={contact} />
+      </main>
+    </div>
+  )
 }

@@ -1,4 +1,4 @@
-const siteUrl = 'https://funtec.ir';
+import { siteUrl } from '@/lib/utils';
 
 export default function robots() {
   return {
@@ -7,17 +7,15 @@ export default function robots() {
         userAgent: '*',
         allow: '/',
         disallow: [
-          '/admin/',
+          '/admin',
           '/login',
           '/fa/login',
           '/en/login',
           '/ar/login',
           '/api/',
-          '/_next/',
         ],
       },
     ],
     sitemap: `${siteUrl}/sitemap.xml`,
-    host: siteUrl,
   };
 }

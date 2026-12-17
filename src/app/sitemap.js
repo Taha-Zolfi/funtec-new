@@ -1,109 +1,42 @@
-import { getProductsWithSlugs, getNewsWithSlugs } from '@/lib/data';
+import { getNewsWithSlugs, getProductsWithSlugs } from '@/lib/data'
+import { getCatalogue } from '@/lib/catalogue'
+import { HARDCODED_NEWS_SLUGS } from '@/lib/staticContent'
+import { getUrl, siteUrl } from '@/lib/utils'
 
-const siteUrl = 'https://funtec.ir';
-const locales = ['fa', 'en', 'ar'];
-const defaultLocale = 'fa';
-const legacyBasketballSlugs = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball']);
-const basketballSlug = 'بسکتبال-شهربازی';
+export const dynamic = 'force-dynamic'
 
-export const dynamic = 'force-dynamic';
+const locales = ['fa', 'en', 'ar']
+// These legacy detail pages only permit indexing in Persian.
+const faOnly = new Set(['آتش-نشان', 'خانه-کودک', 'تیراندازی-چهار-نفره', 'فان-تاچ', 'بسکتبال-شهربازی', 'بیل-مکانیکی'])
+const basketballAliases = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball'])
 
-function getLocalizedUrl(path, locale) {
-  if (locale === defaultLocale) {
-    return `${siteUrl}${path ? `/${path}` : ''}`;
-  }
-  return `${siteUrl}/${locale}${path ? `/${path}` : ''}`;
+function pages(path, languages = locales) {
+  return languages.map(locale => ({ url: siteUrl + getUrl(locale, path) }))
 }
 
 export default async function sitemap() {
-  const now = new Date();
+  const productSlugs = new Set(getCatalogue().map(item => item.slug))
+  const newsSlugs = new Set(HARDCODED_NEWS_SLUGS)
 
-  const staticPages = [
-    { path: '', priority: 1.0 },
-    { path: 'products', priority: 1.0 },
-    { path: 'news', priority: 1.0 },
-    { path: 'about', priority: 0.8 },
-    { path: 'contact', priority: 0.8 },
-    { path: 'catalogue', priority: 0.7 },
-  ];
-
-  const staticUrls = [];
-  staticPages.forEach((page) => {
-    locales.forEach((locale) => {
-      staticUrls.push({
-        url: getLocalizedUrl(page.path, locale),
-        lastModified: now,
-        changeFrequency: 'daily',
-        priority: page.priority,
-      });
-    });
-  });
-
-  const featuredProductSlugs = ['لیزر-تگ', 'لیزر-ماز', 'آتش-نشان', 'حریم-وحشت', 'سینما-وحشت', 'خانه-کودک', 'اتاق-فرار', 'تیراندازی-چهار-نفره', 'فان-تاچ', 'بسکتبال-شهربازی'];
-  const featuredProductUrls = [];
-  featuredProductSlugs.forEach((slug) => {
-    locales.forEach((locale) => {
-      featuredProductUrls.push({
-        url: getLocalizedUrl(`products/${slug}`, locale),
-        lastModified: now,
-        changeFrequency: 'daily',
-        priority: 1.0,
-      });
-    });
-  });
-
-  let productUrls = [];
-  let newsUrls = [];
-
-  try {
-    const products = await getProductsWithSlugs();
-    products.forEach((product) => {
-      let lastModified = now;
-      if (product.created_at && !isNaN(new Date(product.created_at))) {
-        lastModified = new Date(product.created_at);
-      }
-      const productSlug = product.slug || product.id;
-      const slug = legacyBasketballSlugs.has(productSlug) ? basketballSlug : productSlug;
-      locales.forEach((locale) => {
-        productUrls.push({
-          url: getLocalizedUrl(`products/${slug}`, locale),
-          lastModified,
-          changeFrequency: 'daily',
-          priority: 1.0,
-        });
-      });
-    });
-  } catch (e) {
-    console.error('sitemap: could not fetch products', e.message);
+  // Built-in pages are still discoverable during a database outage. The
+  // catalogue's synthetic dates are not page modification timestamps.
+  if (process.env.DATABASE_URL) {
+    const [products, news] = await Promise.allSettled([getProductsWithSlugs(), getNewsWithSlugs()])
+    for (const product of products.value ?? []) {
+      const slug = product.slug || product.id
+      productSlugs.add(basketballAliases.has(slug) ? 'بسکتبال-شهربازی' : slug)
+    }
+    for (const article of news.value ?? []) newsSlugs.add(article.slug || article.id)
   }
 
-  try {
-    const newsItems = await getNewsWithSlugs();
-    newsItems.forEach((news) => {
-      let lastModified = now;
-      if (news.created_at && !isNaN(new Date(news.created_at))) {
-        lastModified = new Date(news.created_at);
-      }
-      const slug = news.slug || news.id;
-      locales.forEach((locale) => {
-        newsUrls.push({
-          url: getLocalizedUrl(`news/${slug}`, locale),
-          lastModified,
-          changeFrequency: 'daily',
-          priority: 0.9,
-        });
-      });
-    });
-  } catch (e) {
-    console.error('sitemap: could not fetch news', e.message);
-  }
-
-  const allUrls = [...staticUrls, ...featuredProductUrls, ...productUrls, ...newsUrls];
-  allUrls.sort((a, b) => (b.priority || 0) - (a.priority || 0));
-
-  const uniqueUrls = Array.from(
-    new Map(allUrls.map((item) => [item.url, item])).values()
-  );
-
-  return uniqueUrls;
+  const languages = { fa: siteUrl + '/', en: siteUrl + '/en', ar: siteUrl + '/ar', 'x-default': siteUrl + '/' }
+  return [
+    ...pages('/').map(page => ({ ...page, alternates: { languages } })),
+    ...pages('/about'), ...pages('/contact'),
+    ...pages('/products', ['fa']), ...pages('/news', ['fa']),
+    ...Array.from(productSlugs).flatMap(slug => {
+      return pages('/products/' + encodeURIComponent(slug), faOnly.has(slug) ? ['fa'] : locales)
+    }),
+    ...Array.from(newsSlugs, slug => ({ url: siteUrl + '/fa/news/' + encodeURIComponent(slug) })),
+  ]
 }

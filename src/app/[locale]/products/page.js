@@ -1,3 +1,4 @@
+import { getCatalogue } from '@/lib/catalogue'
 import Products from './Products'
 import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
@@ -71,10 +72,12 @@ export default async function ProductsPage({ params }) {
 
   let productsData = []
   try {
-    productsData = await getProductsData({ locale })
+    if (process.env.DATABASE_URL) productsData = await getProductsData({ locale })
   } catch (error) {
     console.error("Error fetching products on server:", error.message)
   }
+
+  if (!productsData.length) productsData = getCatalogue(locale)
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",

@@ -1,0 +1,211 @@
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2.1vw, 36px);
+}
+.catalogue article {
+  --color: #80b5ff;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color) 14%, #080b19), #0d101e 64%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    box-shadow 0.45s,
+    border-color 0.45s;
+}
+.catalogue article:nth-child(2) {
+  --color: #68f0c4;
+}
+.catalogue article:nth-child(3) {
+  --color: #ff8984;
+}
+.catalogue article:nth-child(4) {
+  --color: #c59fff;
+}
+.catalogue article:hover {
+  border-color: color-mix(in srgb, var(--color) 68%, transparent);
+  box-shadow: 0 12px 58px color-mix(in srgb, var(--color) 10%, transparent);
+}
+.catalogue article a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.catalogue a > div:first-child {
+  aspect-ratio: 1.9;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.catalogue a > div:first-child span {
+  position: absolute;
+  inset: 20px auto auto 20px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  gap: 8px;
+  color: var(--color);
+  background: #040817ed;
+  border: 1px solid #ffffff3a;
+  padding: 7px 15px;
+  border-radius: 40px;
+}
+.caption {
+  padding: clamp(22px, 2.65vw, 44px);
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  flex: 1;
+}
+.caption > div,
+.caption > span,
+.caption svg {
+  color: var(--color);
+}
+.caption h3 {
+  margin-top: 7px;
+  font-size: clamp(26px, 2.5vw, 39px);
+}
+.caption ul {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  width: 100%;
+  padding-bottom: 26px;
+}
+.caption li,
+.demo li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.75;
+  font-weight: 600;
+}
+.caption li {
+  font-size: 15px;
+}
+.caption > span:last-child {
+  width: 100%;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.demo {
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 5%;
+  align-items: center;
+}
+.demo ul {
+  margin-block: 28px;
+  display: grid;
+  gap: 13px;
+  font-size: 16px;
+}
+.demo li svg {
+  color: var(--blue);
+}
+.player {
+  background: linear-gradient(#0e1233, #101728);
+  border-radius: var(--radius);
+  border: 1px solid #5b86ff49;
+  box-shadow: 0 24px 150px #10308738;
+  overflow: hidden;
+}
+.player video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  background: #000;
+  object-fit: contain;
+}
+.player h3 {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 24px 6% 0;
+  font-size: 17px;
+  color: var(--blue);
+}
+.player dl {
+  padding: 22px 6% 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 23px;
+}
+.player dl > div {
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding-top: 12px;
+}
+.player dd {
+  font-size: clamp(21px, 1.9vw, 30px);
+  color: var(--gold);
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.player dd span {
+  display: inline-block;
+  width: calc(var(--bars) * 6px);
+  height: 12px;
+  background: repeating-linear-gradient(90deg, #61dfc3 0 4px, transparent 4px 6px);
+}
+.player dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+@media (max-width: 1100px) {
+  .demo {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .player dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .caption ul {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 820px) {
+  .catalogue {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .player dl,
+  .caption ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .caption ul {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .demo a {
+    width: 100%;
+  }
+  .demo li,
+  .caption li {
+    font-size: 14px;
+  }
+  .player dl {
+    gap: 12px;
+    padding-inline: 5%;
+  }
+  .player dd {
+    gap: 9px;
+    font-size: 19px;
+  }
+  .player dt {
+    font-size: 13px;
+  }
+  .player dd span {
+    display: none;
+  }
+}

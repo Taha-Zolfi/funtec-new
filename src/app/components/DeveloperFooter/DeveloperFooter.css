@@ -19,7 +19,7 @@
     justify-content: center;
     gap: 12px;
     font-size: 0.72rem;
-    color: #444;
+    color: #9097a9;
     transition: color 0.3s ease;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .pp-dev-wrapper:hover {
-    color: #666;
+    color: #bbb;
 }
 
 .pp-dev-signature-text {
@@ -44,7 +44,7 @@
 }
 
 .pp-dev-name-link {
-    color: #777;
+    color: #a4acbe;
     text-decoration: none;
     font-weight: 700;
     transition: all 0.3s ease;
@@ -68,7 +68,7 @@
 }
 
 .pp-dev-contact-link {
-    color: #555;
+    color: #a4acbe;
     text-decoration: none;
     font-family: inherit;
     font-weight: 500;

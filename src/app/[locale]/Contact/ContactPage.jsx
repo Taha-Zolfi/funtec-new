@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Script from 'next/script'
+import { getUrl, siteUrl } from '@/lib/utils'
 import { motion, AnimatePresence } from 'framer-motion'
 import { FaMapMarkerAlt, FaTelegram, FaInstagram, FaPhone, FaHeadset, FaUsers, FaBuilding, FaChevronLeft, FaEnvelope } from 'react-icons/fa'
 import './ContactPage.css'
@@ -50,7 +51,7 @@ const ContactPage = ({ locale = 'fa' }) => {
       : locale === 'en'
         ? 'Contact FunTec - Manufacturer and builder of amusement park equipment'
         : 'اتصل بفانتك - مصنع ومنشئ معدات حدائق الملاهي',
-    "url": `https://funtec.ir/${locale}/contact`,
+    "url": siteUrl + getUrl(locale, '/contact'),
     "mainEntity": {
       "@type": "Organization",
       "name": "فان‌تک | FunTec",
@@ -157,7 +158,7 @@ const ContactPage = ({ locale = 'fa' }) => {
                             className="phone-entry"
                             whileHover={{ x: locale === 'fa' ? -8 : 8 }}
                           >
-                            <span className="p-num">{phone}</span>
+                            <span className="p-num" dir="ltr">{phone}</span>
                             <div className="p-btn">
                               <FaPhone />
                             </div>

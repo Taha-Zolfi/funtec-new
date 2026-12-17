@@ -1,3 +1,4 @@
+import { getUrl } from '@/lib/utils'
 import ContactPage from './ContactPage'
 import initTranslations from '../../i18n'
 import TranslationsProvider from '../../components/TranslationsProvider'
@@ -38,9 +39,9 @@ export async function generateMetadata({ params }) {
     description: meta.description,
     keywords: meta.keywords,
     alternates: {
-      canonical: `/${locale}/contact`,
+      canonical: getUrl(locale, '/contact'),
       languages: {
-        'fa-IR': '/fa/contact',
+        'fa-IR': '/contact',
         'en-US': '/en/contact',
         'ar-AE': '/ar/contact',
       },
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }) {
     openGraph: {
       title: meta.title,
       description: meta.description,
-      url: `/${locale}/contact`,
+      url: getUrl(locale, '/contact'),
       siteName: 'فان‌تک | FunTec',
       images: [
         {
