@@ -29,6 +29,33 @@ export default function Header({ locale, nav, products, featured }) {
   const [open, setOpen] = useState(false)
   const url = (path) => getUrl(locale, path)
 
+  function prepareMenu(event) {
+    // Let the browser use the real sizes/srcset rather than downloading a
+    // different candidate from a separate Image object.
+    for (const image of header.current.querySelectorAll('nav img[loading="lazy"]')) {
+      if (!event) image.fetchPriority = 'low'
+      image.loading = 'eager'
+    }
+  }
+
+  useEffect(() => {
+    if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)) return
+    let idle
+    function schedule() {
+      if (document.hidden) return
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(() => prepareMenu(), { timeout: 1500 })
+      else idle = setTimeout(prepareMenu, 200)
+    }
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
+    return () => {
+      window.removeEventListener('load', schedule)
+      if (idle === undefined) return
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+      else clearTimeout(idle)
+    }
+  }, [])
+
   useEffect(() => {
     const root = header.current
     let previous = 0
@@ -84,6 +111,8 @@ export default function Header({ locale, nav, products, featured }) {
         <a href={url('/')} aria-label="FunTec" className={s.logo} />
         <button
           ref={toggle}
+          onPointerDown={prepareMenu}
+          onFocus={prepareMenu}
           type="button"
           className={s.toggle}
           aria-label={open ? nav.close : nav.menu}
@@ -104,7 +133,12 @@ export default function Header({ locale, nav, products, featured }) {
             <House size={19} />
             {nav.home}
           </a>
-          <details onKeyDown={moveInMenu}>
+          <details
+            onKeyDown={moveInMenu}
+            onPointerEnter={prepareMenu}
+            onFocus={prepareMenu}
+            onPointerDown={prepareMenu}
+          >
             <summary>
               <Boxes size={19} />
               {nav.products}
@@ -145,7 +179,7 @@ export default function Header({ locale, nav, products, featured }) {
                   lang={code}
                   aria-current={code === locale ? 'page' : undefined}
                 >
-                  <img width="23" height="16" src={'/' + code + 'flag.webp'} alt="" />
+                  <img loading="lazy" width="23" height="16" src={'/' + code + 'flag.webp'} alt="" />
                   <span>{name}</span>
                   {code === locale ? <Check size={17} /> : <small>{code.toUpperCase()}</small>}
                 </a>

@@ -67,6 +67,22 @@ for (const [locale, path] of Object.entries(paths)) {
     }
   })
 
+  test(`${locale} prioritizes the first scene and keeps responsive photos in the HTML`, async () => {
+    const html = await built(locale + '.html')
+    const [hero] = html.split('<main id="main">')[1].split('<section id="news"')
+    const artwork = [...hero.matchAll(/<img [^>]*src="(\/images\/landing\/general-[^"]+)"[^>]*>/g)]
+    assert.equal(artwork.length, 4)
+    for (const [img, src] of artwork) {
+      assert.match(img, /fetchpriority="high"/i)
+      assert.doesNotMatch(img, /loading="lazy"/)
+      assert.ok(html.includes('rel="preload" as="image" href="' + src + '"'))
+    }
+    const products = html.split('<section id="products"')[1].split('</section>')[0]
+    assert.match(products, /srcset="\/_next\/image/i)
+    assert.ok(products.includes('data:image/svg+xml'))
+    assert.ok(products.includes('data:image/webp'))
+  })
+
   test(`${locale} retains the complete FunTec homepage in the server HTML`, async () => {
     const home = await translations(locale, 'home')
     const contact = await translations(locale, 'contact')

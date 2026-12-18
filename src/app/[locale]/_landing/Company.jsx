@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Photo from './Photo'
 import { Factory, ShieldCheck, Compass, Wrench, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import s from './landing.module.css'
@@ -255,7 +256,7 @@ export default function Company({ locale, t }) {
           <div className={a.guideColumns}>
             <article>
               <div className={s.crop}>
-                <Image
+                <Photo
                   alt=""
                   width={500}
                   height={280}
@@ -292,7 +293,7 @@ export default function Company({ locale, t }) {
 
             <article>
               <div className={s.crop}>
-                <Image
+                <Photo
                   alt=""
                   width={500}
                   height={280}
@@ -328,7 +329,7 @@ export default function Company({ locale, t }) {
 
             <article>
               <div className={s.crop}>
-                <Image
+                <Photo
                   alt=""
                   width={500}
                   height={280}

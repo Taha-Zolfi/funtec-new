@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Photo from './Photo'
 import { ArrowLeft, ArrowRight, BookOpen, Eye } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import { getNewsData } from '@/lib/data'
@@ -63,7 +64,14 @@ export default async function News({ locale, news }) {
             <p>{news.subtitle}</p>
           </div>
           <div aria-hidden="true" className={s.bulletin}>
-            <Image width={290} height={290} src="/images/landing/bulletin.webp" alt="" unoptimized />
+            <Image
+              fetchPriority="low"
+              width={290}
+              height={290}
+              src="/images/landing/bulletin.webp"
+              alt=""
+              unoptimized
+            />
             <i />
             <i />
             <i />
@@ -77,8 +85,9 @@ export default async function News({ locale, news }) {
               <article key={slug}>
                 <a href={getUrl(locale, '/news/' + slug)}>
                   <div className={s.crop}>
-                    <Image
+                    <Photo
                       src={image}
+                      fetchPriority="low"
                       alt=""
                       width={840}
                       height={490}

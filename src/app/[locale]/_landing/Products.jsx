@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Photo from './Photo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -39,7 +40,7 @@ export function Products({ locale, t, products, content }) {
             <article key={slug}>
               <a href={getUrl(locale, '/products/' + slug)}>
                 <div className={p.scene}>
-                  <Image alt="" width={960} height={680} src={image} sizes="(max-width: 820px) 94vw, 51vw" />
+                  <Photo alt="" width={960} height={680} src={image} sizes="(max-width: 820px) 94vw, 51vw" />
                   <div className={p.orb}>
                     <Image
                       alt=""
@@ -81,7 +82,7 @@ export function Products({ locale, t, products, content }) {
         <Shelf rtl={rtl} previous={t.previous} next={t.next} heading={<h3>{t.equipment}</h3>}>
           {more.map(({ slug, name, images }) => (
             <a className={s.card} key={slug} href={getUrl(locale, '/products/' + slug)}>
-              <Image src={images[0]} alt="" width={420} height={480} sizes="(max-width: 760px) 72vw, 23vw" />
+              <Photo src={images[0]} alt="" width={420} height={480} sizes="(max-width: 760px) 72vw, 23vw" />
               <div>
                 {name}
                 <Arrow size={19} />

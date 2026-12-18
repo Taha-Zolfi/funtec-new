@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Photo from './Photo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -74,7 +75,7 @@ export default function Guide({ locale, guide }) {
       <div className={s.wrap}>
         <div className={g.cover}>
           <figure className={g.banner}>
-            <Image width={1440} height={780} src="/seo-hero.webp" alt="" sizes="92vw" />
+            <Photo width={1440} height={780} src="/seo-hero.webp" alt="" sizes="92vw" />
             <figcaption>
               <Aperture size={15} />
               {region.caption}
@@ -122,8 +123,8 @@ export default function Guide({ locale, guide }) {
         {chapters.map(([text, image, detail, path]) => (
           <section className={g.feature} key={path}>
             <figure className={g.photos}>
-              <Image width={750} height={550} alt="" src={image} sizes="(max-width: 820px) 85vw, 40vw" />
-              <Image width={370} height={270} alt="" src={detail} sizes="(max-width: 820px) 37vw, 20vw" />
+              <Photo width={750} height={550} alt="" src={image} sizes="(max-width: 820px) 85vw, 40vw" />
+              <Photo width={370} height={270} alt="" src={detail} sizes="(max-width: 820px) 37vw, 20vw" />
             </figure>
             <div>
               <h3>{text.title}</h3>
