@@ -7,7 +7,11 @@ import { resolve } from 'node:path'
 // Seed the standalone release using the same optimizer and responsive URLs as
 // the browser. Restrict the build to local, bundled images, never uploads.
 const dir = resolve('.next/standalone')
-const html = await readFile('.next/server/app/fa.html', 'utf8')
+const html = (
+  await Promise.all(
+    ['fa.html', 'fa/products.html'].map((file) => readFile('.next/server/app/' + file, 'utf8')),
+  )
+).join('')
 const urls = new Set()
 for (const [img] of html.matchAll(/<img [^>]+>/g)) {
   const sizes = img.match(/sizes="([^"]+)"/)?.[1]
@@ -20,8 +24,13 @@ for (const [img] of html.matchAll(/<img [^>]+>/g)) {
     [1440, 1],
     [1440, 2],
   ]) {
-    const breakpoint = Number(sizes.match(/max-width:\s*(\d+)/)?.[1])
-    const slot = sizes.split(',')[viewport > breakpoint ? 1 : 0]?.match(/(\d+)(vw|px)$/)
+    const slot = sizes
+      .split(',')
+      .find((value) => {
+        const max = value.match(/max-width:\s*(\d+)/)
+        return !max || viewport <= Number(max[1])
+      })
+      ?.match(/(\d+)(vw|px)$/)
     if (!slot) continue
     const width = Number(slot[1]) * (slot[2] === 'vw' ? viewport / 100 : 1) * scale
     const [url] = candidates.find(([, w]) => Number(w) >= width) ?? candidates.at(-1)
@@ -57,7 +66,7 @@ async function warm() {
       }
     }
     await Promise.all([worker(), worker()])
-    console.log('Prepared ' + count + '/' + urls.size + ' responsive landing images')
+    console.log('Prepared ' + count + '/' + urls.size + ' responsive landing and catalogue images')
   } finally {
     server.close()
     if (temporary) await unlink(link)

@@ -31,6 +31,14 @@ export async function proxy(req) {
     return NextResponse.rewrite(target);
   }
 
+  const catalogue = pathname.match(/^\/(?:(fa|en|ar)\/)?product$/)
+  if (catalogue) {
+    const target = req.nextUrl.clone()
+    const prefix = catalogue[1] && catalogue[1] !== 'fa' ? '/' + catalogue[1] : ''
+    target.pathname = prefix + '/products'
+    return NextResponse.redirect(target, 308)
+  }
+
   // Keep the published lowercase contact URLs on case-sensitive servers.
   const contact = pathname.match(/^\/(?:(fa|en|ar)\/)?contact$/);
   if (contact) {

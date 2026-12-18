@@ -23,7 +23,7 @@ function moveInMenu(event) {
   links[(next + links.length) % links.length].focus()
 }
 
-export default function Header({ locale, nav, products, featured }) {
+export default function Header({ locale, nav, products, featured, currentPath = '/' }) {
   const header = useRef(null)
   const toggle = useRef(null)
   const [open, setOpen] = useState(false)
@@ -129,7 +129,7 @@ export default function Header({ locale, nav, products, featured }) {
           aria-label={nav.menu}
           data-open={open}
         >
-          <a href={url('/')} aria-current="page">
+          <a href={url('/')} aria-current={currentPath === '/' ? 'page' : undefined}>
             <House size={19} />
             {nav.home}
           </a>
@@ -139,7 +139,7 @@ export default function Header({ locale, nav, products, featured }) {
             onFocus={prepareMenu}
             onPointerDown={prepareMenu}
           >
-            <summary>
+            <summary aria-current={currentPath === '/products' ? 'page' : undefined}>
               <Boxes size={19} />
               {nav.products}
               <ChevronDown size={15} />
@@ -174,7 +174,7 @@ export default function Header({ locale, nav, products, featured }) {
               {Object.entries(languages).map(([code, name]) => (
                 <a
                   key={code}
-                  href={getUrl(code, '/')}
+                  href={getUrl(code, currentPath)}
                   hrefLang={code}
                   lang={code}
                   aria-current={code === locale ? 'page' : undefined}

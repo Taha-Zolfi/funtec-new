@@ -1,4 +1,5 @@
 import { getProductsData } from '@/lib/data';
+import { getCatalogue } from '@/lib/catalogue';
 import CatalogueClient from './CatalogueClient';
 
 // Configuration for visual styling (Colors, Expanded Descriptions, Specs)
@@ -87,7 +88,13 @@ const DEFAULT_CONFIG = {
 
 export default async function CataloguePage({ params }) {
     const { locale } = await params; // Next.js 15 requires awaiting params
-    const productsRaw = await getProductsData({ locale: locale || 'fa' });
+    let productsRaw;
+    try {
+        productsRaw = await getProductsData({ locale: locale || 'fa' });
+    } catch (error) {
+        console.warn('Using bundled products for the interactive catalogue', error.code);
+        productsRaw = getCatalogue(locale);
+    }
 
     // Process data: Merge DB data with Catalogue Config
     const products = productsRaw.map(p => {
