@@ -1,0 +1,815 @@
+.detail {
+  --surface: #080c1c;
+  --edge: #c4d2ff24;
+  background: var(--surface);
+}
+.detail > header {
+  z-index: 90;
+}
+.story > div:has(> .cover),
+.story > main:has(> .cover) {
+  font-family: inherit;
+  background: var(--surface);
+  color: #f5f7ff;
+  padding: 0;
+  max-width: none;
+  --ft-accent: var(--tone);
+  --ft-accent-soft: var(--tone);
+}
+.detail .cover {
+  position: relative;
+  isolation: isolate;
+  color: #f8faff;
+  background:
+    radial-gradient(ellipse at 30% 42%, color-mix(in srgb, var(--tone) 21%, transparent), transparent 61%),
+    linear-gradient(#060819, #0d132a 64%, var(--surface));
+  overflow: clip;
+  font-family: 'Yekan Bakh', sans-serif;
+}
+.hero {
+  width: min(89%, 1320px);
+  margin: auto;
+  min-height: clamp(580px, 45vw, 715px);
+  display: flex;
+  align-items: center;
+  padding: 132px 0 62px;
+}
+.copy {
+  position: relative;
+  width: 50%;
+  text-align: start;
+}
+.copy :is(nav, .actions) {
+  pointer-events: auto;
+}
+.copy nav,
+.copy nav a,
+.actions,
+.actions > a,
+.shortcuts,
+.shortcuts a,
+.label,
+.related span,
+.faq summary {
+  display: flex;
+  align-items: center;
+}
+.copy nav {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c0cce6;
+}
+.copy nav a:hover,
+.copy nav span {
+  color: white;
+}
+.label {
+  width: fit-content;
+  margin: 36px 0 15px;
+  gap: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font:
+    700 12px Arial,
+    sans-serif;
+  color: var(--tone);
+}
+.label:before {
+  content: '';
+  width: 38px;
+  height: 2px;
+  background: var(--tone);
+  box-shadow: 0 0 14px var(--tone);
+}
+.detail .copy h1 {
+  font-size: clamp(42px, 4.35vw, 73px);
+  font-weight: 950;
+  line-height: 1.28;
+  margin: 0;
+  text-wrap: balance;
+  color: white;
+  letter-spacing: -0.03em;
+}
+.detail .copy h1:after {
+  content: none;
+}
+.copy h1 strong:last-child {
+  color: var(--tone);
+  font-weight: inherit;
+}
+.copy h1 br + strong {
+  display: inline-block;
+  font-size: 0.73em;
+  letter-spacing: -0.02em;
+}
+.detail .copy > p {
+  margin: 18px 0 0;
+  color: #d4dcef;
+  font-size: clamp(16px, 1.19vw, 19px);
+  line-height: 1.95;
+  max-width: 560px;
+  text-wrap: pretty;
+}
+.actions {
+  gap: 12px;
+  margin-top: 27px;
+  flex-wrap: wrap;
+}
+.detail .actions > :is(button, a) {
+  gap: 10px;
+  padding: 0 24px;
+  min-height: 52px;
+  border-radius: 32px;
+  font-size: 16px;
+  font-weight: 800;
+  justify-content: center;
+  text-decoration: none;
+}
+.detail .actions > button {
+  color: #090c19;
+  background: var(--tone);
+  box-shadow: 0 8px 36px color-mix(in srgb, var(--tone) 17%, transparent);
+}
+.detail .actions > a {
+  background: #ffffff0b;
+  border: 1px solid #dfe6ff55;
+  color: white;
+}
+.actions > a svg {
+  width: 20px;
+  height: 20px;
+}
+.actions > :is(button, a):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.09);
+}
+.scene {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 62%;
+  height: 100%;
+  max-height: 760px;
+  z-index: 0;
+}
+.cover[dir='ltr'] .scene {
+  left: auto;
+  right: 0;
+}
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  mask-image:
+    linear-gradient(to right, #000 38%, transparent 99%),
+    linear-gradient(to bottom, #0008, #000 21%, #000 60%, transparent 95%);
+  mask-composite: intersect;
+}
+.cover[dir='ltr'] .photo {
+  mask-image:
+    linear-gradient(to left, #000 38%, transparent 99%),
+    linear-gradient(to bottom, #0008, #000 21%, #000 60%, transparent 95%);
+}
+.prop {
+  position: absolute;
+  width: 62%;
+  height: 56%;
+  object-fit: contain;
+  inset-inline-end: 11%;
+  top: 19%;
+  filter: drop-shadow(0 20px 24px #02061aa6);
+}
+.scene > button,
+.zoom button {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: min(66%, 495px);
+  inset-inline-end: 10%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: white;
+  background: #060a1daa;
+  border: 1px solid #ffffff59;
+}
+.scene > button:hover {
+  background: #070c1e;
+  color: var(--tone);
+}
+.zoom {
+  margin: auto;
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+  background: #080c1c;
+  max-width: 92vw;
+  max-height: 90dvh;
+}
+.zoom::backdrop {
+  background: #030611ed;
+}
+.zoom img {
+  max-height: 88dvh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+.zoom button {
+  top: 12px;
+  right: 12px;
+  left: auto;
+}
+.shortcuts,
+.facts,
+.related,
+.faq,
+.story :global(.product-insights) {
+  width: min(89%, 1320px);
+  margin-inline: auto;
+}
+.shortcuts {
+  background: linear-gradient(115deg, #182241e8, #10162dfc);
+  border: 1px solid #aec4ff36;
+  border-radius: 24px;
+  padding: 10px 0;
+  box-shadow:
+    inset 0 1px #ffffff0f,
+    0 16px 35px #03051044;
+  position: relative;
+}
+.detail .shortcuts a {
+  flex: 1;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  color: white;
+  font-size: 17px;
+  font-weight: 750;
+}
+.detail .shortcuts a + a {
+  border-inline-start: 1px solid var(--edge);
+}
+.detail .shortcuts a:hover,
+.shortcuts svg {
+  color: var(--tone);
+}
+.facts {
+  padding-top: 27px;
+}
+.detail .facts > div,
+.detail .facts > dl {
+  margin: 0 auto;
+  justify-content: center;
+  max-width: 100%;
+  text-align: center;
+  align-items: center;
+  border: 0;
+}
+.detail .facts > div:not([class]),
+.facts :global(.hero-stats),
+.facts :global(.hero-chips) {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.detail .facts > div > span {
+  font-size: 14px;
+  line-height: 1.7;
+  border: none;
+  background: none;
+  color: #d8e1f3;
+}
+.detail .facts > div > span svg,
+.facts strong,
+.facts dt {
+  color: var(--tone);
+}
+.detail .facts > div > div {
+  padding-block: 12px;
+}
+.detail .facts > dl {
+  display: flex;
+  gap: 5vw;
+  flex-wrap: wrap;
+  color: white;
+}
+.detail .facts > dl div {
+  border: 0;
+}
+.story > :is(div, main) > section:not(.faq) {
+  background: var(--surface);
+  padding-block: clamp(48px, 5.6vw, 88px);
+  border-block: 0;
+  color: #f7f8ff;
+}
+.story > :is(div, main) > section:not(.faq):nth-of-type(even) {
+  background: linear-gradient(120deg, #101730, #0b1021);
+  border-block: 1px solid #d0e0ff0c;
+}
+.detail .story :is(h2, h3) {
+  font-family: 'Yekan Bakh', sans-serif;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.detail .story h2,
+.related h2 {
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: 900;
+  line-height: 1.45;
+  color: #f6f8ff;
+}
+.detail .story h2 :is(span, em) {
+  color: var(--tone);
+  font-style: normal;
+}
+.detail .story h2 :global(.text-transparent) {
+  -webkit-text-fill-color: var(--tone);
+}
+.story > :is(div, main) > section:not(.faq) :is(p, li) {
+  line-height: 1.95;
+}
+.story :global(.product-insights) {
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: #10162c;
+  overflow: hidden;
+}
+.story :global(.product-insights) summary {
+  padding: 24px;
+  color: var(--tone);
+  font-size: 18px;
+  font-weight: 800;
+}
+.story :global(.product-insights) summary:after {
+  content: '＋';
+  float: left;
+}
+.story :global(.product-insights[open]) summary:after {
+  content: '−';
+}
+.faq {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8%;
+  padding-block: 78px;
+  border-top: 1px solid var(--edge);
+}
+.faq summary {
+  font-weight: 750;
+  justify-content: space-between;
+  font-size: clamp(17px, 1.42vw, 21px);
+  line-height: 1.75;
+  gap: 20px;
+  padding: 21px 0;
+  color: white;
+}
+.faq details {
+  border-bottom: 1px solid var(--edge);
+}
+.faq summary:hover,
+.faq details[open] summary {
+  color: var(--tone);
+}
+.faq details[open] svg {
+  transform: rotate(45deg);
+}
+.detail .faq p {
+  color: #c3cee4;
+  line-height: 2;
+  font-size: 16px;
+  margin: 6px 0 24px;
+}
+.related {
+  padding: 60px 0 110px;
+}
+.related > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+.related a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: 235px;
+  display: flex;
+  align-items: end;
+  background: #11162a;
+}
+.related img {
+  object-fit: cover;
+  z-index: -1;
+  transition: transform 0.5s;
+}
+.related span {
+  justify-content: space-between;
+  background: linear-gradient(transparent, #070a19 96%);
+  padding: 78px 24px 24px;
+  width: 100%;
+  font-size: 24px;
+  font-weight: 850;
+}
+.related a:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff38;
+  border-radius: inherit;
+}
+.related a:hover:after {
+  border-color: var(--tone);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .related a:hover img {
+    transform: scale(1.055);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: enter 0.6s ease-out;
+  }
+  .prop {
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+  @supports (animation-timeline: view()) {
+    .scene {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes enter {
+  from {
+    transform: translateY(12px);
+    opacity: 0.65;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(6px) rotate(2deg);
+  }
+}
+@keyframes glide {
+  to {
+    transform: translateY(6%);
+  }
+}
+@media (max-width: 1000px) {
+  .hero,
+  .shortcuts,
+  .facts,
+  .related,
+  .faq {
+    width: 92%;
+  }
+  .copy {
+    width: 55%;
+  }
+  .detail .shortcuts a {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .detail .actions > :is(button, a) {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    padding: 0 0 25px;
+    min-height: 0;
+  }
+  .cover .scene,
+  .cover[dir='ltr'] .scene {
+    position: relative;
+    width: 108.69%;
+    margin-inline: -4.345%;
+    height: clamp(315px, 88vw, 430px);
+    z-index: 0;
+    animation: none;
+  }
+  .cover .scene .photo {
+    mask-image: linear-gradient(#0009, #000 30%, #000 58%, transparent 100%);
+    object-position: 50% 43%;
+  }
+  .prop {
+    width: 66%;
+    height: 63%;
+    top: 23%;
+    inset-inline-end: 17%;
+  }
+  .scene > button {
+    top: auto;
+    bottom: 15%;
+    inset-inline-end: 5%;
+    width: 44px;
+    height: 44px;
+  }
+  .copy {
+    width: 100%;
+    margin-top: -40px;
+    text-align: center;
+  }
+  .copy nav {
+    justify-content: center;
+    font-size: 13px;
+  }
+  .label {
+    margin: 17px auto 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .label:after {
+    content: '';
+    width: 34px;
+    height: 2px;
+    background: var(--tone);
+  }
+  .detail .copy h1 {
+    font-size: clamp(33px, 8.5vw, 47px);
+  }
+  .detail .copy > p {
+    font-size: 15px;
+    margin: 11px auto 0;
+    line-height: 1.85;
+  }
+  .actions {
+    justify-content: center;
+    margin-top: 20px;
+    gap: 9px;
+  }
+  .detail .actions > :is(button, a) {
+    min-height: 47px;
+    font-size: 13px;
+    padding: 0 13px;
+    gap: 6px;
+  }
+  .shortcuts {
+    border-radius: 19px;
+    padding: 9px 0;
+  }
+  .detail .shortcuts a {
+    flex-direction: column;
+    gap: 6px;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  .facts {
+    padding-top: 18px;
+  }
+  .detail .facts > div > span {
+    padding: 1px;
+    font-size: 12px;
+  }
+  .detail .facts > div:has(> span) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0 auto;
+    width: fit-content;
+    column-gap: 20px;
+  }
+  .detail .facts > dl {
+    gap: 10px;
+    justify-content: space-around;
+  }
+  .detail .facts > dl dd {
+    font-size: 12px;
+  }
+  .detail .facts > dl dt {
+    font-size: 10px;
+  }
+  .detail .shortcuts a {
+    white-space: nowrap;
+  }
+  .faq {
+    display: block;
+    padding-block: 44px;
+  }
+  .detail .faq h2 {
+    margin-bottom: 20px;
+  }
+  .detail .story h2,
+  .related h2 {
+    font-size: clamp(26px, 6.6vw, 36px);
+  }
+  .detail .story > :is(div, main) > section:not(.faq) {
+    padding-block: 40px;
+  }
+  .related {
+    padding: 42px 0 100px;
+  }
+  .related > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .related a {
+    min-height: 165px;
+  }
+  .related span {
+    font-size: 21px;
+    padding: 60px 18px 17px;
+  }
+}
+
+.detail .story :is(:global(.escape-room-page), :global(.horror-cinema-page)) > section {
+  opacity: 1;
+  transform: none;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) p {
+  text-align: start;
+  line-height: 2;
+  font-size: 17px;
+}
+.story :global(.hero-chips) span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.story :global(.hero-stats) strong {
+  display: block;
+}
+.detail .story > div:has(> .cover) {
+  overflow: clip;
+}
+.detail .story :is(:global(.er-highlight), :global(.hc-highlight)) {
+  color: var(--tone);
+}
+.detail .story :is(:global(.er-section-title), :global(.hc-section-title)) {
+  margin-bottom: 26px;
+}
+.detail
+  .story
+  > main
+  > section:not(.faq)
+  :is(h2, h3)
+  :is(:global(.text-amber-300), :global(.text-purple-300), :global(.text-pink-400)) {
+  color: var(--tone);
+}
+@media (scripting: none) {
+  .story [style*='opacity:0'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scene > button {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .detail .story :is(:global(.escape-room-page), :global(.horror-cinema-page)) :global(.container) {
+    padding-inline: 19px;
+  }
+  .detail .hero .actions > a {
+    padding-inline: 10px;
+  }
+  .detail .story .cover .actions {
+    gap: 7px;
+  }
+}
+
+.slides {
+  display: flex;
+  width: min(89%, 1320px);
+  margin: 28px auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+}
+.slides article {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  border-radius: 22px;
+  background: #11182d;
+}
+.slides picture {
+  width: 44%;
+  flex: none;
+}
+.slides img {
+  width: 100%;
+  border-radius: 18px;
+}
+.slides a {
+  display: inline-block;
+  margin: 12px 0;
+  margin-inline-end: 18px;
+  color: var(--tone);
+}
+@media (max-width: 680px) {
+  .slides article {
+    flex-direction: column;
+  }
+  .slides picture {
+    width: 100%;
+  }
+}
+.cover[data-offscreen] .prop {
+  animation-play-state: paused;
+}
+.mobileSales {
+  display: none;
+}
+.detail .story :global(.highlight-keyword) {
+  color: var(--tone);
+  background: transparent;
+  padding: 0;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) {
+  white-space: normal;
+  text-align: start;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) p {
+  margin-block: 14px;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) h3 {
+  margin-top: 24px;
+  font-weight: 800;
+  font-size: 21px;
+}
+.detail .story :is(:global(.er-about-grid), :global(.hc-about-grid)) {
+  opacity: 1;
+  transform: none;
+}
+.detail .story :global(.hero-chips) {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .mobileSales:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    position: sticky;
+    bottom: 0;
+    z-index: 35;
+    padding: 12px 4% max(12px, env(safe-area-inset-bottom));
+    background: #070b1afa;
+    border-top: 1px solid var(--edge);
+  }
+  .mobileSales > :is(a, button) {
+    min-height: 47px;
+    flex: 1;
+    max-width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    gap: 8px;
+    padding: 0;
+    border-radius: 32px;
+  }
+  .mobileSales > button {
+    color: #090c19;
+    background: var(--tone);
+  }
+  .mobileSales > a {
+    border: 1px solid #65ecc277;
+    color: #9cf4d7;
+    background: #0a282d;
+  }
+  .detail .facts :global(.hero-stats) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding-block: 12px;
+  }
+  .detail .facts :global(.hstat) {
+    padding: 0;
+    border: 0;
+  }
+  .detail .facts :global(.hero-chips) {
+    gap: 5px;
+  }
+  .detail .facts :global(.hero-chips) span {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .detail .facts > div:not([class]) {
+    gap: 4px;
+  }
+  .detail .facts > div > div:has(> svg) {
+    padding: 10px;
+  }
+  .detail .facts > div > div > svg {
+    margin-bottom: 5px;
+  }
+  .detail .facts > div > div > svg + div {
+    font-size: 24px;
+  }
+}
+.detail .story :global(.text-slate-500) {
+  color: #a7b5cf;
+}

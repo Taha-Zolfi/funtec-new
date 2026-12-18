@@ -1,23 +1,10 @@
 "use client"
 
+import {ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-    ArrowUpLeft,
-    Check,
-    ChevronDown,
-    Headphones,
-    Hexagon,
-    Monitor,
-    Phone,
-    Ruler,
-    Shield,
-    Sparkles,
-    Trophy,
-    Users,
-    Zap,
-} from 'lucide-react'
+import { ArrowUpLeft, Check, Headphones, Hexagon, Monitor, Phone, Ruler, Shield, Sparkles, Trophy, Users, Zap } from 'lucide-react'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
 import { longParagraphs } from './FunTouchPage'
 
@@ -119,34 +106,42 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
     const isFa = locale === 'fa'
     const copy = isFa ? faCopy : enCopy
     const [showPhoneModal, setShowPhoneModal] = useState(false)
-    const [openFaq, setOpenFaq] = useState(0)
 
     return (
         <main className="ft-clean" dir={isFa ? 'rtl' : 'ltr'}>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: copy.title, image: '/ft1.webp' }) }} />
 
-            <section className="ft-clean-hero">
-                <div className="ft-clean-hero-image"><Image src="/ft1.webp" alt={copy.title} fill priority sizes="100vw" className="ft-clean-image" /></div>
-                <div className="ft-clean-hero-scrim" />
-                <div className="ft-clean-hero-inner">
-                    <div className="ft-clean-hero-copy">
-                        <div className="ft-clean-kicker"><span>01</span>{copy.kicker}</div>
-                        <h1>{copy.title}</h1>
-                        <p className="ft-clean-lead">{copy.intro}</p>
-                        <div className="ft-clean-actions">
-                            <button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-primary"><Phone size={17} />{copy.cta}</button>
-                            <Link href={`/${locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`} className="ft-clean-secondary">{copy.article}<ArrowUpLeft size={17} /></Link>
-                        </div>
-                        <div className="ft-clean-hero-facts">
-                            <div><strong>۰۶</strong><span>{copy.players}</span></div>
-                            <div><strong>۱۰۰٪</strong><span>{copy.structure}</span></div>
-                            <div><strong>۷۲</strong><span>{copy.warranty}</span></div>
-                        </div>
+            <ProductHero
+                locale={locale}
+                slug="فان-تاچ"
+                intro="introduction"
+                features="highlights"
+                title={<> {copy.title} </>}
+                secondary={
+                  <Link href={`/${locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`}>
+                    {copy.article}
+                    <ArrowUpLeft size={17} />
+                  </Link>
+                }
+                lead={<>{copy.intro}</>}
+                facts={
+                  <div className="ft-clean-hero-facts">
+                    <div>
+                      <strong>۰۶</strong>
+                      <span>{copy.players}</span>
                     </div>
-                </div>
-            </section>
+                    <div>
+                      <strong>۱۰۰٪</strong>
+                      <span>{copy.structure}</span>
+                    </div>
+                    <div>
+                      <strong>۷۲</strong>
+                      <span>{copy.warranty}</span>
+                    </div>
+                  </div>
+                }
+              />
 
-            <section className="ft-clean-specs">
+            <section className="ft-clean-specs" id="introduction">
                 <div className="ft-clean-section-inner">
                     <div className="ft-clean-section-label">{copy.specsLabel}</div>
                     <h2>{copy.specsTitle}</h2>
@@ -159,7 +154,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 </div>
             </section>
 
-            <section className="ft-clean-section">
+            <section className="ft-clean-section" id="highlights">
                 <div className="ft-clean-section-inner">
                     <div className="ft-clean-heading"><div><div className="ft-clean-section-label">{copy.featuresKicker}</div><h2>{copy.featuresTitle}</h2></div><p>{copy.featuresIntro}</p></div>
                     <div className="ft-clean-feature-grid">
@@ -200,9 +195,11 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 </div>
             </section>
 
-            <section className="ft-clean-faq">
-                <div className="ft-clean-section-inner"><div className="ft-clean-section-label">04 / SUPPORT</div><h2>{copy.faqTitle}</h2><p className="ft-clean-faq-intro">{copy.faqIntro}</p><div className="ft-clean-faq-list">{faqs.map((faq, index) => <div className={`ft-clean-faq-item ${openFaq === index ? 'is-open' : ''}`} key={faq.faQ}><button type="button" onClick={() => setOpenFaq(openFaq === index ? -1 : index)}><span>{isFa ? faq.faQ : faq.enQ}</span><ChevronDown size={18} /></button>{openFaq === index && <p>{isFa ? faq.faA : faq.enA}</p>}</div>)}</div></div>
-            </section>
+            <ProductFAQ
+                items={faqs.map((f) => (isFa ? { q: f.faQ, a: f.faA } : { q: f.enQ, a: f.enA }))}
+                title={copy.faqTitle}
+                intro={copy.faqIntro}
+              />
 
             <section className="ft-clean-cta"><div className="ft-clean-cta-inner"><div><div className="ft-clean-section-label">05 / LET'S PLAN</div><h2>{copy.ctaTitle}</h2><p>{copy.ctaText}</p><button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-primary"><Phone size={17} />{copy.ctaButton}</button></div><div className="ft-clean-cta-media"><Image src="/ft3.webp" alt={copy.ctaTitle} fill sizes="(min-width: 1024px) 42vw, 100vw" className="ft-clean-image" /></div></div></section>
 

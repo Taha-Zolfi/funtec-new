@@ -1,17 +1,13 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useInView, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import './ExcavatorPage.css';
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
-import {
-    Wrench, ShieldCheck, ZapOff, Layers, Construction,
-    Award, ChevronDown, CheckCircle, XCircle,
-    AlertTriangle, Star, ArrowLeft, Wind,
-    Battery, Settings, HeartHandshake, Plus, Cpu, Globe, Sparkles,
-} from 'lucide-react';
+import { Wrench, ShieldCheck, ZapOff, Layers, Construction, Award, CheckCircle, XCircle, AlertTriangle, Star, ArrowLeft, Wind, Battery, Settings, HeartHandshake, Cpu, Globe, Sparkles } from 'lucide-react'
 
 /* ─── Animation Variants ─── */
 const fadeUp = {
@@ -157,40 +153,10 @@ const Counter = ({ end, suffix = '', duration = 2000 }) => {
     return <span ref={ref}>{count.toLocaleString('fa-IR')}{suffix}</span>;
 };
 
-const FaqItem = ({ q, a }) => {
-    const [open, setOpen] = useState(false);
-    const toggle = useCallback(() => setOpen(o => !o), []);
-    return (
-        <motion.div className={`faq-item ${open ? 'open' : ''}`} layout>
-            <button className="faq-q" onClick={toggle} aria-expanded={open}>
-                <span>{q}</span>
-                <motion.span className="faq-icon" animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }}>
-                    <Plus size={18} />
-                </motion.span>
-            </button>
-            <AnimatePresence initial={false}>
-                {open && (
-                    <motion.div className="faq-a"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                        <p>{a}</p>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.div>
-    );
-};
-
 /* ═══════════════════════════
    MAIN COMPONENT
 ═══════════════════════════ */
 const ExcavatorPage = ({ locale = 'fa' }) => {
-    const heroRef = useRef(null);
-    const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-    const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-    const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
 
     const [isMounted, setIsMounted] = useState(false);
     useEffect(() => {
@@ -202,7 +168,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
     const closeModal = useCallback(() => setShowPhoneModal(false), []);
 
     return (
-        <div className="ex-page" dir="rtl">
+        <div role="main" className="ex-page" dir="rtl">
 
             {/* Phone Modal */}
             <AnimatePresence>
@@ -218,85 +184,50 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════════════════════
                 HERO
             ══════════════════════════════════════ */}
-            <section className="hero" ref={heroRef}>
-                <motion.div className="hero-bg-wrap" style={{ scale: imgScale }}>
-                    <Image
-                        src="/bil1.webp"
-                        alt="بیل مکانیکی شنی جرثقیل دستی کودکان فان‌تک"
-                        fill priority
-                        sizes="100vw"
-                        style={{ objectFit: 'cover', objectPosition: 'center' }}
-                    />
-                </motion.div>
-                <div className="hero-overlay" />
-                <div className="hero-hazard-top" />
-
-                <motion.div className="ex-container" style={{ opacity: heroOpacity, position: 'relative', zIndex: 2 }}>
-                    <div className="hero-content">
-
-                        <motion.div className="hero-badge"
-                            initial={{ opacity: 0, y: -14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}>
-                            <Construction size={13} />
-                            <span>تجهیزات شهربازی · فان‌تک</span>
-                        </motion.div>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-                            <span className="h1-main">بیل مکانیکی شنی</span>
-                            <span className="h1-sub">جرثقیل دستی کودکان</span>
-                        </motion.h1>
-
-                        <motion.p className="hero-desc"
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.65, delay: 0.5 }}>
-                            تنها جرثقیل دستی کودکان در ایران بدون نیاز به برق و پنوماتیک.
-                            ساختار تمام فلزی با گارانتی ۵ ساله بدنه و صفر هزینه تعمیرات الکترونیکی.
-                        </motion.p>
-
-                        <motion.div className="hero-chips"
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.63 }}>
-                            <span><ZapOff size={13} />بدون برق و پنوماتیک</span>
-                            <span><ShieldCheck size={13} />ایمنی EN 1176</span>
-                            <span><Wrench size={13} />نگهداری نزدیک به صفر</span>
-                        </motion.div>
-
-                        <motion.div className="hero-cta"
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.76 }}>
-                            <button className="btn-primary" onClick={openModal}>
-                                دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
-                            </button>
-                            <Link href={`/${locale}/catalogue`} className="btn-ghost">مشاهده کاتالوگ</Link>
-                        </motion.div>
-
-                        <motion.div className="hero-stats"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.6, delay: 0.92 }}>
-                            {HERO_STATS.map((s, i) => (
-                                <div className="hstat" key={i}>
-                                    <strong>{s.val}</strong>
-                                    <span>{s.label}</span>
-                                </div>
-                            ))}
-                        </motion.div>
+            <ProductHero
+                locale={locale}
+                slug="بیل-مکانیکی"
+                intro="intro"
+                features="features"
+                title={
+                  <>
+                    {' '}
+                    <strong>بیل مکانیکی شنی</strong> <strong>جرثقیل دستی کودکان</strong>{' '}
+                  </>
+                }
+                lead={
+                  <>
+                    تنها جرثقیل دستی کودکان در ایران بدون نیاز به برق و پنوماتیک. ساختار تمام فلزی با گارانتی ۵ ساله بدنه
+                    و صفر هزینه تعمیرات الکترونیکی.
+                  </>
+                }
+                facts={
+                  <div>
+                    <div className="hero-chips">
+                      <span>
+                        <ZapOff size={13} />
+                        بدون برق و پنوماتیک
+                      </span>
+                      <span>
+                        <ShieldCheck size={13} />
+                        ایمنی EN 1176
+                      </span>
+                      <span>
+                        <Wrench size={13} />
+                        نگهداری نزدیک به صفر
+                      </span>
                     </div>
-                </motion.div>
-
-                <motion.div className="scroll-hint"
-                    animate={{ y: [0, 8, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.8 }}>
-                    <ChevronDown size={26} />
-                </motion.div>
-            </section>
+                    <div className="hero-stats">
+                      {HERO_STATS.map((s, i) => (
+                        <div className="hstat" key={i}>
+                          <strong>{s.val}</strong>
+                          <span>{s.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                }
+              />
 
             {/* ══════════════════════
                 STATS BAND
@@ -531,18 +462,11 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 FAQ
             ══════════════════════ */}
-            <Section className="faq-section" id="faq">
-                <div className="ex-container">
-                    <motion.div className="section-head" variants={fadeUp}>
-                        <span className="badge">سؤالات متداول</span>
-                        <h2>سؤال دارید؟<br /><em>جواب داریم.</em></h2>
-                        <p>پاسخ به رایج‌ترین سؤالات مدیران شهربازی درباره خرید جرثقیل دستی کودکان</p>
-                    </motion.div>
-                    <motion.div className="faq-list" variants={stagger}>
-                        {FAQS.map((item, i) => <FaqItem key={i} q={item.q} a={item.a} />)}
-                    </motion.div>
-                </div>
-            </Section>
+            <ProductFAQ
+                intro="پاسخ به رایج‌ترین سؤالات مدیران شهربازی درباره خرید جرثقیل دستی کودکان"
+                items={FAQS}
+                title="سؤال دارید؟ جواب داریم."
+              />
 
             {/* ══════════════════════
                 CTA

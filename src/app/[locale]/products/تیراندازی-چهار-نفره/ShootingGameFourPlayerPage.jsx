@@ -1,13 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from 'react'
+import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-    Phone, X, Shield, Zap, Users, Award, Check, Star, ArrowRight,
-    Target, Clock, Wrench, Headphones, CheckCircle, Package, Monitor, Sparkles,
-    Gamepad2, Crosshair, Layers, Ruler, Trophy, MapPin
-} from 'lucide-react'
+import { Phone, Shield, Zap, Users, Award, Check, Star, Target, Clock, Wrench, CheckCircle, Package, Monitor, Sparkles, Gamepad2, Crosshair, Layers, Ruler, Trophy, MapPin } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
@@ -15,55 +12,6 @@ import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
 // ============================================================================
 // SEO SCHEMA DATA
 // ============================================================================
-const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "گیم تیراندازی چهارنفره فان‌تک",
-    "alternateName": "Four Player Shooting Game FunTec",
-    "description": "گیم تیراندازی چهارنفره فان‌تک، دستگاه تیراندازی گروهی با سیستم لگد پنوماتیک، دو مانیتور نمایش امتیاز و بدنه تمام فلز، مخصوص شهربازی‌های سرپوشیده و مراکز گیمینگ.",
-    "image": [
-        "https://funtec.ir/ta1.webp",
-        "https://funtec.ir/ta2.webp",
-        "https://funtec.ir/ta3.webp"
-    ],
-    "brand": { "@type": "Brand", "name": "فان‌تک" },
-    "manufacturer": { "@type": "Organization", "name": "فان‌تک", "url": "https://funtec.ir" },
-    "category": "تجهیزات شهربازی",
-    "offers": {
-        "@type": "Offer",
-        "availability": "https://schema.org/InStock",
-        "priceCurrency": "IRR",
-        "seller": { "@type": "Organization", "name": "فان‌تک" }
-    },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "84" }
-}
-
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "گیم تیراندازی چهارنفره برای چه سنینی مناسب است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "این دستگاه برای نوجوانان و بزرگسالان از سن ۱۰ سال به بالا طراحی شده و شدت لگد پنوماتیک برای هر رده سنی از طریق پنل کنترل مرکزی قابل تنظیم است." }
-        },
-        {
-            "@type": "Question",
-            "name": "تفاوت مدل ۲۲+۲۳ با مدل ۴۵ هدف چیست؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "مدل استاندارد شامل ۲۲ هدف پنوماتیک متحرک و ۲۳ هدف ثابت است و مدل حرفه‌ای دارای ۴۵ هدف تمام پنوماتیک برای تجربه‌ای پرچالش‌تر است." }
-        },
-        {
-            "@type": "Question",
-            "name": "فضای مورد نیاز برای نصب دستگاه چقدر است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "حداقل فضای مورد نیاز ۳ در ۳ متر با ارتفاع ۳ متر است." }
-        },
-        {
-            "@type": "Question",
-            "name": "گارانتی و خدمات پس از فروش دستگاه چگونه است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "این دستگاه با ۱۲ ماه گارانتی و ۶۰ ماه خدمات پس از فروش فان‌تک عرضه می‌شود." }
-        }
-    ]
-}
 
 // ============================================================================
 // ANIMATED SECTION WRAPPER
@@ -420,7 +368,6 @@ const getContent = (locale) => ({
 const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
     const { t: tProducts } = useTranslation('products')
     const [showPhoneModal, setShowPhoneModal] = useState(false)
-    const [mounted, setMounted] = useState(false)
 
     const texts = getContent(locale)
     const isRTL = locale === 'fa' || locale === 'ar'
@@ -442,94 +389,51 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
         }
     ]
 
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    if (!mounted) return null
-
     return (
         <>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
             <main className={`shooting-page min-h-screen text-white ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
 
                 {/* ==================== HERO ==================== */}
-                <section className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
-                    <div className="shooting-hero-bg absolute inset-0 pointer-events-none" />
-
-                    <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            className="inline-flex items-center gap-2 px-5 py-2.5 mb-8 bg-sky-500/10 border border-sky-500/30 rounded-full backdrop-blur-sm"
-                        >
-                            <motion.span
-                                animate={{ rotate: [0, 15, -15, 0] }}
-                                transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 1 }}
-                            >
-                                <Target className="w-4 h-4 text-sky-300" />
-                            </motion.span>
-                            <span className="text-sm font-semibold text-sky-300">{texts.heroBadgeText}</span>
-                        </motion.div>
-
-                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
-                            <span className="text-white">{texts.heroTitle}</span>
-                            <br />
-                            <span className="bg-gradient-to-l from-sky-400 via-blue-500 to-cyan-500 bg-clip-text text-transparent">
-                                {texts.heroTitleHighlight}
-                            </span>
-                        </h1>
-
-                        <p className="text-xl sm:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
-                            {texts.heroSubtitle}
-                        </p>
-                        <p className="text-lg text-sky-400/90 mb-12 animate-fadeInUp" style={{ animationDelay: '0.3s' }}>
-                            {texts.heroDescription}
-                        </p>
-
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
-                            <Link
-                                href={`/${locale}/catalogue`}
-                                className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-l from-sky-500 to-blue-600 text-white font-bold text-lg rounded-full shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all duration-300 hover:-translate-y-1"
-                            >
-                                <span>{texts.ctaCatalog}</span>
-                                <ArrowRight className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                            </Link>
-                            <button
-                                onClick={() => setShowPhoneModal(true)}
-                                className="flex items-center gap-3 px-8 py-4 bg-white/5 backdrop-blur-md border border-white/20 text-white font-bold text-lg rounded-full hover:bg-white/10 hover:border-sky-500/40 transition-all duration-300"
-                            >
-                                <Phone className="w-5 h-5" />
-                                <span>{texts.ctaConsult}</span>
-                            </button>
-                        </div>
-
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.5s' }}>
-                            {texts.stats.map((stat, index) => (
-                                <motion.div
-                                    key={index}
-                                    whileHover={{ y: -4 }}
-                                    className="group relative p-6 bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl hover:border-sky-500/40 transition-all duration-300"
-                                >
-                                    <motion.div
-                                        animate={{ scale: [1, 1.15, 1] }}
-                                        transition={{ duration: 2, repeat: Infinity, delay: index * 0.3 }}
-                                    >
-                                        <stat.icon className="w-6 h-6 text-sky-400 mx-auto mb-3" />
-                                    </motion.div>
-                                    <div className="text-3xl font-black text-white mb-1">{stat.number}</div>
-                                    <div className="text-sm text-gray-400">{stat.label}</div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ProductHero
+                    locale={locale}
+                    slug="تیراندازی-چهار-نفره"
+                    intro="introduction"
+                    features="highlights"
+                    title={
+                      <>
+                        {' '}
+                        <strong>{texts.heroTitle}</strong> <strong> {texts.heroTitleHighlight} </strong>{' '}
+                      </>
+                    }
+                    lead={
+                      <>
+                        {texts.heroSubtitle} {texts.heroDescription}
+                      </>
+                    }
+                    facts={
+                      <div
+                        className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto animate-fadeInUp"
+                        style={{ animationDelay: '0.5s' }}
+                      >
+                        {texts.stats.map((stat, index) => (
+                          <div
+                            key={index}
+                            className="group relative p-6 bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl hover:border-sky-500/40 transition-all duration-300"
+                          >
+                            <div>
+                              <stat.icon className="w-6 h-6 text-sky-400 mx-auto mb-3" />
+                            </div>
+                            <div className="text-3xl font-black text-white mb-1">{stat.number}</div>
+                            <div className="text-sm text-gray-400">{stat.label}</div>
+                          </div>
+                        ))}
+                      </div>
+                    }
+                  />
 
                 {/* ==================== ABOUT ==================== */}
-                <section className="shooting-about py-24 md:py-32">
+                <section className="shooting-about py-24 md:py-32" id="introduction">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                             <AnimatedSection>
@@ -620,7 +524,6 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
 
                 {/* ==================== PRODUCT GALLERY ==================== */}
                 <section className="py-20 md:py-28 bg-[#050505] relative overflow-hidden">
-                  
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <AnimatedSection className="text-center mb-14">
@@ -685,7 +588,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== SIZE VARIANTS ==================== */}
-                <section className="shooting-features py-24 md:py-32 relative overflow-hidden">
+                <section className="shooting-features py-24 md:py-32 relative overflow-hidden" id="highlights">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.sizeVariantsTitle}</h2>
@@ -935,49 +838,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== FAQ ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#06111a] to-black relative overflow-hidden" itemScope itemType="https://schema.org/FAQPage">
-                    <div className="max-w-6xl mx-auto px-6 relative z-10">
-                        <AnimatedSection className="text-center mb-16">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-sky-500/10 border border-sky-500/20 rounded-full">
-                                <Headphones className="w-4 h-4 text-sky-400" />
-                                <span className="text-sm font-medium text-sky-400">{locale === 'fa' ? 'پشتیبانی خرید' : 'Buying Support'}</span>
-                            </div>
-                            <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.faqTitle}</h2>
-                            <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed">{texts.faqSubtitle}</p>
-                        </AnimatedSection>
-
-                        <div className="grid md:grid-cols-2 gap-5">
-                            {texts.faqs.map((faq, index) => (
-                                <AnimatedSection key={index} delay={index * 50}>
-                                    <div
-                                        className="group h-full p-6 bg-white/[0.035] border border-white/10 rounded-3xl hover:border-sky-500/35 hover:bg-white/[0.055] transition-all duration-300"
-                                        itemScope
-                                        itemProp="mainEntity"
-                                        itemType="https://schema.org/Question"
-                                    >
-                                        <div className="flex items-start gap-4 mb-4">
-                                            <div className="flex-shrink-0 w-10 h-10 rounded-2xl bg-sky-500/15 border border-sky-400/20 flex items-center justify-center">
-                                                <CheckCircle className="w-5 h-5 text-sky-300" />
-                                            </div>
-                                            <h3 className="text-lg font-bold text-white leading-8 group-hover:text-sky-200 transition-colors" itemProp="name">
-                                                {faq.q}
-                                            </h3>
-                                        </div>
-                                        <div
-                                            itemScope
-                                            itemProp="acceptedAnswer"
-                                            itemType="https://schema.org/Answer"
-                                        >
-                                            <div className="text-gray-400 leading-8 pr-14" itemProp="text">
-                                                {faq.a}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </AnimatedSection>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ProductFAQ items={texts.faqs} title={texts.faqTitle} intro={texts.faqSubtitle} />
 
                 {/* ==================== FINAL CTA ==================== */}
                 <section className="py-24">

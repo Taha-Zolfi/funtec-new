@@ -1,21 +1,13 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import {
-  Phone, X, CheckCircle, ChevronDown, ChevronLeft, ArrowDown, Shield, TrendingUp,
-  Timer, Users, Cpu, Radio, Monitor, Crosshair, Volume2, Wifi, Vibrate, Factory,
-  Wrench, BadgeCheck, BarChart3, Banknote, Sparkles, Package, Crown, Calculator,
-  MessageCircle, Trophy, MapPin, FileText, Truck, GraduationCap, CreditCard,
-  Zap, Target, Award, Heart, Star, Quote, Building2, Gamepad2, Eye, Battery,
-  Fingerprint, HeartHandshake, CircleDollarSign, Rocket, Gift, Clock, ThumbsUp,
-  AlertCircle, HelpCircle, Percent, PiggyBank, Layers, Lock, Play, Settings
-} from 'lucide-react';
+import { Phone, CheckCircle, ChevronLeft, Shield, TrendingUp, Timer, Users, Cpu, Radio, Monitor, Crosshair, Volume2, Wifi, Vibrate, Factory, Wrench, BadgeCheck, BarChart3, Banknote, Sparkles, Package, Crown, MessageCircle, Trophy, MapPin, FileText, Truck, GraduationCap, CreditCard, Target, Star, Quote, Building2, Gamepad2, Battery, Fingerprint, HeartHandshake, Rocket, Clock, PiggyBank, Settings } from 'lucide-react'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
-import HeroSlider from '../../home2/HeroSlider';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANIMATED COUNTER
@@ -45,28 +37,17 @@ const AnimatedCounter = ({ end, suffix = '', duration = 1400 }) => {
   );
 };
 
-
-
 /* ═══════════════════════════════════════════════════════════════════════════
    MAIN COMPONENT
 ═══════════════════════════════════════════════════════════════════════════ */
 const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
   const { t: tProducts } = useTranslation('products');
   const [showPhoneModal, setShowPhoneModal] = useState(false);
-  const [openFaq, setOpenFaq] = useState(null);
-  const [showMobileCTA, setShowMobileCTA] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    const onScroll = () => setShowMobileCTA(window.scrollY > 650);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const contactNumbers = [
@@ -257,216 +238,48 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
      SCHEMA MARKUP (SEO)
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'تجهیزات لیزرتگ حرفه‌ای فان‌تک',
-    description: 'خرید تجهیزات لیزرتگ ایرانی با گارانتی ۱۲ ماهه، نرم‌افزار فارسی و پشتیبانی مادام‌العمر. راه‌اندازی باشگاه لیزرتگ با بازگشت سرمایه زیر ۱۰ ماه.',
-    image: ['/seo-lasertag.webp', '/seo-factory.webp', '/seo-character.webp'],
-    brand: { '@type': 'Brand', name: 'فان‌تک' },
-    manufacturer: { '@type': 'Organization', name: 'گروه صنعتی فان‌تک' },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: '800000000',
-      highPrice: '2500000000',
-      priceCurrency: 'IRR',
-      availability: 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: 'فان‌تک' }
-    },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.9', reviewCount: '347', bestRating: '5' }
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
-
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'فان‌تک - تولیدکننده تجهیزات لیزرتگ',
-    description: 'بزرگترین تولیدکننده تجهیزات لیزرتگ در ایران. فروش، نصب و پشتیبانی سیستم‌های لیزرتگ حرفه‌ای.',
-    image: '/seo-factory.webp',
-    telephone: '+989194609590',
-    url: 'https://funtech.ir',
-    address: { '@type': 'PostalAddress', addressCountry: 'IR', addressLocality: 'تهران' },
-    priceRange: '$$$$',
-    openingHours: 'Sa-Th 09:00-21:00'
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtech.ir/${locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtech.ir/${locale}/products` },
-      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'لیزرتگ' : 'Laser Tag', item: `https://funtech.ir/${locale}/products/لیزر-تگ` }
-    ]
-  };
-
   return (
     <>
       {/* Schema Markup */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <main dir="rtl" className="min-h-screen bg-slate-950 text-white">
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 1: HERO
         ═══════════════════════════════════════════════════════════════════ */}
-        {slides && slides.length > 0 ? (
-          <HeroSlider slides={slides} locale={locale} />
-        ) : (
-          <header ref={heroRef} className="relative min-h-[100svh] overflow-hidden">
-            <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-              <Image
-                src="/seo-lasertag.webp"
-                alt="خرید تجهیزات لیزرتگ و راه‌اندازی باشگاه در تهران و سراسر ایران - لیست قیمت ۱۴۰۵"
-                fill
-                priority
-                sizes="100vw"
-                className="object-cover opacity-60"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/30 to-slate-950" />
-              <div className="absolute inset-0 bg-[radial-gradient(1200px_circle_at_70%_20%,rgba(245,158,11,0.2),transparent_55%)]" />
-              <div className="absolute inset-0 bg-[radial-gradient(800px_circle_at_20%_80%,rgba(34,211,238,0.1),transparent_55%)]" />
-            </motion.div>
-
-            <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-16">
-              <div className="grid items-center gap-10 lg:grid-cols-12">
-
-                {/* Hero Content */}
-                <motion.div
-                  initial={{ opacity: 1, y: 0 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5 }}
-                  className="lg:col-span-7"
-                >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-4 py-2">
-                    <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-                    <span className="text-xs font-bold text-amber-300 tracking-wide">
-                      LASER TAG SYSTEM • ۱۴۰۵
-                    </span>
-                  </div>
-
-                  <h1 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
-                    خرید تجهیزات لیزرتگ
-                    <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-amber-300 via-yellow-400 to-orange-500 animate-gradient-x">
-                      برای راه‌اندازی کسب‌وکار پرسود
-                    </span>
-                  </h1>
-
-                  <p className="mt-6 text-lg leading-relaxed text-slate-300 max-w-2xl">
-                    <strong className="text-white">فان‌تک</strong> بزرگترین تولیدکننده و فروشنده <strong className="text-white">تجهیزات لیزرتگ</strong> در ایران.
-                    خرید مدرن‌ترین <strong className="text-amber-300">دستگاه لیزرتگ</strong> و سیستم <strong className="text-amber-300">بازی لیزری شهربازی</strong> با گارانتی ۱۲ ماهه،
-                    نرم‌افزار فارسی و پشتیبانی مادام‌العمر. ما در تمام مراحل موفقیت در کنار شما هستیم.
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <button
-                      onClick={() => setShowPhoneModal(true)}
-                      className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-l from-amber-500 to-orange-500 px-6 py-4 font-black text-black shadow-lg shadow-amber-500/25 hover:brightness-110 transition"
+        <ProductHero slides={slides}
+              locale={locale}
+              slug="لیزر-تگ"
+              intro="intro"
+              features="highlights"
+              title={
+                <>
+                  {' '}
+                  خرید تجهیزات لیزرتگ <br /> <strong> برای راه‌اندازی کسب‌وکار پرسود </strong>{' '}
+                </>
+              }
+              lead={
+                <>
+                  <strong>فان‌تک</strong> بزرگترین تولیدکننده و فروشنده <strong>تجهیزات لیزرتگ</strong> در ایران. خرید
+                  مدرن‌ترین <strong>دستگاه لیزرتگ</strong> و سیستم <strong>بازی لیزری شهربازی</strong> با گارانتی ۱۲
+                  ماهه، نرم‌افزار فارسی و پشتیبانی مادام‌العمر. ما در تمام مراحل موفقیت در کنار شما هستیم.
+                </>
+              }
+              facts={
+                <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-400">
+                  {['گارانتی ۱۲ ماهه', 'پشتیبانی ۱۰ ساله', 'تعمیر زیر ۲۴ ساعت', 'ارسال رایگان'].map((badge) => (
+                    <span
+                      key={badge}
+                      className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"
                     >
-                      <Phone className="h-5 w-5" />
-                      تماس با واحد فروش
-                      <ChevronLeft className="h-5 w-5" />
-                    </button>
+                      <CheckCircle className="h-3 w-3 text-emerald-400" />
+                      {badge}
+                    </span>
+                  ))}
+                </div>
+              }
+            />
 
-                    <Link
-                      href={`/${locale}/catalogue`}
-                      className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 font-bold hover:bg-white/10 transition"
-                    >
-                      <Package className="h-5 w-5" />
-                      مشاهده کاتالوگ
-                    </Link>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-400">
-                    {['گارانتی ۱۲ ماهه', 'پشتیبانی ۱۰ ساله', 'تعمیر زیر ۲۴ ساعت', 'ارسال رایگان'].map((badge) => (
-                      <span key={badge} className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-                        <CheckCircle className="h-3 w-3 text-emerald-400" />
-                        {badge}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-
-                {/* Hero Dashboard */}
-                <motion.aside
-                  initial={{ opacity: 1, y: 0 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.1 }}
-                  className="lg:col-span-5"
-                >
-                  <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-[1px]">
-                    <div className="rounded-3xl bg-slate-950/70 backdrop-blur-xl p-6">
-                      <div className="flex items-start justify-between gap-4">
-                        <div>
-                          <div className="text-sm text-slate-400">نمای کلی سرمایه‌گذاری</div>
-                          <div className="mt-1 text-xl font-black">پکیج ۱۴ نفره (پیشنهادی)</div>
-                        </div>
-                        <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-3">
-                          <BarChart3 className="h-6 w-6 text-amber-400" />
-                        </div>
-                      </div>
-
-                      <div className="mt-6 grid grid-cols-3 gap-3">
-                        {[
-                          { icon: Trophy, v: 500, s: '+', t: 'پروژه موفق' },
-                          { icon: Shield, v: 12, s: '', t: 'ماه گارانتی' },
-                          { icon: TrendingUp, v: 85, s: '%', t: 'حاشیه سود' },
-                        ].map((it, idx) => (
-                          <div key={idx} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
-                            <it.icon className="mx-auto h-5 w-5 text-amber-400 mb-2" />
-                            <div className="text-2xl font-black text-white">
-                              <AnimatedCounter end={it.v} suffix={it.s} />
-                            </div>
-                            <div className="text-[11px] text-slate-400">{it.t}</div>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
-                        <div className="flex items-center justify-between text-sm">
-                          <span className="text-slate-400">درآمد ماهانه تخمینی</span>
-                          <span className="font-bold text-amber-300">۱۵۰ تا ۲۵۰ میلیون</span>
-                        </div>
-                        <div className="mt-4 flex h-14 items-end gap-1">
-                          {[35, 48, 40, 60, 52, 72, 58, 80, 68, 90, 75, 95].map((h, i) => (
-                            <div
-                              key={i}
-                              className="flex-1 rounded-sm bg-gradient-to-t from-amber-500/60 to-orange-500/30"
-                              style={{ height: `${h}%` }}
-                            />
-                          ))}
-                        </div>
-                        <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
-                          <span>* با ۵۰٪ ظرفیت و ۴ ساعت مفید</span>
-                          <span className="text-emerald-400 font-medium">ROI: ۷-۹ ماه</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.aside>
-              </div>
-
-              <div className="mt-10 flex justify-center">
-                <a href="#intro" className="inline-flex flex-col items-center gap-2 text-slate-400 hover:text-amber-300 transition">
-                  <span className="text-xs">بیشتر بخوانید</span>
-                  <ArrowDown className="h-5 w-5 animate-bounce" />
-                </a>
-              </div>
-            </div>
-          </header>
-        )}
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 2: INTRODUCTION (SEO-RICH)
@@ -641,6 +454,62 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
             </div>
           </div>
         </section>
+<details className="product-insights"><summary>اطلاعات سرمایه‌گذاری و راه‌اندازی لیزر تگ</summary><motion.aside
+                  initial={{ opacity: 1, y: 0 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="lg:col-span-5"
+                >
+                  <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-[1px]">
+                    <div className="rounded-3xl bg-slate-950/70 backdrop-blur-xl p-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <div className="text-sm text-slate-400">نمای کلی سرمایه‌گذاری</div>
+                          <div className="mt-1 text-xl font-black">پکیج ۱۴ نفره (پیشنهادی)</div>
+                        </div>
+                        <div className="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-3">
+                          <BarChart3 className="h-6 w-6 text-amber-400" />
+                        </div>
+                      </div>
+
+                      <div className="mt-6 grid grid-cols-3 gap-3">
+                        {[
+                          { icon: Trophy, v: 500, s: '+', t: 'پروژه موفق' },
+                          { icon: Shield, v: 12, s: '', t: 'ماه گارانتی' },
+                          { icon: TrendingUp, v: 85, s: '%', t: 'حاشیه سود' },
+                        ].map((it, idx) => (
+                          <div key={idx} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
+                            <it.icon className="mx-auto h-5 w-5 text-amber-400 mb-2" />
+                            <div className="text-2xl font-black text-white">
+                              <AnimatedCounter end={it.v} suffix={it.s} />
+                            </div>
+                            <div className="text-[11px] text-slate-400">{it.t}</div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
+                        <div className="flex items-center justify-between text-sm">
+                          <span className="text-slate-400">درآمد ماهانه تخمینی</span>
+                          <span className="font-bold text-amber-300">۱۵۰ تا ۲۵۰ میلیون</span>
+                        </div>
+                        <div className="mt-4 flex h-14 items-end gap-1">
+                          {[35, 48, 40, 60, 52, 72, 58, 80, 68, 90, 75, 95].map((h, i) => (
+                            <div
+                              key={i}
+                              className="flex-1 rounded-sm bg-gradient-to-t from-amber-500/60 to-orange-500/30"
+                              style={{ height: `${h}%` }}
+                            />
+                          ))}
+                        </div>
+                        <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
+                          <span>* با ۵۰٪ ظرفیت و ۴ ساعت مفید</span>
+                          <span className="text-emerald-400 font-medium">ROI: ۷-۹ ماه</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </motion.aside></details>
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 3: TARGET AUDIENCES
@@ -730,7 +599,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 5: TECH FEATURES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section className="py-24" id="highlights">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -1010,48 +879,11 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 10: FAQ
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-gradient-to-b from-slate-950 to-black">
-          <div className="mx-auto max-w-4xl px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
-                سوالات متداول <span className="text-amber-300">خرید تجهیزات لیزرتگ</span>
-              </h2>
-              <p className="text-slate-400 mt-3">پاسخ به پرتکرارترین سوالات خریداران</p>
-            </div>
-
-            <div className="space-y-3">
-              {faqs.map((faq, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.03 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden"
-                >
-                  <button
-                    className="w-full flex items-center justify-between p-5 text-right"
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  >
-                    <h3 className="font-bold text-slate-200 pl-4 text-sm sm:text-base">{faq.q}</h3>
-                    <ChevronDown className={`h-5 w-5 text-amber-300 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
-                  </button>
-                  <AnimatePresence>
-                    {openFaq === i && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <p className="px-5 pb-5 text-slate-400 leading-relaxed text-sm">{faq.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProductFAQ
+            items={faqs}
+            title="سوالات متداول خرید تجهیزات لیزرتگ"
+            intro="پاسخ به پرتکرارترین سوالات خریداران"
+          />
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 11: FINAL CTA
@@ -1116,39 +948,6 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
             </motion.div>
           </div>
         </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════
-            STICKY MOBILE CTA
-        ═══════════════════════════════════════════════════════════════════ */}
-        <AnimatePresence>
-          {showMobileCTA && (
-            <motion.div
-              initial={{ y: 100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 100, opacity: 0 }}
-              className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-slate-950/95 backdrop-blur-xl p-4 lg:hidden"
-            >
-              <div className="mx-auto flex max-w-lg gap-3">
-                <button
-                  onClick={() => setShowPhoneModal(true)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 py-3.5 font-black text-black"
-                >
-                  <Phone className="h-5 w-5" />
-                  تماس
-                </button>
-                <a
-                  href="https://wa.me/989194609590"
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3.5 font-black"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  واتس‌اپ
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="h-20 lg:hidden" />
       </main>
 
       {/* Phone Modal */}

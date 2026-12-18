@@ -1,11 +1,12 @@
 "use client"
 
+import {ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState, useMemo, lazy, Suspense, memo } from 'react'
-import dynamic from 'next/dynamic'
-import { Phone, X, Play, CheckCircle, Package } from 'lucide-react'
+import { useEffect, useRef, useState, lazy } from 'react'
+
+import { Phone, Play, CheckCircle, Package } from 'lucide-react'
 import './HorrorCinemaPage.css'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
 
@@ -48,8 +49,6 @@ const highlightText = (text) => {
 
   return highlightedText;
 }
-
-
 
 const HorrorCinemaPage = ({ locale = 'fa' }) => {
   const { t } = useTranslation('home')
@@ -477,67 +476,24 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
   return (
     <>
       {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "name": texts.heroTitle,
-            "description": texts.aboutText,
-            "image": ["/horrorcinema.webp"],
-            "brand": {
-              "@type": "Brand",
-              "name": "فان‌تک | FunTec"
-            },
-            "offers": {
-              "@type": "Offer",
-              "availability": "https://schema.org/InStock",
-              "priceCurrency": "IRR"
-            },
 
-          })
-        }}
-      />
-
-      <div className="horror-cinema-page">
+      <div role="main" className="horror-cinema-page">
         {/* Hero Section */}
-        <section className="hc-hero" ref={el => sectionRefs.current.hero = el}>
-          <div className="hc-hero-background">
-            <div className="hc-hero-fallback">
-              <Image
-                src="/horrorcinema.webp"
-                alt={locale === 'fa' ? 'خرید و راه‌اندازی سینما وحشت حرفه‌ای با صندلی ارتعاشی، سیستم صوتی فراگیر سفارشی و پروژکتور 4K/8K | فان‌تک' : locale === 'en' ? 'Professional Horror Cinema Purchase and Setup with Vibrating Seats, Custom Surround Audio and 4K/8K Projector | FunTec' : 'شراء وإعداد سينما الرعب الاحترافية مع مقاعد مهتزة ونظام صوتي محيطي مخصص وجهاز عرض 4K/8K | فانتك'}
-                fill
-                priority
-                className="hc-hero-image"
-                sizes="100vw"
-              />
-            </div>
-            <div className="hc-hero-overlay" />
-          </div>
-          <div className="hc-hero-content">
-            <div className="hc-hero-badge">PROFESSIONAL HORROR CINEMA SYSTEM</div>
-            <h1 className="hc-hero-title">{texts.heroTitle}</h1>
-            <p className="hc-hero-subtitle">{texts.heroSubtitle}</p>
-            <p className="hc-hero-description">{texts.heroDescription}</p>
-            <div className="hc-hero-actions">
-              <Link href={`/${locale}/catalogue`} className="hc-btn-primary">
-                {texts.cta}
-              </Link>
-              <button
-                onClick={() => setShowPhoneModal(true)}
-                className="hc-btn-secondary"
-              >
-                {texts.ctaSecondary}
-              </button>
-            </div>
-
-          </div>
-        </section>
+        <ProductHero
+            locale={locale}
+            slug="سینما-وحشت"
+            intro="introduction"
+            features="highlights"
+            title={<> {texts.heroTitle} </>}
+            lead={
+              <>
+                {texts.heroSubtitle} {texts.heroDescription}
+              </>
+            }
+          />
 
         {/* About Section */}
-        <section className="hc-about" ref={el => sectionRefs.current.about = el}>
+        <section className="hc-about" ref={el => sectionRefs.current.about = el} id="introduction">
           <div className="container">
             <div className="hc-about-grid">
               <div className="hc-about-content">
@@ -560,7 +516,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Features Section */}
-        <section className="hc-features" ref={el => sectionRefs.current.features = el}>
+        <section className="hc-features" ref={el => sectionRefs.current.features = el} id="highlights">
           <div className="container">
             <h2 className="hc-section-title center">{texts.featuresTitle}</h2>
             <div className="hc-features-grid">
@@ -616,7 +572,6 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
           </div>
         </section>
 
-
         {/* Usage Section */}
         <section className="hc-usage" ref={el => sectionRefs.current.usage = el}>
           <div className="container">
@@ -648,19 +603,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* FAQ Section */}
-        <section className="hc-faq" ref={el => sectionRefs.current.faq = el}>
-          <div className="container">
-            <h2 className="hc-section-title center">{texts.faqTitle}</h2>
-            <div className="hc-faq-grid">
-              {texts.faqs.map((faq, index) => (
-                <div key={index} className="hc-faq-item">
-                  <h3 className="hc-faq-question">{faq.q}</h3>
-                  <p className="hc-faq-answer">{faq.a}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProductFAQ items={texts.faqs} title={texts.faqTitle} />
 
         {/* Final CTA - Product Style */}
         <section className="py-24">

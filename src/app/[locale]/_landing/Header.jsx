@@ -139,7 +139,7 @@ export default function Header({ locale, nav, products, featured, currentPath = 
             onFocus={prepareMenu}
             onPointerDown={prepareMenu}
           >
-            <summary aria-current={currentPath === '/products' ? 'page' : undefined}>
+            <summary aria-current={currentPath === '/products' ? 'page' : currentPath.startsWith('/products/') ? 'location' : undefined}>
               <Boxes size={19} />
               {nav.products}
               <ChevronDown size={15} />

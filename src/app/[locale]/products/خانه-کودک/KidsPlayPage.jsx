@@ -1,65 +1,21 @@
 "use client"
 
-import React, { useRef, useState, useEffect } from 'react'
+import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
-import {
-    Baby,
-    Settings,
-    ShieldCheck,
-    Zap,
-    Activity,
-    ChevronLeft,
-    MessageCircle,
-    Phone,
-    LayoutGrid,
-    Heart,
-    Target,
-    FileText,
-    BadgeCheck,
-    TrendingUp,
-    Construction,
-    Stickers,
-    Play,
-    Star,
-    Crown,
-    CheckCircle2,
-    CheckCircle,
-    ArrowDown,
-    Lightbulb,
-    BarChart3,
-    MapPin,
-    Users,
-    Rocket,
-    Package
-} from 'lucide-react'
+import { Baby, ShieldCheck, Zap, ChevronLeft, Phone, Heart, Target, BadgeCheck, TrendingUp, Play, Star, Crown, CheckCircle2, CheckCircle, ArrowDown, Rocket, Package } from 'lucide-react'
 import PhoneModal from '../../../components/PhoneModal/PhoneModal'
 
 const KidsPlayPage = ({ locale = 'fa' }) => {
     const [isMounted, setIsMounted] = useState(false)
     const [showPhoneModal, setShowPhoneModal] = useState(false)
-    const [showMobileCTA, setShowMobileCTA] = useState(false)
     const { t: tProducts } = useTranslation('products')
-
-    const heroRef = useRef(null)
-    const { scrollYProgress } = useScroll({
-        target: heroRef,
-        offset: ["start start", "end start"]
-    })
-
-    const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"])
-    const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.05])
-    const opacityHero = useTransform(scrollYProgress, [0, 0.5], [1, 0])
 
     useEffect(() => {
         setIsMounted(true)
-        const handleScroll = () => {
-            setShowMobileCTA(window.scrollY > 600)
-        }
-        window.addEventListener('scroll', handleScroll)
-        return () => window.removeEventListener('scroll', handleScroll)
     }, [])
 
     const features = [
@@ -178,96 +134,39 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
         }
     ]
 
-    const productSchema = {
-        '@context': 'https://schema.org',
-        '@type': 'Product',
-        name: 'تجهیزات و لوازم خانه کودک فان‌تک',
-        image: 'https://funtech.ir/modern-park-guide.webp',
-        description: 'بزرگترین تولید کننده خانه کودک و تجهیزات شهربازی در ایران. فروش ویژه جرثقیل دستی کودکان و دستگاه های خانه کودک با استاندارد.',
-        brand: { '@type': 'Brand', name: 'FunTec' },
-        offers: {
-            '@type': 'Offer',
-            priceCurrency: 'IRR',
-            price: '550000000',
-            availability: 'https://schema.org/InStock',
-            url: `https://funtech.ir/${locale}/products/خانه-کودک`
-        }
-    }
-
     return (
         <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-            />
+
             <main dir="rtl" className="min-h-screen bg-slate-950 text-slate-200">
 
                 {/* ═══════════════════════════════════════════════════════════════════
                     HERO SECTION
                 ═══════════════════════════════════════════════════════════════════ */}
-                <header ref={heroRef} className="relative h-[95vh] min-h-[700px] overflow-hidden flex items-center justify-center">
-                    <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0 z-0">
-                        <Image
-                            src="/kids-club-softplay.webp"
-                            alt="تجهیزات خانه کودک و دستگاه های شهربازی سرپوشیده"
-                            fill
-                            priority
-                            className="object-cover opacity-40 saturate-150"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-slate-900/30" />
-                        <div className="absolute inset-0 bg-[url('/stars.webp')] opacity-20 animate-pulse" />
-                    </motion.div>
-
-                    <div className="relative z-10 container mx-auto px-6 text-center">
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8 }}
-                            className="max-w-4xl mx-auto"
-                        >
-                            <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-pink-500/10 border border-pink-500/30 backdrop-blur-md mb-8 shadow-[0_0_20px_rgba(236,72,153,0.3)] animate-fade-in-up">
-                                <span className="w-2.5 h-2.5 rounded-full bg-pink-500 animate-ping" />
-                                <span className="text-sm font-bold text-pink-300 tracking-wide uppercase">مرکز تخصصی فروش تجهیزات شهربازی</span>
-                            </div>
-
-                            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white mb-6 tracking-tighter leading-[1.2]">
-                                خرید <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500">لوازم خانه کودک</span>
-                                <br />
-                                و تجهیزات مدرن
-                            </h1>
-
-                            <p className="text-xl md:text-2xl text-slate-300 mb-10 leading-relaxed max-w-3xl mx-auto font-light">
-                                فان‌تک؛ معتبرترین <strong>تولید کننده خانه کودک</strong> و مجری صفر تا صد <strong>راه اندازی شهربازی سرپوشیده</strong>. بهترین <strong>قیمت لوازم خانه کودک</strong> را از ما بخواهید.
-                            </p>
-
-                            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                                <button
-                                    onClick={() => setShowPhoneModal(true)}
-                                    className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white rounded-2xl font-black text-lg transition-all shadow-lg hover:shadow-pink-500/30 hover:-translate-y-1 flex items-center justify-center gap-3"
-                                >
-                                    <Phone className="w-5 h-5 fill-current" />
-                                    استعلام قیمت لوازم خانه کودک
-                                </button>
-                                <Link
-                                    href="#seo-content"
-                                    className="w-full sm:w-auto px-8 py-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded-2xl font-black text-lg transition-all backdrop-blur-sm flex items-center justify-center gap-3"
-                                >
-                                    راهنمای خرید
-                                    <ArrowDown className="w-5 h-5" />
-                                </Link>
-                            </div>
-                        </motion.div>
-                    </div>
-
-                    <motion.div
-                        style={{ opacity: opacityHero }}
-                        animate={{ y: [0, 10, 0] }}
-                        transition={{ repeat: Infinity, duration: 2 }}
-                        className="absolute bottom-10 left-1/2 -translate-x-1/2 text-slate-400"
-                    >
-                        <ChevronLeft className="w-8 h-8 -rotate-90" />
-                    </motion.div>
-                </header>
+                <ProductHero
+                    locale={locale}
+                    slug="خانه-کودک"
+                    intro="features"
+                    features="seo-content"
+                    title={
+                      <>
+                        {' '}
+                        خرید <strong>لوازم خانه کودک</strong> و تجهیزات مدرن{' '}
+                      </>
+                    }
+                    secondary={
+                      <Link href="#seo-content">
+                        راهنمای خرید
+                        <ArrowDown />
+                      </Link>
+                    }
+                    lead={
+                      <>
+                        فان‌تک؛ معتبرترین <strong>تولید کننده خانه کودک</strong> و مجری صفر تا صد{' '}
+                        <strong>راه اندازی شهربازی سرپوشیده</strong>. بهترین <strong>قیمت لوازم خانه کودک</strong> را از ما
+                        بخواهید.
+                      </>
+                    }
+                  />
 
                 {/* ═══════════════════════════════════════════════════════════════════
                     FEATURES GRID
@@ -524,28 +423,10 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                     </div>
                 </section>
 
-
                 {/* ═══════════════════════════════════════════════════════════════════
                     FAQ SECTION
                 ═══════════════════════════════════════════════════════════════════ */}
-                <section className="py-24 bg-slate-900 border-y border-slate-800">
-                    <div className="container mx-auto px-6 max-w-4xl">
-                        <h2 className="text-3xl font-black text-white text-center mb-12">سوالات متداول شما</h2>
-                        <div className="space-y-4">
-                            {faqs.map((f, i) => (
-                                <details key={i} className="group rounded-2xl bg-slate-950 border border-slate-800 p-6 open:border-pink-500/50 transition-all">
-                                    <summary className="list-none cursor-pointer flex items-center justify-between font-bold text-slate-200 text-lg">
-                                        {f.q}
-                                        <ChevronLeft className="h-5 w-5 text-slate-500 group-open:-rotate-90 transition-transform" />
-                                    </summary>
-                                    <p className="mt-4 text-slate-400 leading-loose border-t border-slate-800 pt-4 text-sm font-medium">
-                                        {f.a}
-                                    </p>
-                                </details>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ProductFAQ items={faqs} title="سوالات متداول شما" />
 
                 {/* ═══════════════════════════════════════════════════════════════════
                     SECTION 11: FINAL CTA
@@ -610,29 +491,6 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                         </motion.div>
                     </div>
                 </section>
-
-                {/* ═══════════════════════════════════════════════════════════════════
-                    MOBILE CTA
-                ═══════════════════════════════════════════════════════════════════ */}
-                <AnimatePresence>
-                    {showMobileCTA && (
-                        <motion.div
-                            initial={{ y: 100 }}
-                            animate={{ y: 0 }}
-                            exit={{ y: 100 }}
-                            className="fixed bottom-0 left-0 right-0 z-40 border-t border-slate-800 bg-slate-900/90 backdrop-blur-xl p-4 lg:hidden"
-                        >
-                            <button
-                                onClick={() => setShowPhoneModal(true)}
-                                className="w-full rounded-xl bg-gradient-to-r from-pink-600 to-purple-600 py-4 font-black text-white shadow-lg shadow-pink-600/20"
-                            >
-                                استعلام قیمت فوری
-                            </button>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                <div className="h-20 lg:hidden" />
 
             </main>
 

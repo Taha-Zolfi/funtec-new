@@ -1,8 +1,7 @@
 import BasketballArenaPage from './BasketballArenaPage'
 import initTranslations from '../../../i18n'
 import TranslationsProvider from '../../../components/TranslationsProvider'
-import Navbar2 from '../../home2/Navbar2'
-import ProductPageShell from '@/app/admin/components/ProductPageShell'
+import Detail, { detailMetadata } from '../_detail/Detail'
 import { getUrl } from '@/lib/utils'
 
 const i18nNamespaces = ['common', 'home', 'products']
@@ -33,6 +32,11 @@ const metadataByLocale = {
 }
 
 export async function generateMetadata({ params }) {
+  const { locale } = await params
+  return detailMetadata(locale, 'بسکتبال-شهربازی', await originalMetadata({ params }))
+}
+
+async function originalMetadata({ params }) {
   const { locale } = await params
   const meta = metadataByLocale[locale] || metadataByLocale.fa
   const canonical = getUrl(locale, `/products/${slug}`)
@@ -104,10 +108,9 @@ export default async function BasketballProductPage({ params }) {
       locale={locale}
       resources={resources}
     >
-      <Navbar2 locale={locale} />
-      <ProductPageShell slug={slug} locale={locale}>
+      <Detail slug={slug} locale={locale}>
         <BasketballArenaPage locale={locale} />
-      </ProductPageShell>
+      </Detail>
     </TranslationsProvider>
   )
 }
