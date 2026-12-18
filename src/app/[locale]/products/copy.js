@@ -1,5 +1,7 @@
 export const labels = {
   fa: {
+    compact: 'نمای فشرده',
+    tabs: ['همه', 'ماجراجویی', 'گروهی', 'کودک'],
     title: 'تجهیزات شهربازی',
     accent: 'و بازی‌های گروهی',
     intro:
@@ -32,6 +34,8 @@ export const labels = {
     support: 'خدمات پس از فروش',
   },
   en: {
+    compact: 'Compact view',
+    tabs: ['All', 'Adventure', 'Active', 'Kids'],
     title: 'Amusement rides',
     accent: '& group games',
     intro:
@@ -64,6 +68,8 @@ export const labels = {
     support: 'After-sales service',
   },
   ar: {
+    compact: 'عرض مضغوط',
+    tabs: ['الكل', 'مغامرات', 'جماعية', 'أطفال'],
     title: 'معدات الملاهي',
     accent: 'والألعاب الجماعية',
     intro:
