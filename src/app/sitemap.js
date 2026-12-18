@@ -33,7 +33,7 @@ export default async function sitemap() {
   return [
     ...pages('/').map(page => ({ ...page, alternates: { languages } })),
     ...pages('/about'), ...pages('/contact'),
-    ...pages('/products', ['fa']), ...pages('/news', ['fa']),
+    ...pages('/products'), ...pages('/news', ['fa']),
     ...Array.from(productSlugs).flatMap(slug => {
       return pages('/products/' + encodeURIComponent(slug), faOnly.has(slug) ? ['fa'] : locales)
     }),

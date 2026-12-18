@@ -2,7 +2,7 @@ name: Funtec deployable release
 
 on:
   push:
-    branches: [master, codex/funtec-landing]
+    branches: [master, 'codex/**']
   workflow_dispatch:
 
 permissions:
@@ -85,7 +85,7 @@ jobs:
           set -euo pipefail
           source_branch="$GITHUB_REF_NAME"
           case "$source_branch" in
-            master|codex/funtec-landing) ;;
+            master|codex/*) ;;
             *) echo "Unsupported deploy branch: $source_branch" >&2; exit 1 ;;
           esac
           latest=$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" "refs/heads/${source_branch}" | cut -f1)

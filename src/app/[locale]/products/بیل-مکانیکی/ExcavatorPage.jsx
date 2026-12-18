@@ -1,17 +1,13 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion, useInView, useScroll, useTransform, AnimatePresence } from 'framer-motion';
+import { motion, useInView, AnimatePresence } from 'framer-motion';
 import './ExcavatorPage.css';
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
-import {
-    Wrench, ShieldCheck, ZapOff, Layers, Construction,
-    Award, ChevronDown, CheckCircle, XCircle,
-    AlertTriangle, Star, ArrowLeft, Wind,
-    Battery, Settings, HeartHandshake, Plus, Cpu, Globe, Sparkles,
-} from 'lucide-react';
+import { Wrench, ShieldCheck, ZapOff, Layers, Construction, Award, CheckCircle, XCircle, AlertTriangle, Star, ArrowLeft, Wind, Battery, Settings, HeartHandshake, Cpu, Globe, Sparkles } from 'lucide-react'
 
 /* ─── Animation Variants ─── */
 const fadeUp = {
@@ -122,11 +118,11 @@ const FAQS = [
 const CTA_TRUST_ITEMS = ['نصب در سراسر ایران', 'مشاوره رایگان', 'گارانتی ۵ ساله', 'پشتیبانی دائمی'];
 
 /* ─── Sub-components ─── */
-const Section = ({ children, className, id }) => {
+const Section = ({ children, className, id, ...attrs }) => {
     const ref = useRef(null);
     const inView = useInView(ref, { once: true, margin: '-80px' });
     return (
-        <motion.section ref={ref} id={id} className={className}
+        <motion.section {...attrs} ref={ref} id={id} className={className}
             initial="hidden" animate={inView ? 'visible' : 'hidden'}>
             {children}
         </motion.section>
@@ -134,22 +130,17 @@ const Section = ({ children, className, id }) => {
 };
 
 const Counter = ({ end, suffix = '', duration = 2000 }) => {
-    const [count, setCount] = useState(0);
+    const [count, setCount] = useState(end);
     const ref = useRef(null);
     const inView = useInView(ref, { once: true });
     useEffect(() => {
-        if (!inView) return;
+        if (!inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         let frame;
-        let start = 0;
-        const step = end / (duration / 16);
-        const tick = () => {
-            start += step;
-            if (start >= end) {
-                setCount(end);
-            } else {
-                setCount(Math.floor(start));
-                frame = requestAnimationFrame(tick);
-            }
+        const start = performance.now();
+        const tick = now => {
+            const progress = Math.min(1, Math.max(0, (now - start) / duration));
+            setCount(Math.floor(progress * end));
+            if (progress < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(frame);
@@ -157,40 +148,10 @@ const Counter = ({ end, suffix = '', duration = 2000 }) => {
     return <span ref={ref}>{count.toLocaleString('fa-IR')}{suffix}</span>;
 };
 
-const FaqItem = ({ q, a }) => {
-    const [open, setOpen] = useState(false);
-    const toggle = useCallback(() => setOpen(o => !o), []);
-    return (
-        <motion.div className={`faq-item ${open ? 'open' : ''}`} layout>
-            <button className="faq-q" onClick={toggle} aria-expanded={open}>
-                <span>{q}</span>
-                <motion.span className="faq-icon" animate={{ rotate: open ? 45 : 0 }} transition={{ duration: 0.25 }}>
-                    <Plus size={18} />
-                </motion.span>
-            </button>
-            <AnimatePresence initial={false}>
-                {open && (
-                    <motion.div className="faq-a"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3, ease: 'easeInOut' }}>
-                        <p>{a}</p>
-                    </motion.div>
-                )}
-            </AnimatePresence>
-        </motion.div>
-    );
-};
-
 /* ═══════════════════════════
    MAIN COMPONENT
 ═══════════════════════════ */
 const ExcavatorPage = ({ locale = 'fa' }) => {
-    const heroRef = useRef(null);
-    const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-    const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
-    const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
 
     const [isMounted, setIsMounted] = useState(false);
     useEffect(() => {
@@ -202,7 +163,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
     const closeModal = useCallback(() => setShowPhoneModal(false), []);
 
     return (
-        <div className="ex-page" dir="rtl">
+        <div role="main" className="ex-page" dir="rtl">
 
             {/* Phone Modal */}
             <AnimatePresence>
@@ -218,90 +179,55 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════════════════════
                 HERO
             ══════════════════════════════════════ */}
-            <section className="hero" ref={heroRef}>
-                <motion.div className="hero-bg-wrap" style={{ scale: imgScale }}>
-                    <Image
-                        src="/bil1.webp"
-                        alt="بیل مکانیکی شنی جرثقیل دستی کودکان فان‌تک"
-                        fill priority
-                        sizes="100vw"
-                        style={{ objectFit: 'cover', objectPosition: 'center' }}
-                    />
-                </motion.div>
-                <div className="hero-overlay" />
-                <div className="hero-hazard-top" />
-
-                <motion.div className="ex-container" style={{ opacity: heroOpacity, position: 'relative', zIndex: 2 }}>
-                    <div className="hero-content">
-
-                        <motion.div className="hero-badge"
-                            initial={{ opacity: 0, y: -14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}>
-                            <Construction size={13} />
-                            <span>تجهیزات شهربازی · فان‌تک</span>
-                        </motion.div>
-
-                        <motion.h1
-                            initial={{ opacity: 0, y: 30 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}>
-                            <span className="h1-main">بیل مکانیکی شنی</span>
-                            <span className="h1-sub">جرثقیل دستی کودکان</span>
-                        </motion.h1>
-
-                        <motion.p className="hero-desc"
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.65, delay: 0.5 }}>
-                            تنها جرثقیل دستی کودکان در ایران بدون نیاز به برق و پنوماتیک.
-                            ساختار تمام فلزی با گارانتی ۵ ساله بدنه و صفر هزینه تعمیرات الکترونیکی.
-                        </motion.p>
-
-                        <motion.div className="hero-chips"
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.63 }}>
-                            <span><ZapOff size={13} />بدون برق و پنوماتیک</span>
-                            <span><ShieldCheck size={13} />ایمنی EN 1176</span>
-                            <span><Wrench size={13} />نگهداری نزدیک به صفر</span>
-                        </motion.div>
-
-                        <motion.div className="hero-cta"
-                            initial={{ opacity: 0, y: 14 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6, delay: 0.76 }}>
-                            <button className="btn-primary" onClick={openModal}>
-                                دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
-                            </button>
-                            <Link href={`/${locale}/catalogue`} className="btn-ghost">مشاهده کاتالوگ</Link>
-                        </motion.div>
-
-                        <motion.div className="hero-stats"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ duration: 0.6, delay: 0.92 }}>
-                            {HERO_STATS.map((s, i) => (
-                                <div className="hstat" key={i}>
-                                    <strong>{s.val}</strong>
-                                    <span>{s.label}</span>
-                                </div>
-                            ))}
-                        </motion.div>
+            <ProductHero
+                locale={locale}
+                slug="بیل-مکانیکی"
+                intro="intro"
+                features="features"
+                title={
+                  <>
+                    {' '}
+                    <strong>بیل مکانیکی شنی</strong> <strong>جرثقیل دستی کودکان</strong>{' '}
+                  </>
+                }
+                lead={
+                  <>
+                    تنها جرثقیل دستی کودکان در ایران بدون نیاز به برق و پنوماتیک. ساختار تمام فلزی با گارانتی ۵ ساله بدنه
+                    و صفر هزینه تعمیرات الکترونیکی.
+                  </>
+                }
+                facts={
+                  <div>
+                    <div className="hero-chips">
+                      <span>
+                        <ZapOff size={13} />
+                        بدون برق و پنوماتیک
+                      </span>
+                      <span>
+                        <ShieldCheck size={13} />
+                        ایمنی EN 1176
+                      </span>
+                      <span>
+                        <Wrench size={13} />
+                        نگهداری نزدیک به صفر
+                      </span>
                     </div>
-                </motion.div>
-
-                <motion.div className="scroll-hint"
-                    animate={{ y: [0, 8, 0] }}
-                    transition={{ repeat: Infinity, duration: 1.8 }}>
-                    <ChevronDown size={26} />
-                </motion.div>
-            </section>
+                    <div className="hero-stats">
+                      {HERO_STATS.map((s, i) => (
+                        <div className="hstat" key={i}>
+                          <strong>{s.val}</strong>
+                          <span>{s.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                }
+              />
 
             {/* ══════════════════════
                 STATS BAND
             ══════════════════════ */}
-            <Section className="stats-band">
+            <Section data-block="stats" id="stats" aria-label="آمار نصب و نگهداری" className="stats-band">
                 <div className="hazard-thin" />
                 <div className="ex-container stats-inner">
                     {STATS_BAND.map((s, i) => (
@@ -317,7 +243,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 INTRO — bil2
             ══════════════════════ */}
-            <Section className="intro-section" id="intro">
+            <Section data-block="intro" className="intro-section" id="intro">
                 <div className="ex-container two-col">
                     <motion.div className="col-text" variants={fadeLeft}>
                         <span className="badge">روانشناسی بازی</span>
@@ -340,7 +266,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 TECH — bil3
             ══════════════════════ */}
-            <Section className="tech-section" id="tech">
+            <Section data-block="engineering" className="tech-section" id="tech">
                 <div className="ex-container">
                     <motion.div className="section-head" variants={fadeUp}>
                         <span className="badge">تحلیل فنی</span>
@@ -393,11 +319,11 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 FEATURES
             ══════════════════════ */}
-            <Section className="features-section" id="features">
+            <Section data-block="strengths" className="features-section" id="features">
                 <div className="ex-container">
                     <motion.div className="section-head" variants={fadeUp}>
                         <span className="badge">مزایای رقابتی</span>
-                        <h2>چرا <em>بیل مکانیکی شنی فان‌تک</em>؟</h2>
+                        <Panorama image="bil5"><h2>چرا <em>بیل مکانیکی شنی فان‌تک</em>؟</h2></Panorama>
                         <p>شش دلیل اصلی که این تجهیزات شهربازی را از تمام رقبا جدا می‌کند</p>
                     </motion.div>
                     <motion.div className="features-grid" variants={stagger}>
@@ -416,7 +342,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 DURABILITY — bil4
             ══════════════════════ */}
-            <Section className="durability-section" id="durability">
+            <Section data-block="durability" className="durability-section" id="durability">
                 <div className="ex-container two-col reverse">
                     <motion.div className="col-text" variants={fadeRight}>
                         <span className="badge">دوام و استحکام</span>
@@ -459,14 +385,14 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 COMPARISON
             ══════════════════════ */}
-            <Section className="compare-section" id="compare">
+            <Section data-block="comparison" className="compare-section" id="compare">
                 <div className="ex-container">
                     <motion.div className="section-head" variants={fadeUp}>
                         <span className="badge">مقایسه جامع</span>
                         <h2>بیل مکانیکی شنی دستی<br /><em>در برابر مدل‌های برقی</em></h2>
                         <p>مقایسه واقعی و صادقانه هزینه‌ها، دوام و تجربه کودک در هر دو نوع دستگاه</p>
                     </motion.div>
-                    <motion.div className="comp-table" variants={stagger}>
+                    <motion.div data-compare="" className="comp-table" variants={stagger}>
                         <div className="comp-head">
                             <span>معیار مقایسه</span>
                             <span className="ch-good"><CheckCircle size={13} /> بیل فان‌تک (دستی)</span>
@@ -486,7 +412,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 GALLERY + REVIEWS — bil5
             ══════════════════════ */}
-            <Section className="gr-section">
+            <Section data-block="projects" id="projects" className="gr-section">
                 <div className="ex-container">
                     <div className="gr-grid">
                         <motion.div className="gr-left" variants={fadeLeft}>
@@ -531,23 +457,16 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 FAQ
             ══════════════════════ */}
-            <Section className="faq-section" id="faq">
-                <div className="ex-container">
-                    <motion.div className="section-head" variants={fadeUp}>
-                        <span className="badge">سؤالات متداول</span>
-                        <h2>سؤال دارید؟<br /><em>جواب داریم.</em></h2>
-                        <p>پاسخ به رایج‌ترین سؤالات مدیران شهربازی درباره خرید جرثقیل دستی کودکان</p>
-                    </motion.div>
-                    <motion.div className="faq-list" variants={stagger}>
-                        {FAQS.map((item, i) => <FaqItem key={i} q={item.q} a={item.a} />)}
-                    </motion.div>
-                </div>
-            </Section>
+            <ProductFAQ
+                intro="پاسخ به رایج‌ترین سؤالات مدیران شهربازی درباره خرید جرثقیل دستی کودکان"
+                items={FAQS}
+                title="سؤال دارید؟ جواب داریم."
+              />
 
             {/* ══════════════════════
                 CTA
             ══════════════════════ */}
-            <Section className="cta-section" id="contact">
+            <Section data-block="contact" className="cta-section" id="contact">
                 <div className="cta-hazard top" />
                 <div className="ex-container">
                     <motion.div className="cta-inner" variants={fadeUp}>

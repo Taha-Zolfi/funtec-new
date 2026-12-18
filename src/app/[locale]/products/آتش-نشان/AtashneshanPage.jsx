@@ -1,9 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState, useCallback } from 'react'
+import {ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Phone, X, ChevronDown, Shield, Zap, Users, Award, Check, Star, ArrowRight, Flame, Target, Clock, Wrench, Headphones, Play, CheckCircle, Package } from 'lucide-react'
+import { Phone, Shield, Zap, Users, Award, Check, Star, Flame, Target, Clock, Wrench, Headphones, Play, CheckCircle, Package } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
@@ -11,52 +12,6 @@ import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
 // ============================================================================
 // SEO SCHEMA DATA
 // ============================================================================
-const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "گیم آتش نشان فان‌تک",
-    "alternateName": "Firefighting Game FunTec",
-    "description": "گیم آتش نشان فان‌تک یک سیستم بازی تعاملی و آموزشی برای کودکان و نوجوانان است که تجربه واقعی اطفاء حریق را در محیطی ایمن شبیه‌سازی می‌کند.",
-    "image": "https://funtec.ir/atashneshan.png",
-    "brand": { "@type": "Brand", "name": "فان‌تک" },
-    "manufacturer": { "@type": "Organization", "name": "فان‌تک", "url": "https://funtec.ir" },
-    "category": "تجهیزات شهربازی",
-    "offers": {
-        "@type": "Offer",
-        "availability": "https://schema.org/InStock",
-        "priceCurrency": "IRR",
-        "seller": { "@type": "Organization", "name": "فان‌تک" }
-    },
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "127" }
-}
-
-const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-        {
-            "@type": "Question",
-            "name": "گیم آتش نشان برای چه سنینی مناسب است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "گیم آتش نشان فان‌تک برای کودکان و نوجوانان 3 تا 15 سال طراحی شده است." }
-        },
-        {
-            "@type": "Question",
-            "name": "آیا گیم آتش نشان ایمن است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "بله، از افکت‌های نوری و دیجیتال استفاده می‌شود و هیچ خطر واقعی وجود ندارد." }
-        },
-        {
-            "@type": "Question",
-            "name": "فضای مورد نیاز برای نصب چقدر است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "حداقل فضای مورد نیاز 3 در 2 متر است." }
-        },
-        {
-            "@type": "Question",
-            "name": "گارانتی و خدمات پس از فروش چگونه است؟",
-            "acceptedAnswer": { "@type": "Answer", "text": "12 ماه گارانتی طلایی و 10 سال خدمات پس از فروش." }
-        }
-    ]
-}
-
 
 // ============================================================================
 // ANIMATED SECTION WRAPPER
@@ -291,111 +246,54 @@ const getContent = (locale) => ({
 const AtashneshanPage = ({ locale = 'fa' }) => {
     const { t: tProducts } = useTranslation('products')
     const [showPhoneModal, setShowPhoneModal] = useState(false)
-    const [activeAccordion, setActiveAccordion] = useState(null)
-    const [mounted, setMounted] = useState(false)
 
     const texts = getContent(locale)
     const isRTL = locale === 'fa' || locale === 'ar'
 
-    useEffect(() => {
-        setMounted(true)
-    }, [])
-
-    if (!mounted) return null
-
     return (
         <>
             {/* Schema.org JSON-LD */}
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
 
             <main className={`min-h-screen bg-[#030303] text-white ${isRTL ? 'rtl' : 'ltr'}`} dir={isRTL ? 'rtl' : 'ltr'}>
 
                 {/* ==================== HERO ==================== */}
-                <section className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
-                    {/* Background Effects */}
-                    <div className="absolute inset-0 pointer-events-none">
-                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,100,0,0.15),transparent_60%)]" />
-                        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(255,60,0,0.1),transparent_50%)]" />
-                        <div className="absolute top-1/3 left-1/4 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[150px] animate-pulse" />
-                        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-orange-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDelay: '1s' }} />
-                    </div>
-
-                    {/* Floating Fire Particles */}
-                    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                        {[...Array(15)].map((_, i) => (
-                            <div
-                                key={i}
-                                className="absolute w-1 h-1 bg-orange-400/60 rounded-full"
-                                style={{
-                                    left: `${10 + Math.random() * 80}%`,
-                                    bottom: '-5%',
-                                    animation: `floatUp ${4 + Math.random() * 3}s ease-in-out infinite`,
-                                    animationDelay: `${Math.random() * 5}s`
-                                }}
-                            />
+                <ProductHero
+                    locale={locale}
+                    slug="آتش-نشان"
+                    intro="introduction"
+                    features="highlights"
+                    title={
+                      <>
+                        {' '}
+                        <strong>{texts.heroTitle}</strong> <strong> {texts.heroTitleHighlight} </strong>{' '}
+                      </>
+                    }
+                    lead={
+                      <>
+                        {texts.heroSubtitle} {texts.heroDescription}
+                      </>
+                    }
+                    facts={
+                      <div
+                        className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto animate-fadeInUp"
+                        style={{ animationDelay: '0.5s' }}
+                      >
+                        {texts.stats.map((stat, index) => (
+                          <div
+                            key={index}
+                            className="group relative p-6 bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl hover:border-orange-500/40 transition-all duration-300"
+                          >
+                            <stat.icon className="w-6 h-6 text-orange-400 mx-auto mb-3" />
+                            <div className="text-3xl font-black text-white mb-1">{stat.number}</div>
+                            <div className="text-sm text-gray-400">{stat.label}</div>
+                          </div>
                         ))}
-                    </div>
-
-                    {/* Content */}
-                    <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
-                        {/* Badge */}
-                        <div className="inline-flex items-center gap-2 px-5 py-2.5 mb-8 bg-orange-500/10 border border-orange-500/30 rounded-full backdrop-blur-sm animate-fadeInDown">
-                            <span className="text-sm font-semibold text-orange-300">{texts.heroBadge}</span>
-                        </div>
-
-                        {/* Title */}
-                        <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black mb-6 leading-[1.1] animate-fadeInUp">
-                            <span className="text-white">{texts.heroTitle}</span>
-                            <br />
-                            <span className="bg-gradient-to-l from-orange-400 via-orange-500 to-orange-600 bg-clip-text text-transparent">
-                                {texts.heroTitleHighlight}
-                            </span>
-                        </h1>
-
-                        {/* Subtitle */}
-                        <p className="text-xl sm:text-2xl text-gray-300 mb-4 max-w-3xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
-                            {texts.heroSubtitle}
-                        </p>
-                        <p className="text-lg text-orange-400/90 mb-12 animate-fadeInUp" style={{ animationDelay: '0.3s' }}>
-                            {texts.heroDescription}
-                        </p>
-
-                        {/* CTA Buttons */}
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 animate-fadeInUp" style={{ animationDelay: '0.4s' }}>
-                            <Link
-                                href={`/${locale}/catalogue`}
-                                className="group flex items-center gap-3 px-8 py-4 bg-gradient-to-l from-orange-500 to-orange-600 text-white font-bold text-lg rounded-full shadow-xl shadow-orange-500/25 hover:shadow-orange-500/40 transition-all duration-300 hover:-translate-y-1"
-                            >
-                                <span>{texts.ctaCatalog}</span>
-                                <ArrowRight className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                            </Link>
-                            <button
-                                onClick={() => setShowPhoneModal(true)}
-                                className="flex items-center gap-3 px-8 py-4 bg-white/5 backdrop-blur-md border border-white/20 text-white font-bold text-lg rounded-full hover:bg-white/10 hover:border-orange-500/40 transition-all duration-300"
-                            >
-                                <Phone className="w-5 h-5" />
-                                <span>{texts.ctaConsult}</span>
-                            </button>
-                        </div>
-
-                        {/* Stats */}
-                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto animate-fadeInUp" style={{ animationDelay: '0.5s' }}>
-                            {texts.stats.map((stat, index) => (
-                                <div key={index} className="group relative p-6 bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl hover:border-orange-500/40 transition-all duration-300">
-                                    <stat.icon className="w-6 h-6 text-orange-400 mx-auto mb-3" />
-                                    <div className="text-3xl font-black text-white mb-1">{stat.number}</div>
-                                    <div className="text-sm text-gray-400">{stat.label}</div>
-                                </div>
-                            ))}
-                        </div>
-
-
-                    </div>
-                </section>
+                      </div>
+                    }
+                  />
 
                 {/* ==================== ABOUT ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-[#030303] via-[#0a0a0a] to-[#030303]">
+                <section data-block="rescue" className="py-24 md:py-32 bg-gradient-to-b from-[#030303] via-[#0a0a0a] to-[#030303]" id="introduction">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="grid lg:grid-cols-2 gap-16 items-center">
                             {/* Image */}
@@ -445,14 +343,11 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                                 </p>
 
                                 <div className="space-y-8">
-                                    {texts.aboutParagraphs.map((para, index) => (
-                                        <AnimatedSection key={index} delay={200 + index * 100}>
-                                            <div className="relative pr-6 border-r-2 border-orange-500/30 hover:border-orange-500 transition-colors">
-                                                <h3 className="text-xl font-bold text-white mb-3">{para.title}</h3>
-                                                <p className="text-gray-400 leading-relaxed text-[17px]">{para.content}</p>
-                                            </div>
-                                        </AnimatedSection>
-                                    ))}
+                                    <Chapters items={texts.aboutParagraphs.map((para, index) => ({
+                                            id: 'about-' + (index + 1),
+                                            title: para.title,
+                                            paragraphs: [para.content],
+                                        }))} />
                                 </div>
                             </AnimatedSection>
                         </div>
@@ -460,7 +355,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== FEATURES ==================== */}
-                <section className="py-24 md:py-32 bg-black relative overflow-hidden">
+                <section data-block="equipment" className="py-24 md:py-32 bg-black relative overflow-hidden" id="highlights">
                     <div className="absolute top-0 left-0 w-80 h-80 bg-orange-600/5 rounded-full blur-[150px]" />
                     <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-[180px]" />
 
@@ -506,7 +401,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== SPECS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="specs" id="specs" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -535,7 +430,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== HOW IT WORKS ==================== */}
-                <section className="py-24 md:py-32 bg-black">
+                <section data-block="steps" id="steps" className="py-24 md:py-32 bg-black">
                     <div className="max-w-5xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -570,7 +465,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== BENEFITS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="benefits" id="benefits" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -606,7 +501,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== TESTIMONIALS ==================== */}
-                <section className="py-24 md:py-32 bg-black">
+                <section data-block="stories" id="stories" className="py-24 md:py-32 bg-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -647,56 +542,10 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== FAQ ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black" itemScope itemType="https://schema.org/FAQPage">
-                    <div className="max-w-4xl mx-auto px-6">
-                        <AnimatedSection className="text-center mb-16">
-                            <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                                {texts.faqTitle}
-                            </h2>
-                            <p className="text-xl text-gray-400">
-                                {texts.faqSubtitle}
-                            </p>
-                        </AnimatedSection>
-
-                        <div className="space-y-4">
-                            {texts.faqs.map((faq, index) => (
-                                <AnimatedSection key={index} delay={index * 50}>
-                                    <div
-                                        className="border border-white/10 rounded-2xl overflow-hidden hover:border-orange-500/30 transition-colors"
-                                        itemScope
-                                        itemProp="mainEntity"
-                                        itemType="https://schema.org/Question"
-                                    >
-                                        <button
-                                            onClick={() => setActiveAccordion(activeAccordion === index ? null : index)}
-                                            className="w-full flex items-center justify-between p-6 text-right bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
-                                        >
-                                            <h3 className="text-lg font-bold text-white pl-4" itemProp="name">
-                                                {faq.q}
-                                            </h3>
-                                            <ChevronDown
-                                                className={`w-6 h-6 text-orange-400 flex-shrink-0 transition-transform duration-300 ${activeAccordion === index ? 'rotate-180' : ''}`}
-                                            />
-                                        </button>
-                                        <div
-                                            className={`overflow-hidden transition-all duration-300 ease-out ${activeAccordion === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
-                                            itemScope
-                                            itemProp="acceptedAnswer"
-                                            itemType="https://schema.org/Answer"
-                                        >
-                                            <div className="p-6 pt-0 text-gray-400 leading-relaxed" itemProp="text">
-                                                {faq.a}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </AnimatedSection>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ProductFAQ items={texts.faqs} title={texts.faqTitle} intro={texts.faqSubtitle} />
 
                 {/* ==================== FINAL CTA - Product Style ==================== */}
-                <section className="py-24">
+                <section data-block="contact" id="contact" className="py-24">
                     <div className="max-w-5xl mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 1, y: 0 }}

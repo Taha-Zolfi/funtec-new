@@ -1,18 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import {
-  Phone, X, CheckCircle, ChevronDown, ChevronLeft, ArrowDown, Shield, TrendingUp,
-  Timer, Users, Cpu, Radio, Monitor, Eye, Volume2, Wifi, Zap, Factory,
-  Wrench, BadgeCheck, BarChart3, Banknote, Sparkles, Package, Crown, Calculator,
-  MessageCircle, Trophy, MapPin, FileText, Truck, GraduationCap, CreditCard,
-  Target, Award, Star, Quote, Building2, Gamepad2, Clock, ThumbsUp,
-  Layers, Lock, Settings, Flame, Ghost, Skull, Activity, AlertTriangle, Play, Maximize2
-} from 'lucide-react';
+import { Phone, CheckCircle, ChevronLeft, Shield, TrendingUp, Timer, Users, Cpu, Eye, Volume2, Factory, BadgeCheck, Sparkles, Package, MessageCircle, Trophy, MapPin, FileText, Truck, GraduationCap, CreditCard, Layers, Flame, Ghost, Skull, Activity, Play, Maximize2 } from 'lucide-react'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -48,20 +42,11 @@ const AnimatedCounter = ({ end, suffix = '', duration = 1400 }) => {
 const HorrorZonePage = ({ locale = 'fa' }) => {
   const { t: tProducts } = useTranslation('products');
   const [showPhoneModal, setShowPhoneModal] = useState(false);
-  const [openFaq, setOpenFaq] = useState(null);
-  const [showMobileCTA, setShowMobileCTA] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    const onScroll = () => setShowMobileCTA(window.scrollY > 650);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const contactNumbers = [
@@ -229,204 +214,51 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
     },
   ];
 
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
-
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'تجهیزات حریم وحشت و کلبه وحشت فان‌تک',
-    image: 'https://funtech.ir/horrorzone.webp',
-    description: 'تولید کننده تخصصی کلبه وحشت و تونل وحشت شهربازی با تجهیزات انیماترونیک و سناریوهای تعاملی.',
-    brand: { '@type': 'Brand', name: 'FunTec' },
-    offers: {
-      '@type': 'Offer',
-      priceCurrency: 'IRR',
-      price: '850000000',
-      availability: 'https://schema.org/InStock',
-      url: `https://funtech.ir/${locale}/products/حریم-وحشت`
-    }
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtech.ir/${locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtech.ir/${locale}/products` },
-      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'حریم وحشت' : 'Horror Zone', item: `https://funtech.ir/${locale}/products/حریم-وحشت` }
-    ]
-  };
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+
       <main dir="rtl" className="min-h-screen bg-[#020202] text-white">
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 1: HERO
         ═══════════════════════════════════════════════════════════════════ */}
-        <header ref={heroRef} className="relative min-h-[100svh] overflow-hidden flex items-center">
-          <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-            <Image
-              src="/horrorzone.webp"
-              alt="خرید و راه‌اندازی حریم وحشت و اتاق وحشت حرفه‌ای - لیست قیمت تجهیزات ۱۴۰۵"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover opacity-50 contrast-[1.2] grayscale-[0.3]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-[#020202]" />
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(220,38,38,0.15),transparent_70%)]" />
-          </motion.div>
-
-          <div className="relative z-10 mx-auto max-w-7xl px-6 pt-20 pb-16 w-full">
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-
-              {/* Hero Content */}
-              <motion.div
-                initial={{ opacity: 1, x: 0 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                className="lg:col-span-7"
-              >
-                <div className="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-4 py-1.5 backdrop-blur-md">
-                  <span className="h-2 w-2 rounded-full bg-red-600 animate-pulse" />
-                  <span className="text-xs font-bold text-red-400 tracking-wider">
-                    HORROR EXPERIENCE • ۱۴۰۵
-                  </span>
-                </div>
-
-                <h1 className="mt-6 text-5xl font-black leading-tight sm:text-6xl md:text-7xl drop-shadow-2xl">
-                  خرید و ساخت
-                  <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-red-500 via-orange-600 to-red-800 animate-gradient-x">
-                    کلبه وحشت و تونل وحشت
-                  </span>
-                </h1>
-
-                <p className="mt-6 text-lg sm:text-xl leading-relaxed text-slate-300 max-w-2xl drop-shadow-md">
-                  فان‌تک؛ برترین <strong>تولید کننده کلبه وحشت</strong> و عمارت‌های تسخیر شده در ایران.
-                  ارائه مناسب‌ترین <strong>قیمت تونل وحشت شهربازی</strong> با دکوراسیون سینمایی و <strong>دستگاه حریم وحشت</strong> هوشمند برای سودآوری تضمینی.
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-4">
-                  <button
-                    onClick={() => setShowPhoneModal(true)}
-                    className="group relative inline-flex items-center gap-3 rounded-2xl bg-gradient-to-r from-red-700 to-red-900 px-8 py-4 font-black text-white shadow-lg shadow-red-900/25 hover:shadow-red-600/40 hover:scale-105 transition-all duration-300 border border-red-500/30"
+        <ProductHero
+            locale={locale}
+            slug="حریم-وحشت"
+            intro="introduction"
+            features="highlights"
+            title={
+              <>
+                {' '}
+                خرید و ساخت <br /> <strong> کلبه وحشت و تونل وحشت </strong>{' '}
+              </>
+            }
+            lead={
+              <>
+                فان‌تک؛ برترین <strong>تولید کننده کلبه وحشت</strong> و عمارت‌های تسخیر شده در ایران. ارائه مناسب‌ترین{' '}
+                <strong>قیمت تونل وحشت شهربازی</strong> با دکوراسیون سینمایی و <strong>دستگاه حریم وحشت</strong>{' '}
+                هوشمند برای سودآوری تضمینی.
+              </>
+            }
+            facts={
+              <div className="mt-8 flex flex-wrap gap-3 text-xs sm:text-sm text-slate-400 font-medium">
+                {['گارانتی ۱۸ ماهه', 'طراحی ۳D رایگان', 'نصب در سراسر ایران', 'پشتیبانی ۱۰ ساله'].map((badge) => (
+                  <span
+                    key={badge}
+                    className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"
                   >
-                    <Phone className="h-5 w-5 transition-transform group-hover:rotate-12" />
-                    تماس با واحد فروش
-                  </button>
-
-                  <Link
-                    href={`/${locale}/catalogue`}
-                    className="inline-flex items-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-8 py-4 font-bold backdrop-blur-sm hover:bg-white/10 transition-all duration-300"
-                  >
-                    <Package className="h-5 w-5" />
-                    مشاهده کاتالوگ
-                  </Link>
-                </div>
-
-                <div className="mt-8 flex flex-wrap gap-3 text-xs sm:text-sm text-slate-400 font-medium">
-                  {['گارانتی ۱۸ ماهه', 'طراحی ۳D رایگان', 'نصب در سراسر ایران', 'پشتیبانی ۱۰ ساله'].map((badge) => (
-                    <span key={badge} className="flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
-                      <BadgeCheck className="h-3.5 w-3.5 text-red-500" />
-                      {badge}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-
-              {/* Hero Stats */}
-              <motion.aside
-                initial={{ opacity: 1, x: 0 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6, delay: 0.2 }}
-                className="lg:col-span-5 hidden lg:block"
-              >
-                <div className="relative rounded-[2rem] border border-white/10 bg-slate-900/40 backdrop-blur-xl p-8 shadow-2xl">
-                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-red-600/20 rounded-full blur-3xl animate-pulse" />
-
-                  <div className="grid grid-cols-2 gap-4">
-                    {[
-                      { icon: Trophy, v: 80, s: '+', t: 'پروژه موفق' },
-                      { icon: Shield, v: 18, s: '', t: 'ماه گارانتی' },
-                      { icon: TrendingUp, v: 90, s: '%', t: 'حاشیه سود' },
-                      { icon: Timer, v: 6, s: '', t: 'ماه ROI' },
-                    ].map((it, idx) => (
-                      <div key={idx} className="rounded-2xl border border-white/5 bg-white/5 p-5 text-center hover:bg-white/10 transition-colors">
-                        <div className="text-3xl font-black text-white mb-1">
-                          <AnimatedCounter end={it.v} suffix={it.s} />
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">{it.t}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-red-900/20 to-transparent border border-red-500/20">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="text-sm text-red-400 font-bold">تقاضای بازار (۱۴۰۵)</span>
-                      <Activity className="h-4 w-4 text-red-500" />
-                    </div>
-                    <div className="h-2 w-full bg-red-950/50 rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={{ width: '92%' }}
-                        transition={{ duration: 1.5, delay: 0.5 }}
-                        className="h-full bg-red-600 rounded-full"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Internal Links Section (New for SEO) */}
-                  <div className="mt-6 rounded-2xl border border-white/10 bg-gradient-to-br from-red-500/5 to-transparent p-6">
-                    <h3 className="font-black text-lg mb-4 flex items-center gap-2">
-                      <FileText className="h-5 w-5 text-red-400" />
-                      دانستنی‌های حریم وحشت
-                    </h3>
-                    <div className="space-y-3">
-                      <Link href={`/${locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
-                        <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات مدرن شهربازی</span>
-                        <ChevronLeft className="h-4 w-4 text-slate-500" />
-                      </Link>
-                      <Link href={`/${locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
-                        <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات شهربازی سرپوشیده</span>
-                        <ChevronLeft className="h-4 w-4 text-slate-500" />
-                      </Link>
-                      <Link href={`/${locale}/news/لیست-قیمت-تجهیزات-شهربازی-1405`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
-                        <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">لیست قیمت تجهیزات ۱۴۰۵</span>
-                        <ChevronLeft className="h-4 w-4 text-slate-500" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </motion.aside>
-            </div>
-          </div>
-        </header>
+                    <BadgeCheck className="h-3.5 w-3.5 text-red-500" />
+                    {badge}
+                  </span>
+                ))}
+              </div>
+            }
+          />
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 2: ABOUT & STANDARDS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="relative py-24 bg-[#020202]">
+        <section data-block="intro" className="relative py-24 bg-[#020202]" id="introduction">
           <div className="container mx-auto px-6">
             <div className="grid gap-16 lg:grid-cols-2 items-center">
 
@@ -500,14 +332,77 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
             </div>
           </div>
         </section>
+<details className="product-insights"><summary>اطلاعات سرمایه‌گذاری و راه‌اندازی حریم وحشت</summary><motion.aside
+                initial={{ opacity: 1, x: 0 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="lg:col-span-5 "
+              >
+                <div className="relative rounded-[2rem] border border-white/10 bg-slate-900/40 backdrop-blur-xl p-8 shadow-2xl">
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-red-600/20 rounded-full blur-3xl animate-pulse" />
+
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      { icon: Trophy, v: 80, s: '+', t: 'پروژه موفق' },
+                      { icon: Shield, v: 18, s: '', t: 'ماه گارانتی' },
+                      { icon: TrendingUp, v: 90, s: '%', t: 'حاشیه سود' },
+                      { icon: Timer, v: 6, s: '', t: 'ماه ROI' },
+                    ].map((it, idx) => (
+                      <div key={idx} className="rounded-2xl border border-white/5 bg-white/5 p-5 text-center hover:bg-white/10 transition-colors">
+                        <div className="text-3xl font-black text-white mb-1">
+                          <AnimatedCounter end={it.v} suffix={it.s} />
+                        </div>
+                        <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">{it.t}</div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="mt-6 p-4 rounded-2xl bg-gradient-to-r from-red-900/20 to-transparent border border-red-500/20">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm text-red-400 font-bold">تقاضای بازار (۱۴۰۵)</span>
+                      <Activity className="h-4 w-4 text-red-500" />
+                    </div>
+                    <div className="h-2 w-full bg-red-950/50 rounded-full overflow-hidden">
+                      <motion.div
+                        initial={{ width: 0 }}
+                        animate={{ width: '92%' }}
+                        transition={{ duration: 1.5, delay: 0.5 }}
+                        className="h-full bg-red-600 rounded-full"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Internal Links Section (New for SEO) */}
+                  <div className="mt-6 rounded-2xl border border-white/10 bg-gradient-to-br from-red-500/5 to-transparent p-6">
+                    <h3 className="font-black text-lg mb-4 flex items-center gap-2">
+                      <FileText className="h-5 w-5 text-red-400" />
+                      دانستنی‌های حریم وحشت
+                    </h3>
+                    <div className="space-y-3">
+                      <Link href={`/${locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                        <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات مدرن شهربازی</span>
+                        <ChevronLeft className="h-4 w-4 text-slate-500" />
+                      </Link>
+                      <Link href={`/${locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                        <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات شهربازی سرپوشیده</span>
+                        <ChevronLeft className="h-4 w-4 text-slate-500" />
+                      </Link>
+                      <Link href={`/${locale}/news/لیست-قیمت-تجهیزات-شهربازی-1405`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                        <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">لیست قیمت تجهیزات ۱۴۰۵</span>
+                        <ChevronLeft className="h-4 w-4 text-slate-500" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              </motion.aside></details>
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 3: TECH BENTO GRID
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-[#050505]">
+        <section data-block="effects" className="py-24 bg-[#050505]" id="highlights">
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-5xl font-black mb-4">تکنولوژی‌های <span className="text-red-600">وحشت</span></h2>
+              <Panorama image="horror-tunnel-entrance"><h2 className="text-3xl sm:text-5xl font-black mb-4">تکنولوژی‌های <span className="text-red-600">وحشت</span></h2></Panorama>
               <p className="text-slate-400 max-w-2xl mx-auto text-lg">مهندسی دقیق ترس با استفاده از آخرین دستاوردهای مکاترونیک</p>
             </div>
 
@@ -549,7 +444,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 4: PACKAGES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="packages" className="py-24 relative overflow-hidden">
+        <section data-block="packages" id="packages" className="py-24 relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-red-900/5 blur-[150px] rounded-full pointer-events-none" />
 
           <div className="container mx-auto px-6 relative z-10">
@@ -635,7 +530,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 5: SETUP STEPS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-[#020202]">
+        <section data-block="roadmap" id="roadmap" className="py-24 bg-[#020202]">
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-5xl font-black mb-4">نقشه راه <span className="text-red-600">اجرا</span></h2>
@@ -671,7 +566,8 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             AWWWWARDS STYLE FINAL CTA
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 relative overflow-hidden bg-[#020202]">
+        <ProductFAQ items={faqs} title="سوالات متداول حریم وحشت" />
+<section data-block="contact" id="contact" className="py-24 relative overflow-hidden bg-[#020202]">
           <div className="container mx-auto px-6">
             <motion.div
               initial={{ opacity: 1, y: 0 }}
@@ -737,38 +633,6 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
             </motion.div>
           </div>
         </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════
-            STICKY MOBILE CTA
-        ═══════════════════════════════════════════════════════════════════ */}
-        <AnimatePresence>
-          {showMobileCTA && (
-            <motion.div
-              initial={{ y: 100 }}
-              animate={{ y: 0 }}
-              exit={{ y: 100 }}
-              className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/5 bg-black/90 backdrop-blur-2xl p-4 lg:hidden"
-            >
-              <div className="flex gap-3">
-                <button
-                  onClick={() => setShowPhoneModal(true)}
-                  className="flex-1 rounded-2xl bg-red-600 py-4 font-black text-white shadow-lg"
-                >
-                  تماس با واحد فروش
-                </button>
-                <a
-                  href="https://wa.me/989194609590"
-                  className="flex-1 flex items-center justify-center rounded-2xl bg-emerald-600 py-4 font-black text-white shadow-lg"
-                >
-                  <MessageCircle className="h-5 w-5 mr-2" />
-                  واتس‌اپ
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="h-20 lg:hidden" />
       </main>
 
       {/* Phone Modal */}

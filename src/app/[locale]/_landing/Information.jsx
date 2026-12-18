@@ -1,3 +1,6 @@
+import QuestionSearch from './QuestionSearch'
+import Image from 'next/image'
+import { Newspaper, Factory, Boxes, Clapperboard, BookOpen, ChartNoAxesCombined } from 'lucide-react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -5,7 +8,8 @@ import {
   CircleHelp,
   Headset,
   Instagram,
-  MapPin,
+  Building2,
+  ChevronDown,
   MessageCircle,
   Phone,
   Plus,
@@ -40,21 +44,45 @@ const labels = {
 export function Directory({ locale, t }) {
   return (
     <nav className={i.index} aria-label={t.links}>
-      <a href="#news">{t.news}</a>
-      <a href="#about">{t.about}</a>
-      <a href="#products">{t.nav.products}</a>
-      <a href="#video">{t.hero.video}</a>
-      <a href="#faq">{t.faqTitle}</a>
-      <a href="#guide">{labels[locale][0]}</a>
-      <a href="#revenue">{labels[locale][3]}</a>
-      <a href="#contact">{t.nav.contact}</a>
+      <a href="#news">
+        <Newspaper size={19} />
+        {t.news}
+      </a>
+      <a href="#about">
+        <Factory size={19} />
+        {t.about}
+      </a>
+      <a href="#products">
+        <Boxes size={19} />
+        {t.nav.products}
+      </a>
+      <a href="#video">
+        <Clapperboard size={19} />
+        {t.hero.video}
+      </a>
+      <a href="#faq">
+        <CircleHelp size={19} />
+        {t.faqTitle}
+      </a>
+      <a href="#guide">
+        <BookOpen size={19} />
+        {labels[locale][0]}
+      </a>
+      <a href="#revenue">
+        <ChartNoAxesCombined size={19} />
+        {labels[locale][3]}
+      </a>
+      <a href="#contact">
+        <Phone size={19} />
+        {t.nav.contact}
+      </a>
     </nav>
   )
 }
 
-export function Answers({ items, investors = false }) {
+function Answers({ items }) {
   return (
-    <div className={investors ? i.investors : i.answers}>
+    <div className={i.answers}>
       {items.map(({ question, answer }) => (
         <details key={question} open>
           <summary>
@@ -73,28 +101,36 @@ export function Questions({ locale, home, t }) {
   return (
     <section className={s.section} id="faq" aria-labelledby="faq-title">
       <div className={s.wrap}>
-        <div className={s.heading}>
-          <div className={s.kicker}>
-            <CircleHelp size={17} />
-            {home.faqBadge}
+        <div className={i.help}>
+          <div className={i.companion}>
+            <div className={i.figure}>
+              <Image src="/images/landing/answers.webp" alt="" width={300} height={300} unoptimized />
+            </div>
+            <div className={s.kicker}>
+              <CircleHelp size={17} />
+              {home.faqBadge}
+            </div>
+            <h2 id="faq-title">
+              {home.faqTitlePart1} <span>{home.faqTitleHighlight}</span>
+            </h2>
+            <p>{home.faqSubtitle}</p>
+            <QuestionSearch locale={locale} />
           </div>
-          <h2 id="faq-title">
-            {home.faqTitlePart1} <span>{home.faqTitleHighlight}</span>
-          </h2>
-          <p>{home.faqSubtitle}</p>
-        </div>
-        <Answers items={home.faqs} />
-        <div className={i.buying}>
-          <h3>{t.faqSubtitle}</h3>
-          {t.questions.map(([question, answer]) => (
-            <details key={question}>
-              <summary>
-                {question}
-                <Plus size={19} />
-              </summary>
-              <p>{answer}</p>
-            </details>
-          ))}
+          <div id="qa-list">
+            <Answers items={home.faqs} />
+            <div className={i.buying}>
+              <h3>{t.faqSubtitle}</h3>
+              {t.questions.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>
+                    {question}
+                    <Plus size={19} />
+                  </summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
         <div className={s.strip}>
           <MessageCircle size={31} />
@@ -112,56 +148,89 @@ export function Questions({ locale, home, t }) {
   )
 }
 
+const otherLines = {
+  fa: 'شماره‌های دیگر',
+  en: 'More numbers',
+  ar: 'أرقام أخرى',
+}
+
+function phoneHref(phone) {
+  return 'tel:' + phone.replace(/[\s-]/g, '').replace(/^0/, '+98')
+}
+
+function phoneLabel(phone) {
+  return phone
+    .replace(/[\s-]/g, '')
+    .replace(/^(021)(\d{4})(\d{4})$/, '$1 $2 $3')
+    .replace(/^(09\d{2})(\d{3})(\d{4})$/, '$1 $2 $3')
+    .replace(/^(\+98)(21)(\d{4})(\d{4})$/, '$1 $2 $3 $4')
+    .replace(/^(\+98)(9\d{2})(\d{3})(\d{4})$/, '$1 $2 $3 $4')
+}
+
 export function Contact({ locale, contact, t }) {
   const url = (path) => getUrl(locale, path)
   return (
-    <section className={s.section} id="contact" aria-labelledby="contact-title">
+    <section className={[s.section, i.contact].join(' ')} id="contact" aria-labelledby="contact-title">
       <div className={s.wrap}>
-        <div className={s.heading}>
-          <div className={s.kicker}>
-            <Phone size={16} />
-            {t.nav.contact}
-          </div>
-          <h2 id="contact-title">{contact.mainTitle}</h2>
-          <p>{contact.subtitle}</p>
-        </div>
-        <div className={i.departments}>
-          {contact.departments.map(({ title, phones }, index) => (
-            <div key={title}>
-              <h3>
-                {index === 0 ? <Users /> : <Headset />}
-                {title}
-              </h3>
-              <div className={i.phones}>
-                {phones.map((phone) => (
-                  <a key={phone} dir="ltr" href={'tel:' + phone.replace(/[\s-]/g, '').replace(/^0/, '+98')}>
-                    <Phone size={17} />
-                    {phone}
-                  </a>
-                ))}
-              </div>
+        <div className={i.reception}>
+          <div className={i.support}>
+            <div className={i.headphones}>
+              <Image src="/images/landing/concierge.webp" alt="" width={300} height={300} unoptimized />
             </div>
-          ))}
-        </div>
-        <div className={i.addresses}>
-          {contact.addresses.map(({ title, text }) => (
-            <address key={title}>
-              <h3>
-                <MapPin />
-                {title}
-              </h3>
-              <p>{text}</p>
-            </address>
-          ))}
-          <div>
-            <h3>{contact.socialTitle}</h3>
-            {contact.socialLinks.map(({ href, handle, icon }) => (
-              <a href={href} key={href} dir="ltr">
-                {icon === 'FaInstagram' ? <Instagram /> : <Send />}
-                {handle}
-              </a>
+            <h2 id="contact-title">{locale === 'fa' ? 'ارتباط با ما' : contact.mainTitle}</h2>
+            <p>{contact.subtitle}</p>
+            <div className={i.social} role="group" aria-label={contact.socialTitle}>
+              {contact.socialLinks.map(({ href, handle, icon }) => (
+                <a href={href} key={href} dir="ltr">
+                  {icon === 'FaInstagram' ? <Instagram size={19} /> : <Send size={18} />}
+                  {handle}
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className={i.departments}>
+            {contact.departments.map(({ title, phones: [primary, ...others] }, index) => (
+              <div key={title}>
+                <h3>
+                  {index === 0 ? <Users size={20} /> : <Headset size={20} />}
+                  {title}
+                </h3>
+                <a className={i.direct} href={phoneHref(primary)}>
+                  <bdi dir="ltr">{phoneLabel(primary)}</bdi>
+                  <span>
+                    <Phone size={23} />
+                  </span>
+                </a>
+                {others.length > 0 && (
+                  <details>
+                    <summary aria-label={otherLines[locale] + ' ' + title}>
+                      {otherLines[locale]}
+                      <ChevronDown size={16} />
+                    </summary>
+                    <div className={i.phones}>
+                      {others.map((phone) => (
+                        <a key={phone} dir="ltr" href={phoneHref(phone)}>
+                          <Phone size={15} />
+                          {phoneLabel(phone)}
+                        </a>
+                      ))}
+                    </div>
+                  </details>
+                )}
+              </div>
             ))}
           </div>
+        </div>
+        <div className={i.addresses}>
+          {contact.addresses.map(({ title, text }, index) => (
+            <address key={title}>
+              <span>{index === 0 ? <Building2 /> : <Factory />}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            </address>
+          ))}
         </div>
         <footer className={i.footer}>
           <a href={url('/')} aria-label="FunTec" className={s.logo} />
@@ -169,11 +238,13 @@ export function Contact({ locale, contact, t }) {
             {contact.footerText}
             <small>{contact.copyright}</small>
           </div>
-          <a href={url('/products')}>{t.nav.products}</a>
-          <a href="/funtec-products.pdf">{t.nav.catalogue}</a>
-          <a href={url('/about')}>{t.nav.about}</a>
-          <a href={url('/news')}>{t.nav.news}</a>
-          <a href={url('/contact')}>{t.nav.contact}</a>
+          <nav aria-label={t.links}>
+            <a href={url('/products')}>{t.nav.products}</a>
+            <a href="/funtec-products.pdf">{t.nav.catalogue}</a>
+            <a href={url('/about')}>{t.nav.about}</a>
+            <a href={url('/news')}>{t.nav.news}</a>
+            <a href={url('/contact')}>{t.nav.contact}</a>
+          </nav>
           <a href="#top" aria-label={t.top}>
             <ArrowUp />
           </a>

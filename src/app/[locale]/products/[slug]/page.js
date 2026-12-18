@@ -33,7 +33,7 @@ async function getHeroSlides(pageSlug, locale) {
   }
 }
 
-// Import Client Components directly
+import Detail from '../_detail/Detail'
 import LaserTagPage from '../لیزر-تگ/LaserTagPage';
 import LaserMazePage from '../لیزر-ماز/LaserMazePage';
 import HorrorZonePage from '../حریم-وحشت/HorrorZonePage';
@@ -54,7 +54,7 @@ import { generateMetadata as generateHorrorCinemaMetadata } from '../سینما-
 import { generateMetadata as generateEscapeRoomMetadata } from '../اتاق-فرار/page';
 import { generateMetadata as generateAtashneshanMetadata } from '../آتش-نشان/page';
 import { generateMetadata as generateKidsPlayMetadata } from '../خانه-کودک/page';
-import { generateMetadata as generateExcavatorMetadata } from '../بیل-مکانیکی/product-metadata';
+import { generateMetadata as generateExcavatorMetadata } from '../بیل-مکانیکی/page';
 import { generateMetadata as generateShootingGameFourPlayerMetadata } from '../تیراندازی-چهار-نفره/page';
 import { generateMetadata as generateFunTouchMetadata } from '../فان-تاچ/page';
 import { generateMetadata as generateBasketballArenaMetadata } from '../بسکتبال-شهربازی/page';
@@ -224,12 +224,9 @@ export default async function ProductDetailsPage(props) {
       locale={locale}
       resources={resources}
     >
-      <main className="productdetail2-page-container">
-        <Navbar2 locale={locale} />
-        <ProductPageShell slug={slug} locale={locale}>
-          <Component locale={locale} slides={heroSlides} />
-        </ProductPageShell>
-      </main>
+      <Detail slug={slug} locale={locale}>
+        <Component locale={locale} slides={heroSlides} />
+      </Detail>
     </TranslationsProvider>
   );
 

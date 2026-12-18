@@ -1,17 +1,60 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import ProductMenu from './ProductMenu'
+import { ChevronDown, Menu, X, Globe2, Check, Boxes, BookOpen, Phone, House, Users } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import s from './landing.module.css'
 
 const languages = { fa: 'فارسی', en: 'English', ar: 'العربية' }
 
-export default function Header({ locale, nav, products }) {
+// Leave Tab and Escape to the disclosure and the header's focus management.
+function moveInMenu(event) {
+  const { key, currentTarget, target } = event
+  if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(key)) return
+  const links = Array.from(currentTarget.querySelectorAll('a'))
+  const from = links.indexOf(target)
+  if (from < 0 && (key === 'Home' || key === 'End')) return
+  event.preventDefault()
+  currentTarget.open = true
+  let next = from + (key === 'ArrowDown' ? 1 : -1)
+  if (key === 'Home') next = 0
+  if (key === 'End' || (from < 0 && key === 'ArrowUp')) next = links.length - 1
+  links[(next + links.length) % links.length].focus()
+}
+
+export default function Header({ locale, nav, products, featured, currentPath = '/' }) {
   const header = useRef(null)
   const toggle = useRef(null)
   const [open, setOpen] = useState(false)
   const url = (path) => getUrl(locale, path)
+
+  function prepareMenu(event) {
+    // Let the browser use the real sizes/srcset rather than downloading a
+    // different candidate from a separate Image object.
+    for (const image of header.current.querySelectorAll('nav img[loading="lazy"]')) {
+      if (!event) image.fetchPriority = 'low'
+      image.loading = 'eager'
+    }
+  }
+
+  useEffect(() => {
+    if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)) return
+    let idle
+    function schedule() {
+      if (document.hidden) return
+      if (window.requestIdleCallback) idle = window.requestIdleCallback(() => prepareMenu(), { timeout: 1500 })
+      else idle = setTimeout(prepareMenu, 200)
+    }
+    if (document.readyState === 'complete') schedule()
+    else window.addEventListener('load', schedule, { once: true })
+    return () => {
+      window.removeEventListener('load', schedule)
+      if (idle === undefined) return
+      if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
+      else clearTimeout(idle)
+    }
+  }, [])
 
   useEffect(() => {
     const root = header.current
@@ -19,8 +62,10 @@ export default function Header({ locale, nav, products }) {
     function onScroll() {
       const current = Math.max(0, window.scrollY)
       if (current > 20 && Math.abs(current - previous) < 8) return
-      root.dataset.scrolled = String(current > 20)
-      root.dataset.away = String(current > 135 && previous < current)
+      const scrolled = String(current > 20)
+      const away = String(current > 135 && previous < current)
+      if (root.dataset.scrolled !== scrolled) root.dataset.scrolled = scrolled
+      if (root.dataset.away !== away) root.dataset.away = away
       previous = current
     }
     onScroll()
@@ -42,7 +87,13 @@ export default function Header({ locale, nav, products }) {
         setOpen(false)
         toggle.current.focus()
       }
-      if (!root.contains(event.target) || link) setOpen(false)
+      if (
+        event.target === root ||
+        !root.contains(event.target) ||
+        link ||
+        event.target.closest('details')?.classList.contains(s.language)
+      )
+        setOpen(false)
     }
     document.addEventListener('keydown', dismiss)
     document.addEventListener('click', dismiss)
@@ -60,6 +111,8 @@ export default function Header({ locale, nav, products }) {
         <a href={url('/')} aria-label="FunTec" className={s.logo} />
         <button
           ref={toggle}
+          onPointerDown={prepareMenu}
+          onFocus={prepareMenu}
           type="button"
           className={s.toggle}
           aria-label={open ? nav.close : nav.menu}
@@ -76,49 +129,59 @@ export default function Header({ locale, nav, products }) {
           aria-label={nav.menu}
           data-open={open}
         >
-          <a href={url('/')} aria-current="page">
+          <a href={url('/')} aria-current={currentPath === '/' ? 'page' : undefined}>
+            <House size={19} />
             {nav.home}
           </a>
-          <details>
-            <summary>
+          <details
+            onKeyDown={moveInMenu}
+            onPointerEnter={prepareMenu}
+            onFocus={prepareMenu}
+            onPointerDown={prepareMenu}
+          >
+            <summary aria-current={currentPath === '/products' ? 'page' : currentPath.startsWith('/products/') ? 'location' : undefined}>
+              <Boxes size={19} />
               {nav.products}
               <ChevronDown size={15} />
             </summary>
-            <div className={s.dropdown}>
-              {products.map((item) => (
-                <a key={item.slug} href={url('/products/' + item.slug)}>
-                  <img loading="lazy" src={item.images[0]} width="56" height="44" alt="" />
-                  {item.name}
-                </a>
-              ))}
-              <a href="/funtec-products.pdf">{nav.catalogue} PDF</a>
-              <a className={s.all} href={url('/products')}>
-                {nav.all}
-              </a>
-            </div>
+            <ProductMenu locale={locale} nav={nav} products={products} featured={featured} />
           </details>
-          <a href={url('/news')}>{nav.news}</a>
-          <a href={url('/about')}>{nav.about}</a>
-          <a href={url('/contact')}>{nav.contact}</a>
+          <a href={url('/news')}>
+            <BookOpen size={19} />
+            {nav.news}
+          </a>
+          <a href={url('/about')}>
+            <Users size={19} />
+            {nav.about}
+          </a>
+          <a href={url('/contact')}>
+            <Phone size={19} />
+            {nav.contact}
+          </a>
         </nav>
         <div dir={locale === 'en' ? 'ltr' : 'rtl'} className={s.tools}>
-          <details className={s.language}>
+          <details className={s.language} onKeyDown={moveInMenu}>
             <summary aria-label={languages[locale] + ' · ' + nav.language}>
               <img width="23" height="16" src={'/' + locale + 'flag.webp'} alt="" />
               <span>{languages[locale]}</span>
               <ChevronDown size={14} />
             </summary>
             <div className={s.dropdown}>
+              <div className={s.languageTitle}>
+                <Globe2 size={17} />
+                {nav.language}
+              </div>
               {Object.entries(languages).map(([code, name]) => (
                 <a
                   key={code}
-                  href={getUrl(code, '/')}
+                  href={getUrl(code, currentPath)}
                   hrefLang={code}
                   lang={code}
                   aria-current={code === locale ? 'page' : undefined}
                 >
-                  <img width="23" height="16" src={'/' + code + 'flag.webp'} alt="" />
-                  {name}
+                  <img loading="lazy" width="23" height="16" src={'/' + code + 'flag.webp'} alt="" />
+                  <span>{name}</span>
+                  {code === locale ? <Check size={17} /> : <small>{code.toUpperCase()}</small>}
                 </a>
               ))}
             </div>

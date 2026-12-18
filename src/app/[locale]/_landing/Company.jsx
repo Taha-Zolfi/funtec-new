@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Photo from './Photo'
 import { Factory, ShieldCheck, Compass, Wrench, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import s from './landing.module.css'
@@ -254,6 +255,15 @@ export default function Company({ locale, t }) {
 
           <div className={a.guideColumns}>
             <article>
+              <div className={s.crop}>
+                <Photo
+                  alt=""
+                  width={500}
+                  height={280}
+                  src="/kids-club-softplay.webp"
+                  sizes="(max-width:820px) 92vw,30vw"
+                />
+              </div>
               <h4>
                 {locale === 'fa'
                   ? '۱. تجهیزات شهربازی سرپوشیده؛ سودآوری بالا در تمام فصول'
@@ -282,6 +292,15 @@ export default function Company({ locale, t }) {
             </article>
 
             <article>
+              <div className={s.crop}>
+                <Photo
+                  alt=""
+                  width={500}
+                  height={280}
+                  src="/laser-tag-profit-hero.webp"
+                  sizes="(max-width:820px) 92vw,30vw"
+                />
+              </div>
               <h4>
                 {locale === 'fa'
                   ? '۲. سیستم‌های های‌تک و پرهیجان؛ لیزرتگ و اتاق وحشت'
@@ -309,6 +328,15 @@ export default function Company({ locale, t }) {
             </article>
 
             <article>
+              <div className={s.crop}>
+                <Photo
+                  alt=""
+                  width={500}
+                  height={280}
+                  src="/setup-cost-plan.webp"
+                  sizes="(max-width:820px) 92vw,30vw"
+                />
+              </div>
               <h4>
                 {locale === 'fa'
                   ? '۳. گارانتی طلایی، تأمین قطعات و خدمات پس از فروش'

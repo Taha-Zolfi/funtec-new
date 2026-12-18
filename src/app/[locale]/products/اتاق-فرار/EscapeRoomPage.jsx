@@ -1,11 +1,12 @@
 "use client"
 
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { useEffect, useRef, useState, lazy, Suspense, memo } from 'react'
-import dynamic from 'next/dynamic'
-import { Phone, X, Lock, CheckCircle, Package } from 'lucide-react'
+import { useEffect, useRef, useState, lazy } from 'react'
+
+import { Phone, Lock, CheckCircle, Package } from 'lucide-react'
 import './EscapeRoomPage.css'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
 
@@ -39,8 +40,6 @@ const highlightText = (text) => {
 
     return highlightedText;
 }
-
-
 
 const EscapeRoomPage = ({ locale = 'fa' }) => {
     const { t } = useTranslation('home')
@@ -83,7 +82,7 @@ const EscapeRoomPage = ({ locale = 'fa' }) => {
             aboutTitle: 'اتاق فرار چیست؟ سفری به دنیای معما و هیجان',
             aboutText: `
                 <p><strong>اتاق فرار (Escape Room)</strong> یا اسکیپ روم، یک بازی ماجراجویی فیزیکی و ذهنی است که در آن بازیکنان در قالب یک تیم، وارد محیطی با تم و داستان مشخص می‌شوند. هدف بازی ساده اما چالش‌برانگیز است: با استفاده از سرنخ‌ها، حل معماها و پردازش اطلاعات محیطی، راه خروج را در زمان محدود (معمولاً ۶۰ تا ۹۰ دقیقه) پیدا کنید.</p>
-                
+
                 <p>اما اتاق‌های فرار طراحی شده توسط <strong>فان‌تک</strong> فراتر از قفل و کلیدهای معمولی هستند. ما با تلفیق هنر سناریونویسی، دکوراسیون سینمایی و تکنولوژی‌های پیشرفته الکترونیکی (IoT)، نسل جدیدی از اسکیپ روم‌ها را خلق می‌کنیم که بازیکنان را در عمق داستان غرق می‌کند. در اتاق‌های ما، دیوارها حرکت می‌کنند، اشیاء با اراده شما جابجا می‌شوند و هر تصمیم شما می‌تواند پایان داستان را تغییر دهد.</p>
 
                 <h3>چرا اتاق فرار پرطرفدارترین تفریح گروهی است؟</h3>
@@ -424,63 +423,24 @@ Our equipment includes smart central control system, diverse electronic and mech
     return (
         <>
             {/* Schema.org Structured Data */}
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{
-                    __html: JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Product",
-                        "name": texts.heroTitle,
-                        "description": texts.aboutText,
-                        "image": ["/escaperoom_hero.webp"],
-                        "brand": {
-                            "@type": "Brand",
-                            "name": "فان‌تک | FunTec"
-                        },
-                        "offers": {
-                            "@type": "Offer",
-                            "availability": "https://schema.org/InStock",
-                            "priceCurrency": "IRR"
-                        }
-                    })
-                }}
-            />
 
-            <div className="escape-room-page">
+            <div role="main" className="escape-room-page">
                 {/* Hero Section */}
-                <section className="er-hero" ref={el => sectionRefs.current.hero = el}>
-                    <div className="er-hero-background">
-                        <Image
-                            src="/escaperoom_hero.webp"
-                            alt={locale === 'fa' ? 'طراحی و راه‌اندازی اتاق فرار هوشمند با تجهیزات پیشرفته | فان‌تک' : 'Smart Escape Room Design and Setup with Advanced Equipment | FunTec'}
-                            fill
-                            priority
-                            className="er-hero-image"
-                            sizes="100vw"
-                        />
-                        <div className="er-hero-overlay" />
-                    </div>
-                    <div className="er-hero-content">
-                        <div className="er-hero-badge">PROFESSIONAL ESCAPE ROOM</div>
-                        <h1 className="er-hero-title">{texts.heroTitle}</h1>
-                        <p className="er-hero-subtitle">{texts.heroSubtitle}</p>
-                        <p className="er-hero-description">{texts.heroDescription}</p>
-                        <div className="er-hero-actions">
-                            <Link href={`/${locale}/catalogue`} className="er-btn-primary">
-                                {texts.cta}
-                            </Link>
-                            <button
-                                onClick={() => setShowPhoneModal(true)}
-                                className="er-btn-secondary"
-                            >
-                                {texts.ctaSecondary}
-                            </button>
-                        </div>
-                    </div>
-                </section>
+                <ProductHero
+                    locale={locale}
+                    slug="اتاق-فرار"
+                    intro="introduction"
+                    features="highlights"
+                    title={<> {texts.heroTitle} </>}
+                    lead={
+                      <>
+                        {texts.heroSubtitle} {texts.heroDescription}
+                      </>
+                    }
+                  />
 
                 {/* About Section */}
-                <section className="er-about" ref={el => sectionRefs.current.about = el}>
+                <section data-block="intro" className="er-about" ref={el => sectionRefs.current.about = el} id="introduction">
                     <div className="container">
                         <div className="er-about-grid">
                             <div className="er-about-content">
@@ -502,7 +462,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Why Choose Section */}
-                <section className="er-why-choose" ref={el => sectionRefs.current.why = el}>
+                <section data-block="strengths" id="strengths" className="er-why-choose" ref={el => sectionRefs.current.why = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.whyChooseTitle}</h2>
                         <div className="er-features-grid">
@@ -518,9 +478,9 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Themes Section */}
-                <section className="er-themes" ref={el => sectionRefs.current.themes = el}>
+                <section data-block="genres" id="genres" className="er-themes" ref={el => sectionRefs.current.themes = el}>
                     <div className="container">
-                        <h2 className="er-section-title center">{texts.themesTitle}</h2>
+                        <Panorama image="escape_room_horror_corridor"><h2 className="er-section-title center">{texts.themesTitle}</h2></Panorama>
                         <div className="er-themes-grid">
                             {texts.themes.map((theme, index) => (
                                 <div key={index} className="er-theme-card">
@@ -534,7 +494,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Features Section with Images */}
-                <section className="er-features-detail" ref={el => sectionRefs.current.features = el}>
+                <section data-block="systems" className="er-features-detail" ref={el => sectionRefs.current.features = el} id="highlights">
                     <div className="container">
                         <h2 className="er-section-title center">{texts.featuresTitle}</h2>
                         <div className="er-features-detail-grid">
@@ -565,7 +525,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Control System Section */}
-                <section className="er-control" ref={el => sectionRefs.current.control = el}>
+                <section data-block="control" id="control" className="er-control" ref={el => sectionRefs.current.control = el}>
                     <div className="container">
                         <div className="er-control-grid">
                             <div className="er-control-image">
@@ -592,7 +552,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Specifications Section */}
-                <section className="er-specs" ref={el => sectionRefs.current.specs = el}>
+                <section data-block="specs" id="specs" className="er-specs" ref={el => sectionRefs.current.specs = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.specsTitle}</h2>
                         <div className="er-specs-grid">
@@ -608,7 +568,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Lobby/Scenarios Image Section */}
-                <section className="er-showcase" ref={el => sectionRefs.current.showcase = el}>
+                <section data-block="photos" id="photos" aria-label={{ fa: 'تصاویر اتاق فرار', en: 'Escape room gallery', ar: 'صور غرفة الهروب' }[locale]} className="er-showcase" ref={el => sectionRefs.current.showcase = el}>
                     <div className="container">
                         <div className="er-showcase-grid">
                             <div className="er-showcase-item">
@@ -642,7 +602,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Benefits Section */}
-                <section className="er-benefits" ref={el => sectionRefs.current.benefits = el}>
+                <section data-block="benefits" id="benefits" className="er-benefits" ref={el => sectionRefs.current.benefits = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.benefitsTitle}</h2>
                         <div className="er-benefits-grid">
@@ -657,7 +617,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Usage Section */}
-                <section className="er-usage" ref={el => sectionRefs.current.usage = el}>
+                <section data-block="venues" id="venues" className="er-usage" ref={el => sectionRefs.current.usage = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.usageTitle}</h2>
                         <div className="er-usage-grid">
@@ -672,22 +632,10 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* FAQ Section */}
-                <section className="er-faq" ref={el => sectionRefs.current.faq = el}>
-                    <div className="container">
-                        <h2 className="er-section-title center">{texts.faqTitle}</h2>
-                        <div className="er-faq-grid">
-                            {texts.faqs.map((faq, index) => (
-                                <div key={index} className="er-faq-item">
-                                    <h3 className="er-faq-question">{faq.q}</h3>
-                                    <p className="er-faq-answer">{faq.a}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+                <ProductFAQ items={texts.faqs} title={texts.faqTitle} />
 
                 {/* Final CTA - Product Style */}
-                <section className="py-24">
+                <section data-block="contact" id="contact" className="py-24">
                     <div className="container mx-auto px-4">
                         <motion.div
                             initial={{ opacity: 1, y: 0 }}

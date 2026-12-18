@@ -3,6 +3,7 @@ import { getCatalogue } from '@/lib/catalogue'
 import { serializeJsonLd } from '@/lib/serializeJsonLd'
 import Header from './_landing/Header'
 import Hero from './_landing/Hero'
+import ViewportEffects from './_landing/ViewportEffects'
 import News from './_landing/News'
 import Company from './_landing/Company'
 import { Products, Arena } from './_landing/Products'
@@ -37,13 +38,7 @@ export default async function LandingPage({ params }) {
   ])
   const products = getCatalogue(locale)
   const video = videoCopy(locale)
-  const faq = home.seoSection.faq
-  const investors = [1, 2, 3].map((n) => ({ question: faq['q' + n], answer: faq['a' + n] }))
-  const questions = [
-    ...home.faqs,
-    ...t.questions.map(([question, answer]) => ({ question, answer })),
-    ...investors,
-  ]
+  const questions = [...home.faqs, ...t.questions.map(([question, answer]) => ({ question, answer }))]
   const schema = homeSchema(locale, products, questions, home.seoSection, video, contact)
   const common = { locale, t }
 
@@ -67,7 +62,12 @@ export default async function LandingPage({ params }) {
       <a className={s.skip} href="#main">
         {t.skip}
       </a>
-      <Header nav={t.nav} locale={locale} products={[products[2], products[0], products[1], products[6]]} />
+      <Header
+        nav={t.nav}
+        locale={locale}
+        featured={t.featured}
+        products={[products[0], products[1], products[2], products[6]]}
+      />
       <main id="main">
         <Hero t={t.hero} locale={locale} />
         <Directory {...common} />
@@ -76,8 +76,9 @@ export default async function LandingPage({ params }) {
         <Products {...common} products={products} content={home.productsSection} />
         <Arena locale={locale} video={video} />
         <Questions {...common} home={home} />
-        <Guide locale={locale} guide={home.seoSection} investors={investors} />
+        <Guide locale={locale} guide={home.seoSection} />
         <Contact {...common} contact={contact} />
+        <ViewportEffects />
       </main>
     </div>
   )

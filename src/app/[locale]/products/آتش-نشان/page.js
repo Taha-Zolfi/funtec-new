@@ -1,13 +1,17 @@
 import AtashneshanPage from './AtashneshanPage'
 import initTranslations from '../../../i18n'
 import TranslationsProvider from '../../../components/TranslationsProvider'
-import Navbar2 from '../../home2/Navbar2'
+import Detail, { detailMetadata } from '../_detail/Detail'
 import { siteUrl, getUrl } from '@/lib/utils'
-import ProductPageShell from '@/app/admin/components/ProductPageShell'
 
 const i18nNamespaces = ['common', 'home', 'products']
 
 export async function generateMetadata({ params }) {
+  const { locale } = await params
+  return detailMetadata(locale, 'آتش-نشان', await originalMetadata({ params }))
+}
+
+async function originalMetadata({ params }) {
     const { locale } = await params
 
     const metadata = {
@@ -88,10 +92,9 @@ export default async function AtashneshanProductPage({ params }) {
             locale={locale}
             resources={resources}
         >
-            <Navbar2 locale={locale} />
-            <ProductPageShell slug="آتش-نشان" locale={locale}>
+            <Detail slug="آتش-نشان" locale={locale}>
               <AtashneshanPage locale={locale} />
-            </ProductPageShell>
+            </Detail>
         </TranslationsProvider>
     )
 }

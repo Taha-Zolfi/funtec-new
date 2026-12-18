@@ -10,7 +10,8 @@ export function specifications(locale, mainProducts) {
           : ar
             ? 'معدات الملاهي الداخلية'
             : 'Indoor Amusement Equipment',
-      image: '/lasertag.webp',
+      image: '/laser-tag-profit-hero.webp',
+      model: 'lasertag-vest',
       specs:
         locale === 'fa'
           ? [
@@ -29,7 +30,8 @@ export function specifications(locale, mainProducts) {
       ...mainProducts.laserMaze,
       category:
         locale === 'fa' ? 'بازی‌های حرکتی و مهارتی' : ar ? 'ألعاب الحركة والمهارة' : 'Agility & Skill Maze',
-      image: '/lasermaze.webp',
+      image: '/laser-maze-detail.webp',
+      model: 'lasermaze-cube',
       specs:
         locale === 'fa'
           ? [
@@ -62,7 +64,8 @@ export function specifications(locale, mainProducts) {
           : ar
             ? 'تجارب الرعب والمغامرة'
             : 'Horror Walkthrough & Escape',
-      image: '/horrorzone.webp',
+      image: '/horror-tunnel-entrance.webp',
+      model: 'horror-mask',
       specs:
         locale === 'fa'
           ? [
@@ -86,6 +89,7 @@ export function specifications(locale, mainProducts) {
       ...mainProducts.horrorCinema,
       category: locale === 'fa' ? 'سینماهای چندبعدی و VR' : ar ? 'سينما متعددة الأبعاد' : 'Multi-D Motion Cinema',
       image: '/horrorcinema.webp',
+      model: 'cinema',
       specs:
         locale === 'fa'
           ? [

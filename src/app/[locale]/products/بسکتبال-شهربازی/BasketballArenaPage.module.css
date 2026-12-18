@@ -414,3 +414,25 @@
 @media (prefers-reduced-motion: reduce) {
   .page *, .page *::before, .page *::after { transition-duration: .01ms !important; }
 }
+
+/* Keep all five controls in view and use the colour of the corresponding lane. */
+.scoreLane.red {--accent:var(--red)}
+.scoreLane.magenta {--accent:var(--magenta)}
+.scoreLane.green {--accent:var(--green)}
+.scoreLane.blue {--accent:var(--blue)}
+.scoreboard,.scenarioLayout,.scenarioTabs,.dimensionsCard,.finalCtaInner {background:#121b32}
+.scoreboardTop,.scenarioFeature {background:#10182c}
+.scenarioSection .sectionHeader {display:block}
+.sectionHeader > p {max-width:680px;color:#c1cde3;font-size:16px}
+.sectionHeader .sectionEyebrow {margin-bottom:14px}
+.comparisonTable {margin-inline:0}
+@media(max-width:920px) {
+  .scoreLanes {grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;padding:8px;overflow:visible}
+  .scoreLane {min-height:145px;border-radius:12px;padding:13px 3px 8px;justify-content:space-between}
+  .scoreLane strong {font-size:clamp(23px,6.6vw,36px);margin:0}
+  .scoreLane span,.scoreLane small {white-space:normal;line-height:1.55;font-size:12px;margin:0}
+  .scoreboardTop {grid-template-columns:1fr auto auto;gap:8px}
+  .scoreboardTop p {display:block;font-size:12px}
+  .scoreboardTop button {min-height:44px}
+  .scenarioTab {font-size:14px}
+}
