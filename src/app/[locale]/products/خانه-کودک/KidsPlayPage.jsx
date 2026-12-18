@@ -171,20 +171,21 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                 {/* ═══════════════════════════════════════════════════════════════════
                     FEATURES GRID
                 ═══════════════════════════════════════════════════════════════════ */}
-                <section id="features" className="py-24 relative">
+                <section data-block="strengths" id="features" className="py-24 relative">
                     <div className="container mx-auto px-6">
+                        <h2 className="mb-6">{{fa:'مزایای تجهیزات خانه کودک', en:'Benefits of indoor play equipment', ar:'مزايا تجهيزات ألعاب الأطفال'}[locale]}</h2>
                         <motion.div
-                            initial={{ opacity: 0 }}
+                            initial={false}
                             whileInView={{ opacity: 1 }}
                             className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
                         >
                             {features.map((f, i) => (
                                 <motion.div
                                     key={i}
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ delay: i * 0.1 }}
-                                    className={`p-6 rounded-3xl border ${f.border} ${f.bg} hover:bg-slate-900 transition-colors group cursor-pointer`}
+                                    className={`p-6 rounded-3xl border ${f.border} ${f.bg} hover:bg-slate-900 transition-colors group`}
                                 >
                                     <div className={`${f.color} mb-4 transform group-hover:scale-110 transition-transform`}>{f.icon}</div>
                                     <h3 className="text-xl font-black text-white mb-2">{f.title}</h3>
@@ -198,7 +199,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                 {/* ═══════════════════════════════════════════════════════════════════
                     PRODUCT SHOWCASE (BENTO)
                 ═══════════════════════════════════════════════════════════════════ */}
-                <section className="py-24 bg-slate-900 overflow-hidden">
+                <section data-block="collection" id="collection" className="py-24 bg-slate-900 overflow-hidden">
                     <div className="container mx-auto px-6">
                         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                             <div>
@@ -219,13 +220,13 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent p-10 flex flex-col justify-end">
                                     <div className="bg-pink-600 w-fit px-3 py-1 rounded-lg text-xs font-bold text-white mb-3">پرفروش‌ترین</div>
                                     <h3 className="text-3xl font-black text-white mb-2">سازه ماجراجویی (تجهیزات خانه کودک)</h3>
-                                    <p className="text-slate-200 line-clamp-2">مهیج‌ترین بازی های کودکان شهربازی شامل سرسره، استخر توپ و موانع ایمن.</p>
+                                    <p className="text-slate-200">مهیج‌ترین بازی های کودکان شهربازی شامل سرسره، استخر توپ و موانع ایمن.</p>
                                 </div>
                             </div>
 
                             {/* Small Item 1 - Crane */}
                             <div className="md:col-span-4 md:row-span-1 relative rounded-[2.5rem] overflow-hidden group shadow-xl border border-white/5">
-                                <Image src="/modern-park-guide.webp" alt="جرثقیل دستی کودکان" fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                                <Image src="/bil1.webp" alt="جرثقیل دستی کودکان" fill className="object-cover transition-transform duration-700 group-hover:scale-110" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent p-8 flex flex-col justify-end">
                                     <h3 className="text-xl font-black text-white mb-1">جرثقیل دستی کودکان</h3>
                                     <p className="text-xs text-slate-300">محبوب‌ترین دستگاه خانه کودک</p>
@@ -234,8 +235,8 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
 
                             {/* Small Item 2 - Interactive */}
                             <div className="md:col-span-4 md:row-span-1 relative rounded-[2.5rem] overflow-hidden group shadow-xl border border-white/5">
-                                <Image src="/kids-club-softplay.webp" alt="بازی های گروهی شهربازی" fill className="object-cover transition-transform duration-700 group-hover:scale-110 grayscale" />
-                                <div className="absolute inset-0 bg-purple-600/80 p-8 flex flex-col justify-center items-center text-center group-hover:bg-purple-600/90 transition-colors">
+                                <Image src="/basketball-action.webp" alt="بازی های گروهی شهربازی" fill className="object-cover transition-transform duration-700 group-hover:scale-110 grayscale" />
+                                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent p-8 flex flex-col justify-center items-center text-center group-hover:bg-purple-600/90 transition-colors">
                                     <Zap className="w-12 h-12 text-white mb-4 animate-pulse" />
                                     <h3 className="text-xl font-black text-white mb-2">بازی های گروهی</h3>
                                     <p className="text-xs text-purple-100">تفریحات تیمی شهربازی مدرن</p>
@@ -248,7 +249,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                 {/* ═══════════════════════════════════════════════════════════════════
                     PRICING & PACKAGES
                 ═══════════════════════════════════════════════════════════════════ */}
-                <section className="py-24 relative">
+                <section data-block="packages" id="packages" className="py-24 relative">
                     <div className="container mx-auto px-6">
                         <div className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -303,7 +304,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                 {/* ═══════════════════════════════════════════════════════════════════
                     SEO MEGA CONTENT SECTION (Targeted Keywords)
                 ═══════════════════════════════════════════════════════════════════ */}
-                <section id="seo-content" className="py-24 bg-slate-900 overflow-hidden relative border-t border-slate-800">
+                <section data-block="kids-guide" id="seo-content" className="py-24 bg-slate-900 overflow-hidden relative border-t border-slate-800">
                     <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-pink-500/5 rounded-full blur-[120px] -mr-40 -mt-40 pointer-events-none" />
 
                     <div className="container mx-auto px-6 max-w-5xl relative z-10">
@@ -431,7 +432,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                 {/* ═══════════════════════════════════════════════════════════════════
                     SECTION 11: FINAL CTA
                 ═══════════════════════════════════════════════════════════════════ */}
-                <section className="py-24">
+                <section data-block="contact" id="contact" className="py-24">
                     <div className="mx-auto max-w-5xl px-4">
                         <motion.div
                             initial={{ opacity: 1, y: 0 }}

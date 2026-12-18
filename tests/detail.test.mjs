@@ -28,8 +28,18 @@ for (const locale of ['fa', 'en', 'ar']) {
         const html = await response.text()
         const canonical = new URL(link, 'https://funtec.ir').href
         assert.equal(html.match(/<h1\b/g)?.length, 1, link)
-      assert.equal(html.match(/<main\b|role="main"/g)?.length, 1, link)
+        assert.equal(html.match(/<main\b|role="main"/g)?.length, 1, link)
         assert.ok(html.includes('id="related"'), link)
+        const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(([, id]) => id)
+        const sections = [...html.matchAll(/<section\b[^>]*data-block="[^"]+"[^>]*>/g)]
+        assert.ok(sections.length >= 5, link)
+        for (const [section] of sections) {
+          const id = section.match(/\sid="([^"]+)"/)?.[1]
+          assert.ok(id && ids.filter((value) => value === id).length === 1, link + ' ' + id)
+        }
+        for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) {
+          assert.ok(ids.includes(target), link + ' missing #' + target)
+        }
         titles.add(html.match(/<title>(.*?)<\/title>/s)[1])
         assert.equal(html.match(/rel="canonical" href="([^"]+)"/)[1], canonical, link)
         const data = [...html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs)].flatMap(

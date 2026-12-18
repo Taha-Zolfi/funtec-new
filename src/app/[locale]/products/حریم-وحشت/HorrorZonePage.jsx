@@ -1,6 +1,6 @@
 'use client';
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -258,7 +258,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 2: ABOUT & STANDARDS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="relative py-24 bg-[#020202]" id="introduction">
+        <section data-block="intro" className="relative py-24 bg-[#020202]" id="introduction">
           <div className="container mx-auto px-6">
             <div className="grid gap-16 lg:grid-cols-2 items-center">
 
@@ -399,10 +399,10 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 3: TECH BENTO GRID
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-[#050505]" id="highlights">
+        <section data-block="effects" className="py-24 bg-[#050505]" id="highlights">
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-5xl font-black mb-4">تکنولوژی‌های <span className="text-red-600">وحشت</span></h2>
+              <Panorama image="horror-tunnel-entrance"><h2 className="text-3xl sm:text-5xl font-black mb-4">تکنولوژی‌های <span className="text-red-600">وحشت</span></h2></Panorama>
               <p className="text-slate-400 max-w-2xl mx-auto text-lg">مهندسی دقیق ترس با استفاده از آخرین دستاوردهای مکاترونیک</p>
             </div>
 
@@ -444,7 +444,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 4: PACKAGES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="packages" className="py-24 relative overflow-hidden">
+        <section data-block="packages" id="packages" className="py-24 relative overflow-hidden">
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] bg-red-900/5 blur-[150px] rounded-full pointer-events-none" />
 
           <div className="container mx-auto px-6 relative z-10">
@@ -530,7 +530,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 5: SETUP STEPS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-[#020202]">
+        <section data-block="roadmap" id="roadmap" className="py-24 bg-[#020202]">
           <div className="container mx-auto px-6">
             <div className="text-center mb-16">
               <h2 className="text-3xl sm:text-5xl font-black mb-4">نقشه راه <span className="text-red-600">اجرا</span></h2>
@@ -567,7 +567,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
             AWWWWARDS STYLE FINAL CTA
         ═══════════════════════════════════════════════════════════════════ */}
         <ProductFAQ items={faqs} title="سوالات متداول حریم وحشت" />
-<section className="py-24 relative overflow-hidden bg-[#020202]">
+<section data-block="contact" id="contact" className="py-24 relative overflow-hidden bg-[#020202]">
           <div className="container mx-auto px-6">
             <motion.div
               initial={{ opacity: 1, y: 0 }}

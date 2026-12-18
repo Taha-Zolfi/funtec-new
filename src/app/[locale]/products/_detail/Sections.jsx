@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { useRef } from 'react'
+import { useRef, useEffect } from 'react'
 import {
   BookOpen,
   ChevronLeft,
@@ -160,5 +160,49 @@ export function ProductFAQ({ items, title, intro }) {
         ))}
       </div>
     </section>
+  )
+}
+
+// Keep all copy in the initial HTML, including chapters reached from saved links.
+export function Chapters({ items }) {
+  const book = useRef(null)
+  useEffect(() => {
+    function reveal() {
+      const chapter = document.getElementById(location.hash.slice(1))
+      if (chapter && book.current?.contains(chapter) && chapter.tagName === 'DETAILS') {
+        chapter.open = true
+        chapter.scrollIntoView({ block: 'start' })
+      }
+    }
+    reveal()
+    window.addEventListener('hashchange', reveal)
+    return () => window.removeEventListener('hashchange', reveal)
+  }, [])
+  return (
+    <article ref={book} className={s.chapters}>
+      {items.map(({ id, title, paragraphs }, index) => (
+        <details key={id} id={id} open={index === 0}>
+          <summary>
+            <h3>
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              {title}
+              <Plus size={18} />
+            </h3>
+          </summary>
+          {paragraphs.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
+        </details>
+      ))}
+    </article>
+  )
+}
+
+export function Panorama({ image, children }) {
+  return (
+    <div className={s.panorama}>
+      <Image src={'/' + image + '.webp'} alt="" fill sizes="(max-width:760px) 95vw, 55vw" />
+      <div>{children}</div>
+    </div>
   )
 }

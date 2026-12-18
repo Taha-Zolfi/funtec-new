@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -493,7 +493,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
           />
 
         {/* About Section */}
-        <section className="hc-about" ref={el => sectionRefs.current.about = el} id="introduction">
+        <section data-block="intro" className="hc-about" ref={el => sectionRefs.current.about = el} id="introduction">
           <div className="container">
             <div className="hc-about-grid">
               <div className="hc-about-content">
@@ -516,7 +516,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Features Section */}
-        <section className="hc-features" ref={el => sectionRefs.current.features = el} id="highlights">
+        <section data-block="strengths" className="hc-features" ref={el => sectionRefs.current.features = el} id="highlights">
           <div className="container">
             <h2 className="hc-section-title center">{texts.featuresTitle}</h2>
             <div className="hc-features-grid">
@@ -532,7 +532,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Company Section */}
-        <section className="hc-company" ref={el => sectionRefs.current.company = el}>
+        <section data-block="company" id="company" className="hc-company" ref={el => sectionRefs.current.company = el}>
           <div className="container">
             <h2 className="hc-section-title center">{texts.companyTitle}</h2>
             <div className="hc-company-content">
@@ -542,7 +542,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Why Choose Section */}
-        <section className="hc-why-choose" ref={el => sectionRefs.current.why = el}>
+        <section data-block="reasons" id="reasons" className="hc-why-choose" ref={el => sectionRefs.current.why = el}>
           <div className="container">
             <h2 className="hc-section-title center">{texts.whyChooseTitle}</h2>
             <div className="hc-why-choose-grid">
@@ -557,7 +557,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Specifications Section */}
-        <section className="hc-specs" ref={el => sectionRefs.current.specs = el}>
+        <section data-block="specs" id="specs" className="hc-specs" ref={el => sectionRefs.current.specs = el}>
           <div className="container">
             <h2 className="hc-section-title center">{texts.specsTitle}</h2>
             <div className="hc-specs-grid">
@@ -573,7 +573,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Usage Section */}
-        <section className="hc-usage" ref={el => sectionRefs.current.usage = el}>
+        <section data-block="venues" id="venues" className="hc-usage" ref={el => sectionRefs.current.usage = el}>
           <div className="container">
             <h2 className="hc-section-title center">{texts.usageTitle}</h2>
             <div className="hc-usage-grid">
@@ -588,9 +588,9 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         </section>
 
         {/* Benefits Section */}
-        <section className="hc-benefits" ref={el => sectionRefs.current.benefits = el}>
+        <section data-block="benefits" id="benefits" className="hc-benefits" ref={el => sectionRefs.current.benefits = el}>
           <div className="container">
-            <h2 className="hc-section-title center">{texts.benefitsTitle}</h2>
+            <Panorama image="horror-makeup-actor"><h2 className="hc-section-title center">{texts.benefitsTitle}</h2></Panorama>
             <div className="hc-benefits-grid">
               {texts.benefits.map((benefit, index) => (
                 <div key={index} className="hc-benefit-item">
@@ -606,7 +606,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         <ProductFAQ items={texts.faqs} title={texts.faqTitle} />
 
         {/* Final CTA - Product Style */}
-        <section className="py-24">
+        <section data-block="contact" id="contact" className="py-24">
           <div className="container mx-auto px-4">
             <motion.div
               initial={{ opacity: 1, y: 0 }}

@@ -1,0 +1,874 @@
+/* Chapters shared by the product templates. Keep these rules out of the catalogue and hero. */
+.product-story[data-game] [data-block] {
+  --wash: color-mix(in srgb, var(--tone) 9%, #10172b);
+  --line-tone: color-mix(in srgb, var(--tone) 30%, transparent);
+  --panel: linear-gradient(132deg, #141e36, #10162b);
+  scroll-margin-top: 78px;
+  overflow-wrap: anywhere;
+}
+.product-story [data-block] :is(.text-slate-400, .text-gray-400, .text-gray-500) {
+  color: #b6c4df;
+}
+.product-story
+  [data-block]
+  :is(.text-amber-400, .text-purple-400, .text-red-600, .text-orange-400, .text-sky-400) {
+  color: var(--tone);
+}
+.product-story [data-block] .text-center:has(> h2) > p {
+  text-wrap: pretty;
+}
+.product-story [data-block] :is(.grid, .flex) > * {
+  min-width: 0;
+}
+.product-story
+  [data-block]
+  :is(
+    .er-about-image,
+    .hc-about-image,
+    .er-control-image,
+    .er-showcase-item,
+    .img-frame,
+    .ft-clean-story-media
+  ) {
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+.product-story
+  [data-block]
+  :is(
+    .er-highlight,
+    .hc-highlight,
+    .er-feature-detail-title,
+    .er-theme-title,
+    .er-spec-value,
+    .hc-spec-value,
+    .er-feature-detail-list li::before
+  ) {
+  color: var(--tone);
+}
+.product-story
+  [data-block]
+  :is(
+    .er-feature-card,
+    .hc-feature-card,
+    .er-theme-card,
+    .er-feature-detail-card,
+    .er-spec-card,
+    .hc-spec-card,
+    .ft-clean-mode,
+    .feature-card,
+    .tech-block,
+    .specs-card,
+    .cost-card,
+    .hc-why-item,
+    .er-benefit-item,
+    .hc-benefit-item,
+    .hc-usage-item,
+    .er-usage-item
+  ),
+.product-story [data-block] :is(.grid > div, .grid > div > .group):has(> h3),
+.product-story [data-block='effects'] .grid > .group:has(h3),
+.product-story [data-block='stories'] .grid > div > .relative {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 21px;
+  box-shadow: inset 0 1px #ffffff08;
+}
+.product-story [data-block] div:has(> svg) + h3 {
+  line-height: 1.55;
+}
+.product-story [data-block] :is(.er-feature-number, .hc-feature-number, .er-theme-icon, .fc-icon),
+.product-story
+  [data-block]:is(
+    [data-block='venues'],
+    [data-block='equipment'],
+    [data-block='effects'],
+    [data-block='scenarios']
+  )
+  div:has(> svg):has(+ h3) {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  background: var(--wash);
+  border: 1px solid var(--line-tone);
+  color: var(--tone);
+  box-shadow: none;
+  padding: 0;
+  border-radius: 15px;
+  font-size: 21px;
+}
+.product-story [data-block] div:has(+ h3) > svg {
+  color: var(--tone);
+}
+.product-story [data-block] :is(.er-feature-title, .hc-feature-title, .er-theme-title) {
+  font-size: 21px;
+  line-height: 1.65;
+}
+.product-story
+  [data-block]
+  :is(.er-feature-desc, .hc-feature-desc, .er-theme-desc, .hc-company-text, .feature-card p) {
+  color: #c1cde3;
+  font-size: 16px;
+}
+.product-story [data-block] :is(.er-feature-detail-content, .er-control-content, .hc-company-content) {
+  background: transparent;
+}
+.product-story
+  [data-block]
+  :is(
+    .er-spec-icon,
+    .hc-spec-icon,
+    .er-benefit-icon,
+    .hc-benefit-icon,
+    .er-usage-icon,
+    .hc-usage-icon,
+    .hc-why-icon
+  ) {
+  color: var(--tone);
+  background: var(--wash);
+}
+.product-story
+  [data-block]
+  :is(
+    .er-spec-icon,
+    .hc-spec-icon,
+    .er-benefit-icon,
+    .hc-benefit-icon,
+    .er-usage-icon,
+    .hc-usage-icon,
+    .hc-why-icon
+  )
+  svg {
+  color: inherit;
+}
+.product-story [data-block] :is(.er-spec-value, .hc-spec-value) {
+  font-size: 18px;
+}
+.product-story [data-block] :is(.er-spec-title, .hc-spec-title) {
+  font-size: 15px;
+  color: #c5d2e7;
+}
+.product-story [data-block] :is(.er-showcase-overlay, .er-showcase-item:hover .er-showcase-overlay) {
+  opacity: 1;
+  transform: none;
+  background: linear-gradient(transparent 25%, #080c1cda);
+  align-items: end;
+  padding: 18px;
+}
+.product-story [data-block] .ft-clean-mode-grid {
+  gap: 12px;
+  border: 0;
+}
+.product-story [data-block] .ft-clean-mode {
+  padding: 22px;
+}
+.product-story
+  [data-block]
+  :is(.ft-clean-checks, .ft-clean-specs-grid, .ft-clean-mode-tag, .ft-clean-story-note) {
+  color: #d8e2f6;
+}
+.product-story
+  [data-block]
+  :is(
+    .ft-clean-mode p,
+    .ft-clean-feature p,
+    .ft-clean-heading p,
+    .ft-clean-story-copy p,
+    .ft-clean-seo-heading p
+  ) {
+  color: #c2cce3;
+  font-size: 16px;
+}
+.product-story [data-block] .ft-clean-feature svg {
+  border-radius: 12px;
+  background: var(--wash);
+  color: var(--tone);
+  padding: 9px;
+}
+.product-story [data-block] .ft-clean-feature-number {
+  color: var(--tone);
+}
+.product-story [data-block] .ft-clean-feature-grid {
+  margin-top: 24px;
+}
+.product-story [data-block] .ft-clean-story-media {
+  min-height: 320px;
+}
+.product-story [data-block='guide'] nav {
+  background: #121b32;
+  border-color: var(--edge);
+}
+.product-story [data-block='guide'] nav a {
+  color: #ced9ee;
+}
+.product-story [data-block='guide'] nav a:hover {
+  color: var(--tone);
+  background: var(--wash);
+}
+.product-story [data-block] [data-compare] {
+  background: #10182b;
+  border: 1px solid var(--edge);
+  overflow: hidden;
+  border-radius: 20px;
+}
+.product-story [data-compare] > div:first-child {
+  background: #1b2642;
+  color: white;
+}
+.product-story [data-compare] > div > :nth-child(2) {
+  color: var(--tone);
+  background: var(--wash);
+  border-color: var(--edge);
+}
+.product-story [data-compare] > div > :nth-child(3) {
+  color: #c7d2e7;
+}
+.product-story [data-block='packages'] > div > .grid > div:has(button) {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--edge);
+  background: var(--panel);
+  border-radius: 24px;
+  box-shadow: none;
+  scale: 1;
+}
+.product-story [data-block='packages'] > div > .grid > div:has(> .absolute) {
+  background: linear-gradient(155deg, var(--wash), #10172b 66%);
+  border-color: var(--tone);
+}
+.product-story [data-block='packages'] > div > .grid > div:has(button) > .absolute,
+.product-story [data-block='packages'] > div > .grid > div:has(> .absolute) button {
+  background: var(--tone);
+  color: #091125;
+  box-shadow: none;
+}
+.product-story [data-block='packages'] .grid button {
+  background: #202e4a;
+  border-radius: 15px;
+  box-shadow: none;
+  min-height: 50px;
+  color: #fff;
+}
+.product-story [data-block='packages'] .grid ul {
+  flex: 1;
+}
+.product-story [data-block='contact'] > div > .relative:has(> .absolute) {
+  border-radius: 28px;
+  border: 1px solid var(--line-tone);
+  box-shadow: none;
+}
+.product-story [data-block='contact'] > div > .relative > .absolute > div {
+  background:
+    linear-gradient(165deg, #070e20b8, #10182df5 70%),
+    radial-gradient(ellipse at top, var(--tone), transparent);
+}
+.product-story [data-block='contact'] :is(.relative.p-10, .relative.p-12) > div:has(> svg:only-child) {
+  background: var(--wash);
+  color: var(--tone);
+}
+.product-story
+  [data-block='contact']
+  :is(.relative.p-10, .relative.p-12, .cta-btns, .ft-clean-cta-inner)
+  :is(button, a) {
+  padding: 15px 24px;
+  border: 1px solid #ffffff42;
+  box-shadow: none;
+  border-radius: 40px;
+  font-size: 16px;
+  background: #151e37;
+  color: white;
+}
+.product-story
+  [data-block='contact']
+  :is(.relative.p-10, .relative.p-12, .cta-btns, .ft-clean-cta-inner)
+  button {
+  background: var(--tone);
+  color: #071023;
+  border-color: transparent;
+}
+.product-story [data-block='contact'] :is(.ft-clean-cta-inner, .cta-inner) {
+  background: var(--panel);
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  padding: clamp(22px, 4vw, 60px);
+}
+.product-story [data-block='contact'] :is(.cta-inner, .ft-clean-cta-inner) p {
+  color: #c6d3e9;
+}
+.product-story [data-block='roadmap'] .grid > div:has(h3) {
+  border-inline-start: 3px solid var(--tone);
+}
+.product-story [data-block='roadmap'] .grid > div > div:first-child > div:first-child {
+  border-color: var(--line-tone);
+  background: var(--wash);
+}
+.product-story [data-block='roadmap'] .grid svg {
+  color: var(--tone);
+}
+.product-story [data-block='stories'] .grid > div > .relative {
+  background: linear-gradient(150deg, var(--wash), #10172b 70%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-story
+    [data-block]
+    :is(
+      .grid > div,
+      .grid > div > .group,
+      .er-feature-card,
+      .hc-feature-card,
+      .feature-card,
+      .ft-clean-mode
+    ):has(> h3):hover {
+    transform: translateY(-3px);
+    border-color: var(--line-tone);
+  }
+  .product-story [data-block] :is(a, button):hover {
+    filter: brightness(1.12);
+  }
+}
+
+/* A criterion spans both answers. The wider value columns stay adjacent in RTL. */
+@media (max-width: 760px) {
+  .product-story [data-block] [data-compare] > div {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+    width: auto;
+    padding: 0;
+    gap: 0;
+    align-items: stretch;
+    border: 0;
+    background: transparent;
+  }
+  .product-story [data-block] [data-compare] > div > * {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 12px 9px;
+    font-size: 14px;
+    line-height: 1.75;
+    border: 0;
+    gap: 5px;
+  }
+  .product-story [data-compare] > div svg {
+    flex: none;
+    margin: 0;
+    width: 15px;
+    height: 15px;
+  }
+  .product-story [data-block] [data-compare] > div > :first-child {
+    grid-column: 1/-1;
+    color: #fff;
+    font-weight: 800;
+    padding: 8px;
+    background: #1b2640;
+    border-block: 1px solid var(--edge);
+  }
+  .product-story [data-block] [data-compare] > div:first-child > * {
+    font-weight: 850;
+    font-size: 15px;
+  }
+  .product-story [data-block] [data-compare] > div > :nth-child(2) {
+    border-inline-end: 1px solid var(--line-tone);
+  }
+  .product-story [data-block] > :is(.px-4, .px-6, .container, .ex-container) {
+    width: 100%;
+    padding-inline: clamp(16px, 4.6vw, 24px);
+  }
+  .product-story [data-block] :is(.mb-12, .mb-14, .mb-16, .mb-20, .section-head, .ft-clean-heading) {
+    margin-bottom: 24px;
+  }
+  .product-story [data-block] :is(.gap-16, .gap-12, .gap-10) {
+    gap: 24px;
+  }
+  .product-story [data-block] :is(.grid, .features-grid, .tech-blocks, .ft-clean-mode-grid) {
+    gap: 12px;
+  }
+  .product-story [data-block] :is(.text-xl, .text-lg):is(p) {
+    font-size: 16px;
+  }
+  .product-story [data-block] :is(.text-center, .section-head, .ft-clean-heading):has(h2) p {
+    font-size: 15px;
+  }
+  .product-story [data-block] :is(.p-10, .p-8, .p-7, .p-6) {
+    padding: 19px;
+    border-radius: 20px;
+  }
+  .product-story [data-block] :is(.grid > div, .grid > div > .group):has(> h3) p {
+    font-size: 15px;
+    margin-block: 7px 0;
+  }
+  .product-story [data-block] :is(.grid > div, .grid > div > .group):has(> h3) h3 {
+    font-size: 18px;
+    margin-block: 0;
+    line-height: 1.6;
+  }
+  .product-story [data-block] .grid > div > .group > p + div {
+    margin-top: 12px;
+  }
+  .product-story [data-block] .grid > div > .group > p + div span {
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+  .product-story
+    [data-block]
+    :is(.er-feature-card, .hc-feature-card, .er-theme-card, .feature-card, .ft-clean-feature),
+  .product-story
+    [data-block]:is(
+      [data-block='equipment'],
+      [data-block='venues'],
+      [data-block='models'],
+      [data-block='scenarios'],
+      [data-block='effects'],
+      [data-block='strengths']
+    )
+    :is(div, .group):has(> div + h3 + p) {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 0 12px;
+    align-items: center;
+    align-content: start;
+    padding: 17px;
+    text-align: start;
+  }
+  .product-story
+    [data-block]
+    :is(
+      .er-feature-card,
+      .hc-feature-card,
+      .er-theme-card,
+      .feature-card,
+      .ft-clean-feature,
+      .grid > div,
+      .group
+    )
+    > p,
+  .product-story [data-block] .group > p + div {
+    grid-column: 1/-1;
+  }
+  .product-story [data-block] :is(.er-feature-number, .hc-feature-number, .er-theme-icon, .fc-icon),
+  .product-story [data-block] :is(.grid > div, .group) > div:has(svg):has(+ h3) {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    place-items: center;
+  }
+  .product-story
+    [data-block]
+    :is(.er-feature-card, .hc-feature-card, .er-theme-card, .feature-card, .ft-clean-feature)
+    h3 {
+    font-size: 18px;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .product-story
+    [data-block]
+    :is(.er-feature-desc, .hc-feature-desc, .er-theme-desc, .feature-card p, .ft-clean-feature p) {
+    font-size: 15px;
+    margin: 10px 0 0;
+    text-align: start;
+  }
+  .product-story
+    [data-block]
+    :is(
+      .er-features-grid,
+      .hc-features-grid,
+      .er-themes-grid,
+      .er-specs-grid,
+      .hc-specs-grid,
+      .er-benefits-grid,
+      .hc-benefits-grid,
+      .er-usage-grid,
+      .hc-usage-grid,
+      .hc-why-choose-grid,
+      .er-features-detail-grid,
+      .er-showcase-grid
+    ) {
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .product-story [data-block] :is(.er-specs-grid, .hc-specs-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .product-story [data-block] :is(.er-spec-card, .hc-spec-card) {
+    padding: 16px 8px;
+  }
+  .product-story [data-block] :is(.er-spec-title, .hc-spec-title) {
+    margin-bottom: 5px;
+    font-size: 13px;
+  }
+  .product-story [data-block] :is(.er-spec-value, .hc-spec-value) {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  .product-story [data-block] :is(.er-spec-icon, .hc-spec-icon) {
+    margin: 0 auto 10px;
+    width: 40px;
+    height: 40px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+  }
+  .product-story
+    [data-block]
+    :is(.er-benefit-item, .hc-benefit-item, .er-usage-item, .hc-usage-item, .hc-why-item) {
+    padding: 13px 15px;
+    gap: 12px;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    text-align: start;
+    flex-direction: row;
+  }
+  .product-story
+    [data-block]
+    :is(.er-benefit-icon, .hc-benefit-icon, .er-usage-icon, .hc-usage-icon, .hc-why-icon) {
+    flex: none;
+    margin: 0;
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+  }
+  .product-story
+    [data-block]
+    :is(.er-benefit-text, .hc-benefit-text, .er-usage-text, .hc-usage-text, .hc-why-text) {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  .product-story [data-block] :is(.er-feature-detail-content, .hc-company-content) {
+    padding: 17px;
+  }
+  .product-story [data-block] :is(.er-feature-detail-image, .er-showcase-item) {
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+  .product-story [data-block] .er-feature-detail-title {
+    font-size: 21px;
+  }
+  .product-story [data-block] .er-feature-detail-list li {
+    font-size: 15px;
+    padding-block: 10px;
+  }
+  .product-story
+    [data-block]
+    :is(.er-control-grid, .er-about-grid, .hc-about-grid, .tech-grid, .two-col, .gr-grid) {
+    gap: 22px;
+  }
+  .product-story [data-block] .ft-clean-feature {
+    padding: 19px 0;
+  }
+  .product-story [data-block] .ft-clean-feature svg {
+    margin: 0;
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .product-story [data-block] .ft-clean-feature-number {
+    position: absolute;
+    inset: auto;
+    inset-inline-end: 0;
+    top: 21px;
+  }
+  .product-story [data-block] .ft-clean-feature h3 {
+    padding-inline-end: 37px;
+  }
+  .product-story [data-block] .ft-clean-mode {
+    padding: 16px;
+    gap: 10px;
+  }
+  .product-story [data-block] .ft-clean-mode-head {
+    flex-direction: row;
+  }
+  .product-story
+    [data-block]
+    :is(.ft-clean-table, .ft-clean-feature-grid, .ft-clean-mode-grid, .ft-clean-seo-layout) {
+    margin-top: 22px;
+  }
+  .product-story [data-block] .ft-clean-story-media {
+    min-height: 0;
+    height: auto;
+    aspect-ratio: 1.35;
+  }
+  .product-story [data-block] .ft-clean-heading {
+    gap: 12px;
+  }
+  .product-story [data-block] .ft-clean-section-inner {
+    width: calc(100% - 36px);
+  }
+  .product-story [data-block] .stats-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .product-story [data-block] .stat-item {
+    padding: 16px 5px;
+    background: var(--panel);
+    border-radius: 16px;
+    border: 1px solid var(--edge);
+  }
+  .product-story [data-block] .stat-item strong {
+    font-size: 27px;
+  }
+  .product-story [data-block] .fc-tag {
+    grid-row: 3;
+    grid-column: 1/-1;
+    justify-self: start;
+    margin: 12px 0 0;
+    font-size: 12px;
+    border-radius: 8px;
+  }
+  .product-story [data-block] :is(.tech-block, .specs-card, .cost-card, .review-card) {
+    padding: 17px;
+  }
+  .product-story [data-block] .weather-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+  }
+  .product-story [data-block] .weather-chip {
+    flex: 1;
+    padding: 10px;
+    font-size: 13px;
+  }
+  .product-story [data-block='laser-intro'] article > div:first-child {
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .product-story [data-block='laser-intro'] article p {
+    font-size: 16px;
+    color: #c5d2e7;
+  }
+  .product-story [data-block='laser-intro'] article .grid > div {
+    padding: 12px;
+  }
+  .product-story [data-block='laser-intro'] article .grid {
+    gap: 8px;
+  }
+  .product-story [data-block='effects'] .grid > .group {
+    padding: 0;
+  }
+  .product-story [data-block='effects'] .grid > .group > div h3 {
+    font-size: 18px;
+    margin: 0;
+  }
+  .product-story [data-block='effects'] .grid > .group > div p {
+    font-size: 15px;
+    grid-column: 1/-1;
+    margin-top: 10px;
+  }
+  .product-story [data-block='packages'] > div > .grid {
+    gap: 32px;
+  }
+  .product-story [data-block='packages'] > div > .grid > div:has(button) {
+    padding: 26px 18px 18px;
+    transform: none;
+  }
+  .product-story [data-block='packages'] > div > .grid > div:has(button) > .absolute {
+    white-space: nowrap;
+    max-width: 95%;
+    font-size: 13px;
+  }
+  .product-story [data-block='packages'] :is(.mb-8, .mb-10) {
+    margin-bottom: 18px;
+  }
+  .product-story [data-block='packages'] .grid button {
+    padding: 12px;
+    font-size: 16px;
+  }
+  .product-story [data-block='packages'] ul li {
+    font-size: 15px;
+  }
+  .product-story [data-block='roadmap'] .grid {
+    padding-inline-start: 18px;
+    position: relative;
+  }
+  .product-story [data-block='roadmap'] .grid:before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 2px;
+    inset-block: 31px;
+    background: var(--line-tone);
+    width: 1px;
+  }
+  .product-story [data-block='roadmap'] .grid > div {
+    position: relative;
+    overflow: visible;
+    border-inline-start: 1px solid var(--edge);
+  }
+  .product-story [data-block='roadmap'] .grid > div:before {
+    content: '';
+    position: absolute;
+    inset-inline-start: -21px;
+    top: 29px;
+    width: 9px;
+    height: 9px;
+    background: var(--tone);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px var(--wash);
+  }
+  .product-story [data-block='roadmap'] .grid > div > div:first-child {
+    margin: 0 0 10px;
+  }
+  .product-story [data-block='roadmap'] .grid > div > div:first-child > div:first-child {
+    padding: 9px;
+  }
+  .product-story [data-block='roadmap'] .grid > div > div:first-child > div:first-child svg {
+    width: 21px;
+    height: 21px;
+  }
+  .product-story [data-block='kids-guide'] .prose > div {
+    margin-bottom: 28px;
+  }
+  .product-story [data-block='kids-guide'] .prose :is(h3, h2.flex) {
+    font-size: 21px;
+    line-height: 1.65;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .product-story [data-block='kids-guide'] .prose h2.flex > span {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    font-size: 18px;
+    border-radius: 14px;
+  }
+  .product-story [data-block='kids-guide'] .prose p {
+    margin-block: 14px;
+    font-size: 16px;
+    color: #c5d2e7;
+  }
+  .product-story [data-block='kids-guide'] .prose ul li {
+    padding: 15px;
+  }
+  .product-story [data-block='kids-guide'] .prose .h-64 {
+    flex: none;
+    height: 215px;
+  }
+  .product-story [data-block='collection'] .grid > .group {
+    border-radius: 20px;
+  }
+  .product-story [data-block='collection'] .grid > .group h3 {
+    font-size: 21px;
+    line-height: 1.65;
+  }
+  .product-story [data-block='collection'] .grid > .group p {
+    font-size: 15px;
+  }
+  .product-story [data-block='contact'] :is(.relative.p-10, .relative.p-12) {
+    padding: 26px 16px;
+  }
+  .product-story [data-block='contact'] :is(.mb-10, .mb-8, .mb-6) {
+    margin-bottom: 17px;
+  }
+  .product-story [data-block='contact'] :is(.mt-16, .mt-12) {
+    margin-top: 24px;
+    gap: 10px;
+    color: #bbc7de;
+  }
+  .product-story [data-block='contact'] :is(.w-20, .w-24) {
+    width: 56px;
+    height: 56px;
+    border-radius: 19px;
+  }
+  .product-story [data-block='contact'] :is(.w-20, .w-24) svg {
+    width: 28px;
+    height: 28px;
+  }
+  .product-story [data-block='contact'] .flex-wrap {
+    gap: 7px;
+  }
+  .product-story [data-block='contact'] .flex-wrap > div {
+    font-size: 12px;
+    padding: 6px 9px;
+    gap: 5px;
+  }
+  .product-story [data-block='contact'] .flex-col :is(button, a) {
+    width: 100%;
+    padding: 13px;
+  }
+}
+
+.product-story [data-block='modes'] .ft-clean-heading {
+  display: block;
+}
+.product-story [data-block='modes'] .ft-clean-heading > p {
+  max-width: 680px;
+}
+.product-story [data-block='contact'] .ft-clean-cta-inner {
+  padding: 0;
+}
+.product-story [data-block='kids-guide'] h4 {
+  font-size: clamp(20px, 2vw, 28px);
+  line-height: 1.6;
+}
+.product-story [data-block='kids-guide'] :is(h4, h5) {
+  color: var(--tone);
+}
+.product-story [data-block='rescue'] .relative > .absolute[class*='-inset-4'] {
+  inset: 0;
+}
+.product-story [data-block='effects'] .grid > .group > .absolute {
+  inset: 0;
+  margin-inline-start: auto;
+}
+.product-story [data-block='effects'] .grid > .group > .relative > div:has(svg) {
+  margin: 0 0 14px;
+}
+.product-story [data-block='effects'] .grid > .group > .relative > div:has(svg) svg {
+  color: var(--tone);
+}
+.product-story [data-block='stats'] .stat-item strong {
+  color: var(--tone);
+}
+.product-story [data-block='trust'] svg {
+  color: var(--tone);
+}
+.product-story [data-block] .ft-clean-cta-inner > div:first-child {
+  padding: clamp(20px, 4vw, 48px);
+}
+@media (max-width: 760px) {
+  .product-story [data-block='collection'] .grid {
+    grid-template-rows: auto;
+    grid-auto-rows: auto;
+    height: auto;
+  }
+  .product-story [data-block='collection'] .grid > .group {
+    display: grid;
+    min-height: 220px;
+  }
+  .product-story [data-block='collection'] .grid > .group > div.absolute {
+    position: relative;
+    padding: 96px 16px 16px;
+    background: linear-gradient(transparent, #070c1eeb 83%);
+  }
+  .product-story [data-block='collection'] .grid > .group:first-child > div.absolute {
+    padding-top: 155px;
+  }
+  .product-story [data-block='effects'] .grid > .group > .relative > div:has(svg) {
+    margin: 0;
+  }
+  .product-story [data-block='effects'] > div > .grid:first-of-type > .group {
+    padding: 0;
+  }
+  .product-story [data-block='contact'] .ft-clean-cta-media {
+    min-height: 208px;
+  }
+  .product-story [data-block='aim'] .shooting-about-visual-wrap {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-story[data-game='بیل-مکانیکی'] [data-block] [style*='transform'],
+  .product-story[data-game='بیل-مکانیکی'] [data-block] [style*='opacity: 0'] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

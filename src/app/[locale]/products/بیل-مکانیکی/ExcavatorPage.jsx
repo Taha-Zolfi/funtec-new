@@ -1,6 +1,6 @@
 'use client';
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -118,11 +118,11 @@ const FAQS = [
 const CTA_TRUST_ITEMS = ['نصب در سراسر ایران', 'مشاوره رایگان', 'گارانتی ۵ ساله', 'پشتیبانی دائمی'];
 
 /* ─── Sub-components ─── */
-const Section = ({ children, className, id }) => {
+const Section = ({ children, className, id, ...attrs }) => {
     const ref = useRef(null);
     const inView = useInView(ref, { once: true, margin: '-80px' });
     return (
-        <motion.section ref={ref} id={id} className={className}
+        <motion.section {...attrs} ref={ref} id={id} className={className}
             initial="hidden" animate={inView ? 'visible' : 'hidden'}>
             {children}
         </motion.section>
@@ -130,22 +130,17 @@ const Section = ({ children, className, id }) => {
 };
 
 const Counter = ({ end, suffix = '', duration = 2000 }) => {
-    const [count, setCount] = useState(0);
+    const [count, setCount] = useState(end);
     const ref = useRef(null);
     const inView = useInView(ref, { once: true });
     useEffect(() => {
-        if (!inView) return;
+        if (!inView || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         let frame;
-        let start = 0;
-        const step = end / (duration / 16);
-        const tick = () => {
-            start += step;
-            if (start >= end) {
-                setCount(end);
-            } else {
-                setCount(Math.floor(start));
-                frame = requestAnimationFrame(tick);
-            }
+        const start = performance.now();
+        const tick = now => {
+            const progress = Math.min(1, Math.max(0, (now - start) / duration));
+            setCount(Math.floor(progress * end));
+            if (progress < 1) frame = requestAnimationFrame(tick);
         };
         frame = requestAnimationFrame(tick);
         return () => cancelAnimationFrame(frame);
@@ -232,7 +227,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 STATS BAND
             ══════════════════════ */}
-            <Section className="stats-band">
+            <Section data-block="stats" id="stats" aria-label="آمار نصب و نگهداری" className="stats-band">
                 <div className="hazard-thin" />
                 <div className="ex-container stats-inner">
                     {STATS_BAND.map((s, i) => (
@@ -248,7 +243,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 INTRO — bil2
             ══════════════════════ */}
-            <Section className="intro-section" id="intro">
+            <Section data-block="intro" className="intro-section" id="intro">
                 <div className="ex-container two-col">
                     <motion.div className="col-text" variants={fadeLeft}>
                         <span className="badge">روانشناسی بازی</span>
@@ -271,7 +266,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 TECH — bil3
             ══════════════════════ */}
-            <Section className="tech-section" id="tech">
+            <Section data-block="engineering" className="tech-section" id="tech">
                 <div className="ex-container">
                     <motion.div className="section-head" variants={fadeUp}>
                         <span className="badge">تحلیل فنی</span>
@@ -324,11 +319,11 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 FEATURES
             ══════════════════════ */}
-            <Section className="features-section" id="features">
+            <Section data-block="strengths" className="features-section" id="features">
                 <div className="ex-container">
                     <motion.div className="section-head" variants={fadeUp}>
                         <span className="badge">مزایای رقابتی</span>
-                        <h2>چرا <em>بیل مکانیکی شنی فان‌تک</em>؟</h2>
+                        <Panorama image="bil5"><h2>چرا <em>بیل مکانیکی شنی فان‌تک</em>؟</h2></Panorama>
                         <p>شش دلیل اصلی که این تجهیزات شهربازی را از تمام رقبا جدا می‌کند</p>
                     </motion.div>
                     <motion.div className="features-grid" variants={stagger}>
@@ -347,7 +342,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 DURABILITY — bil4
             ══════════════════════ */}
-            <Section className="durability-section" id="durability">
+            <Section data-block="durability" className="durability-section" id="durability">
                 <div className="ex-container two-col reverse">
                     <motion.div className="col-text" variants={fadeRight}>
                         <span className="badge">دوام و استحکام</span>
@@ -390,14 +385,14 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 COMPARISON
             ══════════════════════ */}
-            <Section className="compare-section" id="compare">
+            <Section data-block="comparison" className="compare-section" id="compare">
                 <div className="ex-container">
                     <motion.div className="section-head" variants={fadeUp}>
                         <span className="badge">مقایسه جامع</span>
                         <h2>بیل مکانیکی شنی دستی<br /><em>در برابر مدل‌های برقی</em></h2>
                         <p>مقایسه واقعی و صادقانه هزینه‌ها، دوام و تجربه کودک در هر دو نوع دستگاه</p>
                     </motion.div>
-                    <motion.div className="comp-table" variants={stagger}>
+                    <motion.div data-compare="" className="comp-table" variants={stagger}>
                         <div className="comp-head">
                             <span>معیار مقایسه</span>
                             <span className="ch-good"><CheckCircle size={13} /> بیل فان‌تک (دستی)</span>
@@ -417,7 +412,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 GALLERY + REVIEWS — bil5
             ══════════════════════ */}
-            <Section className="gr-section">
+            <Section data-block="projects" id="projects" className="gr-section">
                 <div className="ex-container">
                     <div className="gr-grid">
                         <motion.div className="gr-left" variants={fadeLeft}>
@@ -471,7 +466,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             {/* ══════════════════════
                 CTA
             ══════════════════════ */}
-            <Section className="cta-section" id="contact">
+            <Section data-block="contact" className="cta-section" id="contact">
                 <div className="cta-hazard top" />
                 <div className="ex-container">
                     <motion.div className="cta-inner" variants={fadeUp}>

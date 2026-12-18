@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -102,6 +102,25 @@ const faqs = [
     { faQ: 'تعمیر و خدمات دستگاه چگونه انجام می‌شود؟', enQ: 'How do service and repairs work?', faA: 'دستگاه با ۱۲ ماه گارانتی و ۶۰ ماه خدمات پس از فروش ارائه می‌شود.', enA: 'The system includes a 12-month warranty and 60 months of after-sales service.' },
 ]
 
+const topics = [
+    [0, 'طراحی شش‌ضلعی و سازه فلزی'],
+    [3, 'نمایشگر و نورپردازی هر بلوک'],
+    [5, 'بازی گروهی و انفرادی'],
+    [7, 'مقایسه سازه‌ها و هزینه نگهداری'],
+    [9, 'انتخاب چیدمان و جلوه بصری'],
+    [12, 'ایمنی، دوام و سرمایه‌گذاری'],
+    [15, 'اپراتوری و ترکیب با بازی‌های دیگر'],
+    [17, 'ابعاد و توسعه دستگاه'],
+    [19, 'برنامه اقتصادی و هویت بصری'],
+    [22, 'جانمایی و تجربه بازیکن'],
+    [25, 'نگهداری، بازاریابی و درآمد'],
+    [28, 'پیش از سفارش و انتخاب رنگ'],
+]
+const guide = topics.map(([start, title], i) => ({
+    title, id: 'touch-guide-' + (i + 1),
+    paragraphs: longParagraphs.slice(start, topics[i + 1]?.[0]),
+}))
+
 export default function FunTouchPageRedesign({ locale = 'fa' }) {
     const isFa = locale === 'fa'
     const copy = isFa ? faCopy : enCopy
@@ -141,7 +160,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 }
               />
 
-            <section className="ft-clean-specs" id="introduction">
+            <section data-block="snapshot" className="ft-clean-specs" id="introduction">
                 <div className="ft-clean-section-inner">
                     <div className="ft-clean-section-label">{copy.specsLabel}</div>
                     <h2>{copy.specsTitle}</h2>
@@ -154,7 +173,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 </div>
             </section>
 
-            <section className="ft-clean-section" id="highlights">
+            <section data-block="touch-features" className="ft-clean-section" id="highlights">
                 <div className="ft-clean-section-inner">
                     <div className="ft-clean-heading"><div><div className="ft-clean-section-label">{copy.featuresKicker}</div><h2>{copy.featuresTitle}</h2></div><p>{copy.featuresIntro}</p></div>
                     <div className="ft-clean-feature-grid">
@@ -166,22 +185,22 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 </div>
             </section>
 
-            <section className="ft-clean-story">
+            <section data-block="layouts" id="layouts" className="ft-clean-story">
                 <div className="ft-clean-section-inner ft-clean-story-grid">
                     <div className="ft-clean-story-media"><Image src="/ft2.webp" alt={copy.storyTitle} fill sizes="(min-width: 1024px) 48vw, 100vw" className="ft-clean-image" /><div className="ft-clean-story-note"><strong>02 / 06</strong><span>{isFa ? 'یک سیستم، چند چیدمان' : 'One system, many layouts'}</span></div></div>
                     <div className="ft-clean-story-copy"><div className="ft-clean-section-label">{copy.storyKicker}</div><h2>{copy.storyTitle}</h2><p>{copy.storyText}</p><div className="ft-clean-checks"><span><Check size={16} />{isFa ? 'شروع اقتصادی' : 'Efficient start'}</span><span><Check size={16} />{isFa ? 'قابل توسعه' : 'Expandable'}</span><span><Check size={16} />{isFa ? 'چیدمان سفارشی' : 'Custom layout'}</span></div><button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-text-button">{copy.storyCta}<ArrowUpLeft size={17} /></button></div>
                 </div>
             </section>
 
-            <section className="ft-clean-section ft-clean-modes">
-                <div className="ft-clean-section-inner"><div className="ft-clean-heading"><div><div className="ft-clean-section-label">{copy.modesKicker}</div><h2>{copy.modesTitle}</h2></div><p>{copy.modesIntro}</p></div><div className="ft-clean-mode-grid">{modes.map((mode, index) => { const Icon = mode.icon; return <article className="ft-clean-mode" key={mode.faTitle}><span className="ft-clean-mode-number">0{index + 1}</span><div className="ft-clean-mode-head"><Icon size={22} /><span className="ft-clean-mode-tag">{isFa ? mode.faTag : mode.enTag}</span></div><strong>{isFa ? mode.faTitle : mode.enTitle}</strong><p>{isFa ? mode.faText : mode.enText}</p></article> })}</div></div>
+            <section data-block="modes" id="modes" className="ft-clean-section ft-clean-modes">
+                <div className="ft-clean-section-inner"><div className="ft-clean-heading"><div><div className="ft-clean-section-label">{copy.modesKicker}</div><Panorama image="ft3"><h2>{copy.modesTitle}</h2></Panorama></div><p>{copy.modesIntro}</p></div><div className="ft-clean-mode-grid">{modes.map((mode, index) => { const Icon = mode.icon; return <article className="ft-clean-mode" key={mode.faTitle}><span className="ft-clean-mode-number">0{index + 1}</span><div className="ft-clean-mode-head"><Icon size={22} /><span className="ft-clean-mode-tag">{isFa ? mode.faTag : mode.enTag}</span></div><strong>{isFa ? mode.faTitle : mode.enTitle}</strong><p>{isFa ? mode.faText : mode.enText}</p></article> })}</div></div>
             </section>
 
-            <section className="ft-clean-compare">
-                <div className="ft-clean-section-inner"><div className="ft-clean-section-label">03 / MATERIAL</div><h2>{copy.compareTitle}</h2><p className="ft-clean-compare-intro">{copy.compareIntro}</p><div className="ft-clean-table"><div className="ft-clean-table-head"><span>{isFa ? 'معیار' : 'Criteria'}</span><span>{isFa ? 'فان‌تاچ فلزی' : 'FunTouch metal'}</span><span>{isFa ? 'نمونه معمولی' : 'Typical alternative'}</span></div>{copy.compareRows.map(row => <div className="ft-clean-table-row" key={row[0]}><strong>{row[0]}</strong><span><Check size={15} />{row[1]}</span><span>{row[2]}</span></div>)}</div></div>
+            <section data-block="comparison" id="comparison" className="ft-clean-compare">
+                <div className="ft-clean-section-inner"><div className="ft-clean-section-label">03 / MATERIAL</div><h2>{copy.compareTitle}</h2><p className="ft-clean-compare-intro">{copy.compareIntro}</p><div data-compare="" className="ft-clean-table"><div className="ft-clean-table-head"><span>{isFa ? 'معیار' : 'Criteria'}</span><span>{isFa ? 'فان‌تاچ فلزی' : 'FunTouch metal'}</span><span>{isFa ? 'نمونه معمولی' : 'Typical alternative'}</span></div>{copy.compareRows.map(row => <div className="ft-clean-table-row" key={row[0]}><strong>{row[0]}</strong><span><Check size={15} />{row[1]}</span><span>{row[2]}</span></div>)}</div></div>
             </section>
 
-            <section className="ft-clean-seo">
+            <section data-block="guide" id="guide" className="ft-clean-seo">
                 <div className="ft-clean-section-inner">
                     <div className="ft-clean-seo-heading"><div><div className="ft-clean-section-label">06 / THE FULL PICTURE</div><h2>{isFa ? 'فان‌تاچ برای یک بازی کوتاه ساخته نشده است' : 'FunTouch is more than a short game'}</h2></div><p>{isFa ? 'اگر قرار است یک دستگاه هر روز در مرکز تفریحی کار کند، باید هم برای بازیکن جذاب باشد و هم برای اپراتور قابل مدیریت و برای مالک قابل توسعه.' : 'A commercial game needs to work for the player, the operator, and the owner every day.'}</p></div>
                     <div className="ft-clean-seo-layout">
@@ -190,7 +209,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                             <strong>{isFa ? 'یک سیستم کامل، نه فقط یک بازی زودگذر' : 'A whole system, not a passing game'}</strong>
                             <div className="ft-clean-seo-lines"><i /><i /><i /><i /><i /></div>
                         </aside>
-                        <article className="ft-clean-seo-article">{longParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</article>
+                        <Chapters items={guide} />
                     </div>
                 </div>
             </section>
@@ -201,7 +220,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 intro={copy.faqIntro}
               />
 
-            <section className="ft-clean-cta"><div className="ft-clean-cta-inner"><div><div className="ft-clean-section-label">05 / LET'S PLAN</div><h2>{copy.ctaTitle}</h2><p>{copy.ctaText}</p><button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-primary"><Phone size={17} />{copy.ctaButton}</button></div><div className="ft-clean-cta-media"><Image src="/ft3.webp" alt={copy.ctaTitle} fill sizes="(min-width: 1024px) 42vw, 100vw" className="ft-clean-image" /></div></div></section>
+            <section data-block="contact" id="contact" className="ft-clean-cta"><div className="ft-clean-cta-inner"><div><div className="ft-clean-section-label">05 / LET'S PLAN</div><h2>{copy.ctaTitle}</h2><p>{copy.ctaText}</p><button type="button" onClick={() => setShowPhoneModal(true)} className="ft-clean-primary"><Phone size={17} />{copy.ctaButton}</button></div><div className="ft-clean-cta-media"><Image src="/ft3.webp" alt={copy.ctaTitle} fill sizes="(min-width: 1024px) 42vw, 100vw" className="ft-clean-image" /></div></div></section>
 
             {showPhoneModal && <PhoneModal onClose={() => setShowPhoneModal(false)} productName={copy.title} />}
 

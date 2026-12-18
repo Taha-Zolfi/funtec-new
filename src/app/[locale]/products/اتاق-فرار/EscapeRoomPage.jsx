@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -440,7 +440,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                   />
 
                 {/* About Section */}
-                <section className="er-about" ref={el => sectionRefs.current.about = el} id="introduction">
+                <section data-block="intro" className="er-about" ref={el => sectionRefs.current.about = el} id="introduction">
                     <div className="container">
                         <div className="er-about-grid">
                             <div className="er-about-content">
@@ -462,7 +462,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Why Choose Section */}
-                <section className="er-why-choose" ref={el => sectionRefs.current.why = el}>
+                <section data-block="strengths" id="strengths" className="er-why-choose" ref={el => sectionRefs.current.why = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.whyChooseTitle}</h2>
                         <div className="er-features-grid">
@@ -478,9 +478,9 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Themes Section */}
-                <section className="er-themes" ref={el => sectionRefs.current.themes = el}>
+                <section data-block="genres" id="genres" className="er-themes" ref={el => sectionRefs.current.themes = el}>
                     <div className="container">
-                        <h2 className="er-section-title center">{texts.themesTitle}</h2>
+                        <Panorama image="escape_room_horror_corridor"><h2 className="er-section-title center">{texts.themesTitle}</h2></Panorama>
                         <div className="er-themes-grid">
                             {texts.themes.map((theme, index) => (
                                 <div key={index} className="er-theme-card">
@@ -494,7 +494,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Features Section with Images */}
-                <section className="er-features-detail" ref={el => sectionRefs.current.features = el} id="highlights">
+                <section data-block="systems" className="er-features-detail" ref={el => sectionRefs.current.features = el} id="highlights">
                     <div className="container">
                         <h2 className="er-section-title center">{texts.featuresTitle}</h2>
                         <div className="er-features-detail-grid">
@@ -525,7 +525,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Control System Section */}
-                <section className="er-control" ref={el => sectionRefs.current.control = el}>
+                <section data-block="control" id="control" className="er-control" ref={el => sectionRefs.current.control = el}>
                     <div className="container">
                         <div className="er-control-grid">
                             <div className="er-control-image">
@@ -552,7 +552,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Specifications Section */}
-                <section className="er-specs" ref={el => sectionRefs.current.specs = el}>
+                <section data-block="specs" id="specs" className="er-specs" ref={el => sectionRefs.current.specs = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.specsTitle}</h2>
                         <div className="er-specs-grid">
@@ -568,7 +568,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Lobby/Scenarios Image Section */}
-                <section className="er-showcase" ref={el => sectionRefs.current.showcase = el}>
+                <section data-block="photos" id="photos" aria-label={{ fa: 'تصاویر اتاق فرار', en: 'Escape room gallery', ar: 'صور غرفة الهروب' }[locale]} className="er-showcase" ref={el => sectionRefs.current.showcase = el}>
                     <div className="container">
                         <div className="er-showcase-grid">
                             <div className="er-showcase-item">
@@ -602,7 +602,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Benefits Section */}
-                <section className="er-benefits" ref={el => sectionRefs.current.benefits = el}>
+                <section data-block="benefits" id="benefits" className="er-benefits" ref={el => sectionRefs.current.benefits = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.benefitsTitle}</h2>
                         <div className="er-benefits-grid">
@@ -617,7 +617,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 </section>
 
                 {/* Usage Section */}
-                <section className="er-usage" ref={el => sectionRefs.current.usage = el}>
+                <section data-block="venues" id="venues" className="er-usage" ref={el => sectionRefs.current.usage = el}>
                     <div className="container">
                         <h2 className="er-section-title center">{texts.usageTitle}</h2>
                         <div className="er-usage-grid">
@@ -635,7 +635,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                 <ProductFAQ items={texts.faqs} title={texts.faqTitle} />
 
                 {/* Final CTA - Product Style */}
-                <section className="py-24">
+                <section data-block="contact" id="contact" className="py-24">
                     <div className="container mx-auto px-4">
                         <motion.div
                             initial={{ opacity: 1, y: 0 }}

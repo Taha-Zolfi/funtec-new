@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -106,7 +106,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
           }
         />
 
-      <section className={styles.specBand} id="overview" aria-label="مشخصات اصلی فلای بال">
+      <section data-block="snapshot" className={styles.specBand} id="overview" aria-label="مشخصات اصلی فلای بال">
         <div className={styles.container}>
           <p className={styles.bandTitle}>مشخصات در یک نگاه</p>
           <div className={styles.specGrid}>
@@ -118,7 +118,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.introSection}>
+      <section data-block="intro" id="intro" className={styles.introSection}>
         <div className={styles.container}>
           <div className={styles.introGrid}>
             <div className={styles.introHeading}>
@@ -138,7 +138,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.visualStatement}>
+      <section data-block="scene" id="scene" aria-label="نمای دستگاه فلای بال" className={styles.visualStatement}>
         <div className={styles.container}>
           <div className={styles.statementImage}>
             <Image src="/bb4.webp" alt="فلای بال در محیط شهربازی و لاین های پنج گانه آن" fill sizes="(max-width: 900px) 100vw, 62vw" className={styles.cover} />
@@ -152,10 +152,10 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.scenarioSection} id="scenarios" aria-labelledby="scenarios-title">
+      <section data-block="scenarios" className={styles.scenarioSection} id="scenarios" aria-labelledby="scenarios-title">
         <div className={styles.container}>
           <div className={styles.sectionHeader}>
-              <div><p className={styles.sectionEyebrow}>۰۲ / نرم افزار بازی</p><h2 id="scenarios-title">چهار بازی روی یک سازه.</h2></div>
+              <div><p className={styles.sectionEyebrow}>۰۲ / نرم افزار بازی</p><Panorama image="basketball-xo-game"><h2 id="scenarios-title">چهار بازی روی یک سازه.</h2></Panorama></div>
             <p>سناریوها به بازیکن دلیل می دهند که فقط یک بار بازی نکند. انتخاب حالت، ریتم و نوع تمرکز لازم را تغییر می دهد.</p>
           </div>
           <div className={styles.scenarioLayout}>
@@ -191,14 +191,14 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.comparisonSection} aria-labelledby="comparison-title">
+      <section data-block="comparison" id="compare-models" className={styles.comparisonSection} aria-labelledby="comparison-title">
         <div className={styles.container}>
           <div className={styles.comparisonHeading}>
             <p className={styles.sectionEyebrow}>۰۳ / مقایسه</p>
             <h2 id="comparison-title">مسئله فقط<br />تعداد سبد نیست.</h2>
             <p>فلای بال برای رقابت گروهی طراحی شده است؛ نه فقط ثبت یک عدد روی نمایشگر.</p>
           </div>
-          <div className={styles.comparisonTable}>
+          <div data-compare="" className={styles.comparisonTable}>
             <div className={`${styles.tableRow} ${styles.tableHeader}`}><span>معیار</span><span>فلای بال فان تک</span><span>مدل های رایج تک سبد بازار</span></div>
             {comparisonRows.map((row) => (
               <div className={styles.tableRow} key={row.label}>
@@ -212,7 +212,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.scoreboardSection} aria-labelledby="scoreboard-title">
+      <section data-block="scoreboard" id="scoreboard" className={styles.scoreboardSection} aria-labelledby="scoreboard-title">
         <div className={styles.container}>
           <div className={styles.scoreboardHeader}>
             <div>
@@ -240,7 +240,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.dimensionsSection} aria-labelledby="dimensions-title">
+      <section data-block="dimensions" id="dimensions" className={styles.dimensionsSection} aria-labelledby="dimensions-title">
         <div className={styles.container}>
           <div className={styles.dimensionsGrid}>
             <div className={styles.dimensionsCopy}>
@@ -264,7 +264,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.gallerySection} aria-labelledby="gallery-title">
+      <section data-block="gallery" id="gallery" className={styles.gallerySection} aria-labelledby="gallery-title">
         <div className={styles.container}>
           <div className={styles.galleryTitle}><p className={styles.sectionEyebrow}>۰۵ / تصاویر واقعی</p><h2 id="gallery-title">جزئیات سازه و نصب</h2></div>
           <div className={styles.galleryGrid}>
@@ -280,7 +280,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
         </div>
       </section>
 
-      <section className={styles.seoSection} aria-labelledby="guide-title">
+      <section data-block="guide" id="guide" className={styles.seoSection} aria-labelledby="guide-title">
         <div className={styles.container}>
           <div className={styles.seoHeader}>
             <div><p className={styles.sectionEyebrow}>۰۶ / اطلاعات تکمیلی</p><h2 id="guide-title">مشخصات، مقایسه<br />و راهنمای انتخاب</h2></div>
@@ -291,14 +291,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
               <span>فهرست راهنما</span>
               {seoSections.map((section, index) => <a href={`#${section.id}`} key={section.id}>{String(index + 1).padStart(2, '0')}. {section.title}</a>)}
             </nav>
-            <article className={styles.article}>
-              {seoSections.map((section) => (
-                <section id={section.id} key={section.id}>
-                  <h3>{section.title}</h3>
-                  {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                </section>
-              ))}
-            </article>
+            <Chapters items={seoSections} />
           </div>
         </div>
       </section>
@@ -309,7 +302,7 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
           title="قبل از سفارش"
         />
 
-      <section className={styles.finalCta}>
+      <section data-block="contact" id="contact" className={styles.finalCta}>
         <div className={styles.container}>
           <div className={styles.finalCtaInner}>
             <div className={styles.finalCtaCopy}>

@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -421,9 +421,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                             key={index}
                             className="group relative p-6 bg-white/[0.03] backdrop-blur-sm border border-white/10 rounded-2xl hover:border-sky-500/40 transition-all duration-300"
                           >
-                            <div>
-                              <stat.icon className="w-6 h-6 text-sky-400 mx-auto mb-3" />
-                            </div>
+                            <stat.icon className="w-6 h-6 text-sky-400 mx-auto mb-3" />
                             <div className="text-3xl font-black text-white mb-1">{stat.number}</div>
                             <div className="text-sm text-gray-400">{stat.label}</div>
                           </div>
@@ -433,7 +431,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                   />
 
                 {/* ==================== ABOUT ==================== */}
-                <section className="shooting-about py-24 md:py-32" id="introduction">
+                <section data-block="aim" className="shooting-about py-24 md:py-32" id="introduction">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
                             <AnimatedSection>
@@ -450,17 +448,11 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                                     </p>
 
                                     <div className="mt-10 grid gap-4">
-                                        {texts.aboutParagraphs.map((para, index) => (
-                                            <AnimatedSection key={para.title} delay={120 + index * 90}>
-                                                <article className="shooting-about-point">
-                                                    <span className="shooting-about-point-index">{String(index + 1).padStart(2, '0')}</span>
-                                                    <div>
-                                                        <h3 className="text-lg font-bold text-white">{para.title}</h3>
-                                                        <p className="mt-2 leading-7 text-slate-400">{para.content}</p>
-                                                    </div>
-                                                </article>
-                                            </AnimatedSection>
-                                        ))}
+                                        <Chapters items={texts.aboutParagraphs.map((para, index) => ({
+                                            id: 'about-' + (index + 1),
+                                            title: para.title,
+                                            paragraphs: [para.content],
+                                        }))} />
                                     </div>
                                 </div>
                             </AnimatedSection>
@@ -523,7 +515,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== PRODUCT GALLERY ==================== */}
-                <section className="py-20 md:py-28 bg-[#050505] relative overflow-hidden">
+                <section data-block="gallery" id="gallery" className="py-20 md:py-28 bg-[#050505] relative overflow-hidden">
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <AnimatedSection className="text-center mb-14">
@@ -588,7 +580,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== SIZE VARIANTS ==================== */}
-                <section className="shooting-features py-24 md:py-32 relative overflow-hidden" id="highlights">
+                <section data-block="models" className="shooting-features py-24 md:py-32 relative overflow-hidden" id="highlights">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.sizeVariantsTitle}</h2>
@@ -616,10 +608,10 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== GAME SCENARIOS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="scenarios" id="scenarios" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
-                            <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.gameScenariosTitle}</h2>
+                            <Panorama image="ta3"><h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.gameScenariosTitle}</h2></Panorama>
                             <p className="text-xl text-gray-400">{texts.gameScenariosSubtitle}</p>
                         </AnimatedSection>
 
@@ -644,7 +636,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== IDEAL VENUES ==================== */}
-                <section className="py-24 md:py-32 bg-black relative overflow-hidden">
+                <section data-block="venues" id="venues" className="py-24 md:py-32 bg-black relative overflow-hidden">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.idealVenuesTitle}</h2>
@@ -671,7 +663,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== FEATURES ==================== */}
-                <section className="py-24 md:py-32 bg-black relative overflow-hidden">
+                <section data-block="equipment" id="equipment" className="py-24 md:py-32 bg-black relative overflow-hidden">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <AnimatedSection className="text-center mb-14">
                             <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-sky-500/10 border border-sky-500/20 rounded-full">
@@ -714,7 +706,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== SPECS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="specs" id="specs" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.specsTitle}</h2>
@@ -739,7 +731,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== HOW IT WORKS ==================== */}
-                <section className="py-24 md:py-32 bg-black">
+                <section data-block="steps" id="steps" className="py-24 md:py-32 bg-black">
                     <div className="max-w-5xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.howItWorksTitle}</h2>
@@ -769,7 +761,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== BENEFITS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="benefits" id="benefits" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.benefitsTitle}</h2>
@@ -801,7 +793,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== TESTIMONIALS ==================== */}
-                <section className="py-24 md:py-32 bg-black">
+                <section data-block="stories" id="stories" className="py-24 md:py-32 bg-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.testimonialsTitle}</h2>
@@ -841,7 +833,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 <ProductFAQ items={texts.faqs} title={texts.faqTitle} intro={texts.faqSubtitle} />
 
                 {/* ==================== FINAL CTA ==================== */}
-                <section className="py-24">
+                <section data-block="contact" id="contact" className="py-24">
                     <div className="max-w-5xl mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 1, y: 0 }}

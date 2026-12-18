@@ -813,3 +813,244 @@
 .detail .story :global(.text-slate-500) {
   color: #a7b5cf;
 }
+
+.detail .story .chapters {
+  min-width: 0;
+  width: 100%;
+  max-width: 780px;
+}
+.chapters details,
+.faq details {
+  background: #10172b;
+  border-radius: 18px;
+  margin-bottom: 10px;
+  border: 1px solid var(--edge);
+  scroll-margin-top: 94px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.chapters details[open],
+.faq details[open] {
+  border-color: color-mix(in srgb, var(--tone) 42%, transparent);
+  background: linear-gradient(125deg, #10182c 40%, color-mix(in srgb, var(--tone) 9%, #10182c));
+}
+.detail .chapters summary,
+.detail .faq summary {
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  gap: 12px;
+}
+.chapters summary::-webkit-details-marker,
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.detail .story .chapters summary h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fafbff;
+  font-size: clamp(16px, 1.34vw, 20px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0;
+  text-wrap: pretty;
+}
+.detail .chapters h3 span {
+  color: var(--tone);
+  font: 700 13px/1.5 system-ui;
+  direction: ltr;
+}
+.chapters summary svg,
+.faq summary svg {
+  color: var(--tone);
+  flex: none;
+  margin-inline-start: auto;
+  transition: transform 0.24s;
+}
+.chapters summary svg {
+  margin-inline-end: 4px;
+}
+.chapters [open] summary svg {
+  transform: rotate(45deg);
+}
+.detail .story :is(.chapters, .faq) details p {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 16px;
+  color: #cfdaee;
+  line-height: 2.05;
+  text-align: start;
+}
+.detail .mobileSales .indexButton {
+  background: #182139;
+  color: white;
+  border: 1px solid var(--edge);
+  flex: 0 0 46px;
+}
+.indexSheet {
+  color: white;
+  background: #10162b;
+  margin: auto auto 0;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid var(--edge);
+  width: 100%;
+  max-width: 620px;
+  max-height: 78dvh;
+  overscroll-behavior: contain;
+  padding: 0 18px max(16px, env(safe-area-inset-bottom));
+}
+.indexSheet::backdrop {
+  background: #020516c9;
+}
+.indexSheet > div,
+.indexSheet a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--edge);
+  padding-block: 14px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+.indexSheet > div {
+  position: sticky;
+  top: 0;
+  background: #10162b;
+  font-size: 19px;
+  padding-block: 10px;
+}
+.indexSheet button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.indexSheet svg,
+.indexSheet a[aria-current] {
+  color: var(--tone);
+  flex: none;
+}
+.related small {
+  display: block;
+  color: #e4e9fa;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+.related span {
+  gap: 12px;
+  background: linear-gradient(transparent, #070a19e8 62%, #070a19);
+}
+.related svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 10px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+}
+@media (max-width: 760px) {
+  .detail .chapters summary,
+  .detail .faq summary {
+    padding: 15px;
+    font-size: 16px;
+  }
+  .detail .story .chapters summary h3 {
+    gap: 10px;
+  }
+  .detail .story :is(.chapters, .faq) details p {
+    padding: 0 15px 16px;
+    font-size: 15px;
+  }
+  .detail .mobileSales {
+    gap: 7px;
+    padding-inline: 12px;
+  }
+  .mobileSales > :is(a, button) {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .detail .facts > div:has(> div > svg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .detail .facts > div > div:has(> svg) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 8px;
+    text-align: start;
+  }
+  .detail .facts > div > div > svg {
+    grid-row: span 2;
+    width: 22px;
+    color: var(--tone);
+  }
+  .detail .facts > div > div > svg + div {
+    font-size: 19px;
+  }
+  .detail .facts > div > div:has(> svg) > div:last-child {
+    font-size: 12px;
+  }
+}
+
+.detail .story .panorama {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 26px;
+  background: #10182b;
+  margin-bottom: 30px;
+  border: 1px solid var(--edge);
+}
+.detail .panorama > img {
+  object-fit: cover;
+  width: 66% !important;
+  right: auto !important;
+  mask-image: linear-gradient(to right, black 25%, transparent 100%);
+  z-index: -1;
+}
+.detail[dir='ltr'] .panorama > img {
+  left: auto !important;
+  right: 0 !important;
+  mask-image: linear-gradient(to left, black 25%, transparent 100%);
+}
+.detail .panorama > div {
+  padding: clamp(26px, 4vw, 64px);
+  width: 60%;
+  background: radial-gradient(
+    ellipse at 90% 100%,
+    color-mix(in srgb, var(--tone) 12%, transparent),
+    transparent 74%
+  );
+}
+.detail .story .panorama h2 {
+  text-align: start;
+  margin: 0;
+  color: white;
+}
+.detail .story .panorama > div:before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: var(--tone);
+  margin-bottom: 16px;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  .detail .panorama > img {
+    width: 100% !important;
+    mask-image: linear-gradient(black, transparent 85%) !important;
+  }
+  .detail .panorama > div {
+    width: 100%;
+    padding: 118px 20px 20px;
+  }
+  .detail .story .panorama h2 {
+    font-size: 24px;
+  }
+}

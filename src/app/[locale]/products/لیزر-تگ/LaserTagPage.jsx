@@ -1,6 +1,6 @@
 'use client';
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -284,7 +284,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 2: INTRODUCTION (SEO-RICH)
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="intro" className="relative py-24">
+        <section data-block="laser-intro" id="intro" className="relative py-24">
           <div className="absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_20%,rgba(245,158,11,0.1),transparent_55%)]" />
           <div className="mx-auto max-w-7xl px-4">
             <div className="grid gap-12 lg:grid-cols-12 items-start">
@@ -514,7 +514,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 3: TARGET AUDIENCES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-20">
+        <section data-block="venues" id="venues" className="py-20">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -548,7 +548,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 4: COMPARISON TABLE
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="comparison" className="py-24 bg-gradient-to-b from-amber-950/10 to-transparent scroll-mt-10">
+        <section data-block="comparison" id="comparison" className="py-24 bg-gradient-to-b from-amber-950/10 to-transparent scroll-mt-10">
           <div className="mx-auto max-w-5xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -562,7 +562,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
             <motion.div
               initial={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-3xl border border-white/10 overflow-hidden"
+              data-compare="" className="rounded-3xl border border-white/10 overflow-hidden"
             >
               {/* Header */}
               <div className="grid grid-cols-3 bg-white/5">
@@ -599,12 +599,12 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 5: TECH FEATURES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24" id="highlights">
+        <section data-block="equipment" className="py-24" id="highlights">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
+              <Panorama image="laser_tag_players"><h2 className="text-3xl sm:text-4xl font-black">
                 ویژگی‌های تکنیکی تجهیزات <span className="text-amber-300">فان‌تک</span>
-              </h2>
+              </h2></Panorama>
               <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
                 تکنولوژی اختصاصی که در نمونه‌های چینی و وارداتی پیدا نمی‌کنید
               </p>
@@ -633,7 +633,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 6: PACKAGES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="packages" className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent scroll-mt-10">
+        <section data-block="packages" id="packages" className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent scroll-mt-10">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -731,7 +731,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 7: WHY FUNTECH
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="trust" id="trust" className="py-24">
           <div className="mx-auto max-w-7xl px-4">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               {/* Image */}
@@ -797,7 +797,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 8: SETUP STEPS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent">
+        <section data-block="roadmap" id="roadmap" className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -836,7 +836,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 9: TESTIMONIALS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="stories" id="stories" className="py-24">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -888,7 +888,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 11: FINAL CTA
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="contact" id="contact" className="py-24">
           <div className="mx-auto max-w-5xl px-4">
             <motion.div
               initial={{ opacity: 1, y: 0 }}

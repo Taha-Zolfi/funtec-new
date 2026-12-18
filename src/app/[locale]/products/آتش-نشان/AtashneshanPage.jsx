@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -293,7 +293,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                   />
 
                 {/* ==================== ABOUT ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-[#030303] via-[#0a0a0a] to-[#030303]" id="introduction">
+                <section data-block="rescue" className="py-24 md:py-32 bg-gradient-to-b from-[#030303] via-[#0a0a0a] to-[#030303]" id="introduction">
                     <div className="max-w-7xl mx-auto px-6">
                         <div className="grid lg:grid-cols-2 gap-16 items-center">
                             {/* Image */}
@@ -343,14 +343,11 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                                 </p>
 
                                 <div className="space-y-8">
-                                    {texts.aboutParagraphs.map((para, index) => (
-                                        <AnimatedSection key={index} delay={200 + index * 100}>
-                                            <div className="relative pr-6 border-r-2 border-orange-500/30 hover:border-orange-500 transition-colors">
-                                                <h3 className="text-xl font-bold text-white mb-3">{para.title}</h3>
-                                                <p className="text-gray-400 leading-relaxed text-[17px]">{para.content}</p>
-                                            </div>
-                                        </AnimatedSection>
-                                    ))}
+                                    <Chapters items={texts.aboutParagraphs.map((para, index) => ({
+                                            id: 'about-' + (index + 1),
+                                            title: para.title,
+                                            paragraphs: [para.content],
+                                        }))} />
                                 </div>
                             </AnimatedSection>
                         </div>
@@ -358,7 +355,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== FEATURES ==================== */}
-                <section className="py-24 md:py-32 bg-black relative overflow-hidden" id="highlights">
+                <section data-block="equipment" className="py-24 md:py-32 bg-black relative overflow-hidden" id="highlights">
                     <div className="absolute top-0 left-0 w-80 h-80 bg-orange-600/5 rounded-full blur-[150px]" />
                     <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-[180px]" />
 
@@ -404,7 +401,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== SPECS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="specs" id="specs" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -433,7 +430,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== HOW IT WORKS ==================== */}
-                <section className="py-24 md:py-32 bg-black">
+                <section data-block="steps" id="steps" className="py-24 md:py-32 bg-black">
                     <div className="max-w-5xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -468,7 +465,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== BENEFITS ==================== */}
-                <section className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
+                <section data-block="benefits" id="benefits" className="py-24 md:py-32 bg-gradient-to-b from-black via-[#0a0a0a] to-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -504,7 +501,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 </section>
 
                 {/* ==================== TESTIMONIALS ==================== */}
-                <section className="py-24 md:py-32 bg-black">
+                <section data-block="stories" id="stories" className="py-24 md:py-32 bg-black">
                     <div className="max-w-7xl mx-auto px-6">
                         <AnimatedSection className="text-center mb-16">
                             <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
@@ -548,7 +545,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                 <ProductFAQ items={texts.faqs} title={texts.faqTitle} intro={texts.faqSubtitle} />
 
                 {/* ==================== FINAL CTA - Product Style ==================== */}
-                <section className="py-24">
+                <section data-block="contact" id="contact" className="py-24">
                     <div className="max-w-5xl mx-auto px-6">
                         <motion.div
                             initial={{ opacity: 1, y: 0 }}

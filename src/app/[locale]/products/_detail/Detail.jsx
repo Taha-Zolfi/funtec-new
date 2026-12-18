@@ -1,3 +1,4 @@
+import './blocks.css'
 import MobileSales from './MobileSales'
 import { getCatalogue } from '@/lib/catalogue'
 import { getUrl, siteUrl } from '@/lib/utils'
@@ -124,7 +125,7 @@ export default function Detail({ locale, slug, children }) {
         products={[all[0], all[1], all[2], all[6]]}
       />
       <ProductPageShell slug={slug} locale={locale}>
-        <div className={s.story}>
+        <div className={s.story + ' product-story'} data-game={slug}>
           {children}
           <MobileSales locale={locale} />
         </div>
@@ -136,7 +137,10 @@ export default function Detail({ locale, slug, children }) {
             <a key={p.slug} href={getUrl(locale, pathFor(p.slug))}>
               <Image src={p.images[0]} alt="" fill sizes="(max-width:680px) 90vw,30vw" />
               <span>
-                {p.name}
+                <b>
+                  {p.name}
+                  <small>{p.short_description}</small>
+                </b>
                 <Icon size={22} />
               </span>
             </a>

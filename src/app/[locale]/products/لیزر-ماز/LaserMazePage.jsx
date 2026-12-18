@@ -1,6 +1,6 @@
 'use client';
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -344,7 +344,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                   {/* ═══════════════════════════════════════════════════════════════════
             SECTION 2: INTRODUCTION (SEO-RICH)
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="intro" className="relative py-24">
+        <section data-block="laser-intro" id="intro" className="relative py-24">
           <div className="absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_20%,rgba(147,51,234,0.1),transparent_55%)]" />
           <div className="mx-auto max-w-7xl px-4">
             <div className="grid gap-12 lg:grid-cols-12 items-start">
@@ -575,12 +575,12 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 3: USAGE LOCATIONS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-20">
+        <section data-block="venues" id="venues" className="py-20">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
+              <Panorama image="modern-park-guide"><h2 className="text-3xl sm:text-4xl font-black">
                 مکان‌های مناسب برای <span className="text-purple-300">نصب لیزر ماز</span>
-              </h2>
+              </h2></Panorama>
               <p className="mt-3 text-slate-400 max-w-2xl mx-auto">
                 لیزر ماز در هر فضای تفریحی جا می‌شود و همیشه پرمشتری است
               </p>
@@ -609,7 +609,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 4: COMPARISON TABLE
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="comparison" className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent scroll-mt-10">
+        <section data-block="comparison" id="comparison" className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent scroll-mt-10">
           <div className="mx-auto max-w-5xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -623,7 +623,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             <motion.div
               initial={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-3xl border border-white/10 overflow-hidden"
+              data-compare="" className="rounded-3xl border border-white/10 overflow-hidden"
             >
               {/* Header */}
               <div className="grid grid-cols-3 bg-white/5">
@@ -660,7 +660,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 5: FEATURES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24" id="highlights">
+        <section data-block="equipment" className="py-24" id="highlights">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -694,7 +694,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 6: BENEFITS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-20 bg-gradient-to-b from-slate-900/50 to-transparent">
+        <section data-block="returns" id="returns" className="py-20 bg-gradient-to-b from-slate-900/50 to-transparent">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -724,7 +724,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 7: PACKAGES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="packages" className="py-24 scroll-mt-10">
+        <section data-block="packages" id="packages" className="py-24 scroll-mt-10">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -802,7 +802,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 8: WHY FUNTECH
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent">
+        <section data-block="trust" id="trust" className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -838,7 +838,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 9: SETUP STEPS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="roadmap" id="roadmap" className="py-24">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -877,7 +877,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 10: TESTIMONIALS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent">
+        <section data-block="stories" id="stories" className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -924,7 +924,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 12: FINAL CTA
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="contact" id="contact" className="py-24">
           <div className="mx-auto max-w-5xl px-4">
             <motion.div
               initial={{ opacity: 1, y: 0 }}
