@@ -1,6 +1,6 @@
 "use client"
 
-import {Panorama, ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -175,7 +175,9 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
 
             <section data-block="touch-features" className="ft-clean-section" id="highlights">
                 <div className="ft-clean-section-inner">
-                    <div className="ft-clean-heading"><div><div className="ft-clean-section-label">{copy.featuresKicker}</div><h2>{copy.featuresTitle}</h2></div><p>{copy.featuresIntro}</p></div>
+                    <Spotlight art="group-buzzer">
+                        <div className="ft-clean-heading"><div><div className="ft-clean-section-label">{copy.featuresKicker}</div><h2>{copy.featuresTitle}</h2></div><p>{copy.featuresIntro}</p></div>
+                    </Spotlight>
                     <div className="ft-clean-feature-grid">
                         {featureItems.map((item, index) => {
                             const Icon = item.icon

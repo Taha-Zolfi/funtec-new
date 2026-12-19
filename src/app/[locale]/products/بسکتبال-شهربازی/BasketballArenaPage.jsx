@@ -1,6 +1,6 @@
 "use client"
 
-import {Panorama, ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -214,13 +214,15 @@ export default function BasketballArenaPage({ locale = 'fa' }) {
 
       <section data-block="scoreboard" id="scoreboard" className={styles.scoreboardSection} aria-labelledby="scoreboard-title">
         <div className={styles.container}>
-          <div className={styles.scoreboardHeader}>
-            <div>
-              <p className={styles.sectionEyebrow}>تعامل زنده / پنج لاین</p>
-              <h2 id="scoreboard-title">رقابت را امتحان کن.</h2>
-            </div>
-            <p>روی هر لاین بزن تا یک پرتاب موفق ثبت شود. همان چیزی که مانیتور مرکزی برای پنج بازیکن کنار هم انجام می‌دهد.</p>
-          </div>
+          <Spotlight art="group-trophy">
+              <div className={styles.scoreboardHeader}>
+                <div>
+                  <p className={styles.sectionEyebrow}>تعامل زنده / پنج لاین</p>
+                  <h2 id="scoreboard-title">رقابت را امتحان کن.</h2>
+                </div>
+                <p>روی هر لاین بزن تا یک پرتاب موفق ثبت شود. همان چیزی که مانیتور مرکزی برای پنج بازیکن کنار هم انجام می‌دهد.</p>
+              </div>
+          </Spotlight>
           <div className={styles.scoreboard}>
             <div className={styles.scoreboardTop}>
               <div><span>FLY BALL</span><strong>LIVE SCORE</strong></div>

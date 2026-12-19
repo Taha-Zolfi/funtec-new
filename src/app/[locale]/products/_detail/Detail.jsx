@@ -7,16 +7,15 @@ import ProductPageShell from '@/app/admin/components/ProductPageShell'
 import Header from '../../_landing/Header'
 import { copy } from '../../_landing/copy'
 import base from '../../_landing/landing.module.css'
-import { themes, words } from './themes'
+import { themes, words, palette } from './themes'
 import s from './detail.module.css'
-import Image from 'next/image'
 import { ArrowUpLeft, ArrowUpRight } from 'lucide-react'
 
 const pathFor = (slug) => '/products/' + encodeURIComponent(slug)
 const address = (locale, slug) => siteUrl + getUrl(locale, pathFor(slug))
 export function detailMetadata(locale, slug, meta) {
   const canonical = address(locale, slug)
-  const image = siteUrl + '/' + themes[slug][2]
+  const image = siteUrl + '/' + themes[slug].photo
   const title = meta.title.replace(/\s*[|–-]\s*(فان[ ‌]?تک|FunTec|فانتك)$/i, '')
   return {
     ...meta,
@@ -79,7 +78,7 @@ export default function Detail({ locale, slug, children }) {
       url,
       name: item.name,
       description: item.short_description,
-      image: [...new Set([siteUrl + '/' + themes[slug][2], siteUrl + item.images[0]])],
+      image: [...new Set([siteUrl + '/' + themes[slug].photo, siteUrl + item.images[0]])],
       brand: { '@type': 'Brand', name: 'FunTec' },
       manufacturer: { '@type': 'Organization', name: 'FunTec', url: siteUrl },
       ...(slug === 'بسکتبال-شهربازی'
@@ -96,11 +95,7 @@ export default function Detail({ locale, slug, children }) {
     },
   ]
   return (
-    <div
-      dir={locale === 'en' ? 'ltr' : 'rtl'}
-      className={base.page + ' ' + s.detail}
-      style={{ '--tone': themes[slug][1] }}
-    >
+    <div dir={locale === 'en' ? 'ltr' : 'rtl'} className={base.page + ' ' + s.detail} style={palette(slug)}>
       <link
         rel="preload"
         href="/fonts/YekanBakh-Black.woff2"
@@ -134,8 +129,8 @@ export default function Detail({ locale, slug, children }) {
         <h2>{words[locale][5]}</h2>
         <div>
           {related.map((p) => (
-            <a key={p.slug} href={getUrl(locale, pathFor(p.slug))}>
-              <Image src={p.images[0]} alt="" fill sizes="(max-width:680px) 90vw,30vw" />
+            <a key={p.slug} href={getUrl(locale, pathFor(p.slug))} style={palette(p.slug)}>
+              <img className={s.relatedArt} loading="lazy" src={themes[p.slug].object} alt="" />
               <span>
                 <b>
                   {p.name}

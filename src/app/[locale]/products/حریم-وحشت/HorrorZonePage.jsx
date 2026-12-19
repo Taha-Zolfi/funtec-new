@@ -1,6 +1,6 @@
 'use client';
 
-import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -532,10 +532,12 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
         ═══════════════════════════════════════════════════════════════════ */}
         <section data-block="roadmap" id="roadmap" className="py-24 bg-[#020202]">
           <div className="container mx-auto px-6">
-            <div className="text-center mb-16">
-              <h2 className="text-3xl sm:text-5xl font-black mb-4">نقشه راه <span className="text-red-600">اجرا</span></h2>
-              <p className="text-slate-400 max-w-2xl mx-auto text-lg">از اولین تماس تا شب افتتاحیه در کنار شما هستیم</p>
-            </div>
+            <Spotlight art="horror-lantern">
+                <div className="text-center mb-16">
+                  <h2 className="text-3xl sm:text-5xl font-black mb-4">نقشه راه <span className="text-red-600">اجرا</span></h2>
+                  <p className="text-slate-400 max-w-2xl mx-auto text-lg">از اولین تماس تا شب افتتاحیه در کنار شما هستیم</p>
+                </div>
+            </Spotlight>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {setupSteps.map((s, i) => (

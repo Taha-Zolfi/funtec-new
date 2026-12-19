@@ -1,7 +1,38 @@
 .detail {
-  --surface: #080c1c;
-  --edge: #c4d2ff24;
-  background: var(--surface);
+  --surface: color-mix(in srgb, var(--ink) 7%, #05050e);
+  --edge: color-mix(in srgb, var(--tone) 12%, #ffffff14);
+  --glass: linear-gradient(125deg, #ffffff0b, #ffffff02 65%), color-mix(in srgb, var(--ink) 6%, #0b0b17c4);
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 75% 31% at 9% 34%, color-mix(in srgb, var(--ink) 24%, transparent), transparent)
+      center 0 / 100% 2000px repeat-y,
+    radial-gradient(ellipse 65% 30% at 98% 66%, color-mix(in srgb, var(--glow) 11%, transparent), transparent)
+      center 0 / 100% 2000px repeat-y,
+    var(--surface);
+}
+/* Soft side light that repeats independently of content height. */
+.detail::before,
+.detail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.detail::before {
+  background:
+    url('/images/products/veil.webp') center top / 100% 1900px repeat-y,
+    linear-gradient(114deg, var(--ink), var(--glow) 45%, var(--ink) 78%, var(--glow)) center top / 100% 1900px
+      repeat-y;
+  background-blend-mode: multiply;
+  mix-blend-mode: screen;
+  opacity: 0.38;
+}
+.detail::after {
+  background: url('/images/products/dust.webp') center top / 890px auto repeat;
+  mask-image: linear-gradient(to right, #000a, #0002 32% 68%, #000a);
+  opacity: 0.45;
 }
 .detail > header {
   z-index: 90;
@@ -9,7 +40,7 @@
 .story > div:has(> .cover),
 .story > main:has(> .cover) {
   font-family: inherit;
-  background: var(--surface);
+  background: transparent;
   color: #f5f7ff;
   padding: 0;
   max-width: none;
@@ -21,18 +52,29 @@
   isolation: isolate;
   color: #f8faff;
   background:
-    radial-gradient(ellipse at 30% 42%, color-mix(in srgb, var(--tone) 21%, transparent), transparent 61%),
-    linear-gradient(#060819, #0d132a 64%, var(--surface));
+    radial-gradient(ellipse at 29% 42%, color-mix(in srgb, var(--ink) 33%, transparent), transparent 52%),
+    radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--ink) 24%, transparent), transparent 54%),
+    linear-gradient(180deg, var(--surface), transparent 85%);
   overflow: clip;
   font-family: 'Yekan Bakh', sans-serif;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/products/dust.webp') center / 800px;
+  opacity: 0.84;
+  mask-image: radial-gradient(ellipse 72% 70% at 26% 43%, black 16%, transparent);
 }
 .hero {
   width: min(89%, 1320px);
   margin: auto;
-  min-height: clamp(580px, 45vw, 715px);
+  min-height: clamp(650px, 49vw, 830px);
   display: flex;
   align-items: center;
-  padding: 132px 0 62px;
+  padding: 143px 0 64px;
+  position: relative;
 }
 .copy {
   position: relative;
@@ -84,6 +126,7 @@
 }
 .detail .copy h1 {
   font-size: clamp(42px, 4.35vw, 73px);
+  text-shadow: 0 3px 20px #0002;
   font-weight: 950;
   line-height: 1.28;
   margin: 0;
@@ -129,7 +172,10 @@
 .detail .actions > button {
   color: #090c19;
   background: var(--tone);
-  box-shadow: 0 8px 36px color-mix(in srgb, var(--tone) 17%, transparent);
+  box-shadow:
+    inset 0 2px 1px #fff8,
+    inset 0 -3px 4px #12032921,
+    0 8px 36px color-mix(in srgb, var(--tone) 23%, transparent);
 }
 .detail .actions > a {
   background: #ffffff0b;
@@ -146,58 +192,164 @@
 }
 .scene {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 62%;
-  height: 100%;
-  max-height: 760px;
-  z-index: 0;
-}
-.cover[dir='ltr'] .scene {
-  left: auto;
-  right: 0;
-}
-.photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  mask-image:
-    linear-gradient(to right, #000 38%, transparent 99%),
-    linear-gradient(to bottom, #0008, #000 21%, #000 60%, transparent 95%);
-  mask-composite: intersect;
-}
-.cover[dir='ltr'] .photo {
-  mask-image:
-    linear-gradient(to left, #000 38%, transparent 99%),
-    linear-gradient(to bottom, #0008, #000 21%, #000 60%, transparent 95%);
-}
-.prop {
-  position: absolute;
-  width: 62%;
-  height: 56%;
-  object-fit: contain;
-  inset-inline-end: 11%;
-  top: 19%;
-  filter: drop-shadow(0 20px 24px #02061aa6);
-}
-.scene > button,
-.zoom button {
+  inset-inline-end: 0;
+  top: 76px;
+  bottom: 0;
+  width: 50%;
   display: grid;
   place-items: center;
-  position: absolute;
-  top: min(66%, 495px);
-  inset-inline-end: 10%;
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  color: white;
-  background: #060a1daa;
-  border: 1px solid #ffffff59;
 }
-.scene > button:hover {
-  background: #070c1e;
+.orbit {
+  position: absolute;
+  width: 133%;
+  height: 116%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.orbit::before,
+.orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.orbit::before {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 36%, transparent),
+    transparent 85%
+  );
+}
+.orbit::after {
+  background: linear-gradient(
+    35deg,
+    var(--ink) 14%,
+    var(--tone) 30%,
+    var(--glow) 45%,
+    var(--ink) 55%,
+    var(--tone) 72%,
+    var(--glow) 84%
+  );
+  mask: url('/images/products/orbit.webp') center / 100% 100% no-repeat;
+  mask-mode: luminance;
+}
+.prop,
+.charm {
+  position: absolute;
+  height: 55%;
+  width: 56%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 18px #04041799);
+}
+.charm {
+  width: 29%;
+  height: 29%;
+  inset-inline-end: 51%;
+  top: 51%;
+}
+.story[data-game='لیزر-تگ'] .charm {
+  inset-inline-end: 45%;
+  top: 52%;
+  height: 31%;
+  width: 34%;
+}
+.story[data-game='خانه-کودک'] .charm {
+  inset-inline-end: 48%;
+  top: 52%;
+}
+.story[data-game='سینما-وحشت'] .charm {
+  inset-inline-end: 18%;
+  top: 26%;
+  z-index: -1;
+}
+.story[data-game='اتاق-فرار'] .prop,
+.story[data-game='سینما-وحشت'] .prop {
+  height: 54%;
+}
+.orbit i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: 3.3%;
+  left: 24%;
+  top: 27%;
+  background: radial-gradient(
+    at 34% 20%,
+    white,
+    var(--tone) 10%,
+    var(--glow) 18%,
+    #16132e 52%,
+    var(--ink) 74%,
+    var(--tone) 83%
+  );
+  box-shadow:
+    inset 0 0 2px #fff,
+    0 6px 16px #02011177;
+}
+.orbit i:nth-of-type(2) {
+  left: 78%;
+  top: 63%;
+  width: 4.7%;
+}
+.orbit i:nth-of-type(3) {
+  left: 75%;
+  top: 69%;
+  width: 1.75%;
+}
+.scene .preview {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 6%;
+  gap: 10px;
+  background: color-mix(in srgb, var(--ink) 14%, #080815dd);
+  border: 1px solid #ffffff47;
+  box-shadow:
+    inset 0 1px 0 #ffffff17,
+    0 8px 24px #0003;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 50px;
+  padding: 5px;
+  padding-inline-end: 15px;
+}
+.preview img {
+  object-fit: cover;
+  width: 52px;
+  height: 35px;
+  border-radius: 30px;
+}
+.scene .preview:hover {
+  border-color: var(--tone);
+  transform: translateY(-3px);
+}
+.zoom > button {
+  position: absolute;
+  z-index: 1;
+  inset: 12px 12px auto auto;
+}
+.zoom button {
+  color: white;
+  border: 1px solid #ffffff42;
+  background: #08091adc;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.zoom .pager {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  padding: 10px 0;
+  color: white;
+}
+.zoom .pager button:hover {
   color: var(--tone);
 }
 .zoom {
@@ -212,14 +364,9 @@
   background: #030611ed;
 }
 .zoom img {
-  max-height: 88dvh;
+  max-height: 79dvh;
   max-width: 90vw;
   object-fit: contain;
-}
-.zoom button {
-  top: 12px;
-  right: 12px;
-  left: auto;
 }
 .shortcuts,
 .facts,
@@ -230,9 +377,11 @@
   margin-inline: auto;
 }
 .shortcuts {
-  background: linear-gradient(115deg, #182241e8, #10162dfc);
-  border: 1px solid #aec4ff36;
-  border-radius: 24px;
+  background:
+    linear-gradient(120deg, #ffffff14, #ffffff05 48%, #ffffff0d),
+    color-mix(in srgb, var(--ink) 12%, #0a0a15ca);
+  border: 1px solid #ffffff36;
+  border-radius: 38px;
   padding: 10px 0;
   box-shadow:
     inset 0 1px #ffffff0f,
@@ -300,14 +449,17 @@
   border: 0;
 }
 .story > :is(div, main) > section:not(.faq) {
-  background: var(--surface);
+  background: transparent;
   padding-block: clamp(48px, 5.6vw, 88px);
   border-block: 0;
   color: #f7f8ff;
 }
-.story > :is(div, main) > section:not(.faq):nth-of-type(even) {
-  background: linear-gradient(120deg, #101730, #0b1021);
-  border-block: 1px solid #d0e0ff0c;
+.detail .story > :is(div, main) > section[data-block] {
+  background: transparent;
+  border-block: 0;
+}
+.detail .story > :is(div, main) > section[data-block] + section[data-block] {
+  background: linear-gradient(90deg, transparent, var(--edge), transparent) top center / 86% 1px no-repeat;
 }
 .detail .story :is(h2, h3) {
   font-family: 'Yekan Bakh', sans-serif;
@@ -334,7 +486,7 @@
 .story :global(.product-insights) {
   border: 1px solid var(--edge);
   border-radius: 24px;
-  background: #10162c;
+  background: var(--glass);
   overflow: hidden;
 }
 .story :global(.product-insights) summary {
@@ -434,7 +586,11 @@
     animation: enter 0.6s ease-out;
   }
   .prop {
-    animation: drift 6s ease-in-out infinite alternate;
+    animation: drift 5s ease-in-out infinite alternate;
+  }
+  .charm,
+  .orbit i {
+    animation: drift 4s ease-in-out infinite alternate-reverse;
   }
   @supports (animation-timeline: view()) {
     .scene {
@@ -489,35 +645,50 @@
     padding: 0 0 25px;
     min-height: 0;
   }
-  .cover .scene,
-  .cover[dir='ltr'] .scene {
+  .detail::before {
+    background-size: 100% 890px;
+    opacity: 0.29;
+  }
+  .detail .cover {
+    background:
+      radial-gradient(
+        ellipse 78% 45% at 50% 24%,
+        color-mix(in srgb, var(--ink) 49%, transparent),
+        transparent
+      ),
+      linear-gradient(180deg, var(--surface), transparent 82%);
+  }
+  .cover::before {
+    mask-image: linear-gradient(black 15%, transparent 55%);
+  }
+  .cover .scene {
     position: relative;
-    width: 108.69%;
-    margin-inline: -4.345%;
-    height: clamp(315px, 88vw, 430px);
-    z-index: 0;
+    inset: auto;
+    width: 100%;
+    height: clamp(310px, 85vw, 430px);
     animation: none;
+    margin-top: 42px;
   }
-  .cover .scene .photo {
-    mask-image: linear-gradient(#0009, #000 30%, #000 58%, transparent 100%);
-    object-position: 50% 43%;
+  .scene .orbit {
+    width: min(132%, 660px);
+    height: 113%;
+    top: -8%;
   }
-  .prop {
-    width: 66%;
-    height: 63%;
-    top: 23%;
-    inset-inline-end: 17%;
+  .scene .preview {
+    bottom: 0;
+    font-size: 12px;
+    padding: 4px;
+    padding-inline-end: 12px;
+    gap: 7px;
+    min-height: 42px;
   }
-  .scene > button {
-    top: auto;
-    bottom: 15%;
-    inset-inline-end: 5%;
+  .preview img {
     width: 44px;
-    height: 44px;
+    height: 30px;
   }
   .copy {
     width: 100%;
-    margin-top: -40px;
+    margin-top: 14px;
     text-align: center;
   }
   .copy nav {
@@ -659,7 +830,7 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  .scene > button {
+  .scene .preview {
     display: none;
   }
 }
@@ -691,7 +862,7 @@
   gap: 24px;
   padding: 20px;
   border-radius: 22px;
-  background: #11182d;
+  background: var(--glass);
 }
 .slides picture {
   width: 44%;
@@ -715,7 +886,7 @@
     width: 100%;
   }
 }
-.cover[data-offscreen] .prop {
+.cover[data-offscreen] :is(.prop, .charm, .orbit i) {
   animation-play-state: paused;
 }
 .mobileSales {
@@ -755,7 +926,7 @@
     bottom: 0;
     z-index: 35;
     padding: 12px 4% max(12px, env(safe-area-inset-bottom));
-    background: #070b1afa;
+    background: color-mix(in srgb, var(--ink) 12%, #060613fa);
     border-top: 1px solid var(--edge);
   }
   .mobileSales > :is(a, button) {
@@ -821,7 +992,7 @@
 }
 .chapters details,
 .faq details {
-  background: #10172b;
+  background: var(--glass);
   border-radius: 18px;
   margin-bottom: 10px;
   border: 1px solid var(--edge);
@@ -884,14 +1055,14 @@
   text-align: start;
 }
 .detail .mobileSales .indexButton {
-  background: #182139;
+  background: #ffffff10;
   color: white;
   border: 1px solid var(--edge);
   flex: 0 0 46px;
 }
 .indexSheet {
   color: white;
-  background: #10162b;
+  background: color-mix(in srgb, var(--ink) 12%, #0b0b16);
   margin: auto auto 0;
   border-radius: 24px 24px 0 0;
   border: 1px solid var(--edge);
@@ -918,7 +1089,7 @@
 .indexSheet > div {
   position: sticky;
   top: 0;
-  background: #10162b;
+  background: color-mix(in srgb, var(--ink) 12%, #0b0b16);
   font-size: 19px;
   padding-block: 10px;
 }
@@ -1001,8 +1172,8 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 26px;
-  background: #10182b;
+  border-radius: 30px;
+  background: var(--surface);
   margin-bottom: 30px;
   border: 1px solid var(--edge);
 }
@@ -1020,6 +1191,10 @@
 }
 .detail .panorama > div {
   padding: clamp(26px, 4vw, 64px);
+  min-height: clamp(225px, 21vw, 338px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 60%;
   background: radial-gradient(
     ellipse at 90% 100%,
@@ -1048,9 +1223,170 @@
   }
   .detail .panorama > div {
     width: 100%;
-    padding: 118px 20px 20px;
+    padding: 158px 20px 22px;
   }
   .detail .story .panorama h2 {
     font-size: 24px;
+  }
+}
+
+.detail .faqHeading img {
+  object-fit: contain;
+  width: min(180px, 55%);
+  height: auto;
+  margin-bottom: 26px;
+}
+.detail .related a {
+  background:
+    radial-gradient(ellipse at 57% 33%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--ink) 70%, #060715), #080810);
+  min-height: 320px;
+}
+.related a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/products/dust.webp') center / 630px auto;
+}
+.detail .related .relatedArt {
+  position: absolute;
+  width: 100%;
+  height: 55%;
+  object-fit: contain;
+  top: 7%;
+}
+.detail .related span {
+  position: relative;
+  background: linear-gradient(transparent, #070716ee 70%);
+}
+@media (max-width: 760px) {
+  .detail .faqHeading img {
+    width: 96px;
+    margin-bottom: 16px;
+  }
+  .detail .related a {
+    min-height: 145px;
+  }
+  .detail .related .relatedArt {
+    width: 35%;
+    height: 86%;
+    inset-inline-end: 2%;
+  }
+  .detail .related span {
+    background: none;
+    padding: 20px;
+    padding-inline-end: 36%;
+    display: block;
+  }
+  .related span svg {
+    display: none;
+  }
+}
+
+.detail > header > div {
+  background:
+    linear-gradient(112deg, #ffffff0b, transparent 58%, #ffffff08),
+    color-mix(in srgb, var(--ink) 10%, #060613de);
+  border-color: #ffffff30;
+}
+.detail .preview {
+  z-index: 1;
+}
+.detail .shortcuts svg {
+  transition: transform 0.28s;
+}
+@media (hover: hover) {
+  .detail .shortcuts a:hover svg {
+    transform: translateY(-3px) scale(1.09);
+  }
+}
+@media (min-width: 761px) {
+  .detail .faqHeading {
+    align-self: start;
+    position: sticky;
+    top: 118px;
+  }
+  .detail .faqHeading img {
+    transform: rotate(-9deg);
+  }
+  .detail .faq > div:last-child {
+    width: 100%;
+    max-width: none;
+  }
+  .detail .faq {
+    align-items: start;
+  }
+  .detail .related a {
+    min-height: clamp(335px, 26vw, 390px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .detail .related > div {
+    gap: 12px;
+  }
+  .detail .related span {
+    font-size: 20px;
+    padding: 70px 16px 16px;
+  }
+  .detail .related span svg {
+    display: none;
+  }
+  .detail .related .relatedArt {
+    height: 47%;
+  }
+}
+@media (max-width: 760px) {
+  .detail .faqHeading {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .detail .faqHeading img {
+    width: 74px;
+    margin: 0;
+  }
+  .detail .faqHeading h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+  .detail .faqHeading > p {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .detail .mobileSales:not([hidden]) {
+    width: min(calc(100% - 18px), 564px);
+    margin-inline: auto;
+    padding: 7px;
+    background: color-mix(in srgb, var(--ink) 12%, #080919);
+    border: 1px solid #ffffff36;
+    border-radius: 42px;
+    box-shadow:
+      0 10px 24px #03010f88,
+      inset 0 1px 0 #ffffff0f;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .detail .mobileSales > :is(button, a) {
+    font-size: clamp(12px, 3.55vw, 15px);
+  }
+  .detail .mobileSales .indexButton {
+    flex-basis: 44px;
+  }
+  .detail .mobileSales .indexSheet {
+    background: color-mix(in srgb, var(--ink) 12%, #0b0b16);
+  }
+  .detail .shortcuts {
+    border-radius: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zoom[open],
+  .indexSheet[open] {
+    animation: enter 0.25s ease-out;
+  }
+  .detail .story details[open] > p {
+    animation: enter 0.24s ease-out;
   }
 }

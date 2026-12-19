@@ -1,6 +1,6 @@
 "use client"
 
-import {Panorama, ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -638,10 +638,12 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                 {/* ==================== IDEAL VENUES ==================== */}
                 <section data-block="venues" id="venues" className="py-24 md:py-32 bg-black relative overflow-hidden">
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
-                        <AnimatedSection className="text-center mb-16">
-                            <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.idealVenuesTitle}</h2>
-                            <p className="text-xl text-gray-400">{texts.idealVenuesSubtitle}</p>
-                        </AnimatedSection>
+                        <Spotlight art="general-ferris">
+                            <AnimatedSection className="text-center mb-16">
+                                <h2 className="text-4xl md:text-5xl font-black text-white mb-4">{texts.idealVenuesTitle}</h2>
+                                <p className="text-xl text-gray-400">{texts.idealVenuesSubtitle}</p>
+                            </AnimatedSection>
+                        </Spotlight>
 
                         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {texts.idealVenues.map((venue, index) => (

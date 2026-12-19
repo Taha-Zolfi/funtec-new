@@ -1,13 +1,13 @@
 'use client';
 
-import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useInView, AnimatePresence } from 'framer-motion';
 import './ExcavatorPage.css';
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
-import { Wrench, ShieldCheck, ZapOff, Layers, Construction, Award, CheckCircle, XCircle, AlertTriangle, Star, ArrowLeft, Wind, Battery, Settings, HeartHandshake, Cpu, Globe, Sparkles } from 'lucide-react'
+import { Sun, Snowflake, Droplets, Wrench, ShieldCheck, ZapOff, Layers, Construction, Award, CheckCircle, XCircle, AlertTriangle, Star, ArrowLeft, Wind, Battery, Settings, HeartHandshake, Cpu, Globe, Sparkles } from 'lucide-react'
 
 /* ─── Animation Variants ─── */
 const fadeUp = {
@@ -68,10 +68,10 @@ const FEATURES = [
 ];
 
 const WEATHER_DATA = [
-    { icon: '☀️', label: 'گرمای شدید', val: 'تا ۵۵°C' },
-    { icon: '❄️', label: 'سرمای کوهستانی', val: 'تا -۱۵°C' },
-    { icon: '💧', label: 'رطوبت ساحلی', val: 'تا ۹۵٪' },
-    { icon: '🌪️', label: 'طوفان شنی', val: 'مقاوم کامل' },
+    { icon: Sun, label: 'گرمای شدید', val: 'تا ۵۵°C' },
+    { icon: Snowflake, label: 'سرمای کوهستانی', val: 'تا -۱۵°C' },
+    { icon: Droplets, label: 'رطوبت ساحلی', val: 'تا ۹۵٪' },
+    { icon: Wind, label: 'طوفان شنی', val: 'مقاوم کامل' },
 ];
 
 const SPECS = [
@@ -352,7 +352,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                         <div className="weather-row">
                             {WEATHER_DATA.map((w, i) => (
                                 <motion.div className="weather-chip" key={i} variants={fadeUp} custom={i}>
-                                    <span className="wc-icon">{w.icon}</span>
+                                    <span className="wc-icon"><w.icon size={22} aria-hidden="true" /></span>
                                     <div>
                                         <strong>{w.val}</strong>
                                         <span>{w.label}</span>
@@ -387,11 +387,13 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
             ══════════════════════ */}
             <Section data-block="comparison" className="compare-section" id="compare">
                 <div className="ex-container">
-                    <motion.div className="section-head" variants={fadeUp}>
-                        <span className="badge">مقایسه جامع</span>
-                        <h2>بیل مکانیکی شنی دستی<br /><em>در برابر مدل‌های برقی</em></h2>
-                        <p>مقایسه واقعی و صادقانه هزینه‌ها، دوام و تجربه کودک در هر دو نوع دستگاه</p>
-                    </motion.div>
+                    <Spotlight art="investment-chart">
+                        <motion.div className="section-head" variants={fadeUp}>
+                            <span className="badge">مقایسه جامع</span>
+                            <h2>بیل مکانیکی شنی دستی<br /><em>در برابر مدل‌های برقی</em></h2>
+                            <p>مقایسه واقعی و صادقانه هزینه‌ها، دوام و تجربه کودک در هر دو نوع دستگاه</p>
+                        </motion.div>
+                    </Spotlight>
                     <motion.div data-compare="" className="comp-table" variants={stagger}>
                         <div className="comp-head">
                             <span>معیار مقایسه</span>

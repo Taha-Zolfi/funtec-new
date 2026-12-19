@@ -1,6 +1,6 @@
 "use client"
 
-import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Panorama, SpecIcon, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -518,7 +518,9 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
         {/* Features Section */}
         <section data-block="strengths" className="hc-features" ref={el => sectionRefs.current.features = el} id="highlights">
           <div className="container">
-            <h2 className="hc-section-title center">{texts.featuresTitle}</h2>
+            <Spotlight art="cinema">
+                <h2 className="hc-section-title center">{texts.featuresTitle}</h2>
+            </Spotlight>
             <div className="hc-features-grid">
               {texts.features.map((item, index) => (
                 <div key={index} className="hc-feature-card" style={{ '--delay': `${index * 0.1}s` }}>
@@ -548,7 +550,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
             <div className="hc-why-choose-grid">
               {texts.whyChoose.map((item, index) => (
                 <div key={index} className="hc-why-item">
-                  <div className="hc-why-icon">✓</div>
+                  <div className="hc-why-icon"><SpecIcon code="✓"/></div>
                   <p className="hc-why-text">{item}</p>
                 </div>
               ))}
@@ -563,7 +565,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
             <div className="hc-specs-grid">
               {texts.specs.map((spec, index) => (
                 <div key={index} className="hc-spec-card">
-                  <div className="hc-spec-icon">{spec.icon}</div>
+                  <div className="hc-spec-icon"><SpecIcon code={spec.icon}/></div>
                   <div className="hc-spec-title">{spec.label}</div>
                   <div className="hc-spec-value">{spec.value}</div>
                 </div>
@@ -579,7 +581,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
             <div className="hc-usage-grid">
               {texts.usage.map((item, index) => (
                 <div key={index} className="hc-usage-item">
-                  <div className="hc-usage-icon">📍</div>
+                  <div className="hc-usage-icon"><SpecIcon code="📍"/></div>
                   <span className="hc-usage-text">{item}</span>
                 </div>
               ))}
@@ -594,7 +596,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
             <div className="hc-benefits-grid">
               {texts.benefits.map((benefit, index) => (
                 <div key={index} className="hc-benefit-item">
-                  <div className="hc-benefit-icon">✓</div>
+                  <div className="hc-benefit-icon"><SpecIcon code="✓"/></div>
                   <p className="hc-benefit-text">{benefit}</p>
                 </div>
               ))}

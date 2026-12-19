@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import {
   BookOpen,
   ChevronLeft,
@@ -12,6 +12,26 @@ import {
   Layers,
   MessageCircleQuestion,
   LayoutGrid,
+  MapPin,
+  Check,
+  Users,
+  Timer,
+  Puzzle,
+  Settings,
+  Monitor,
+  Video,
+  Drama,
+  BadgeCheck,
+  Armchair,
+  Ruler,
+  Sparkles,
+  Glasses,
+  Volume2,
+  ShieldCheck,
+  Clapperboard,
+  Tv,
+  Lightbulb,
+  Wrench,
 } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import { serializeJsonLd } from '@/lib/serializeJsonLd'
@@ -21,34 +41,39 @@ import Sales from '../Sales'
 import s from './detail.module.css'
 
 export function ProductHero({ slug, locale, title, lead, secondary, intro, features, facts, slides }) {
-  const [label, tone, photo, prop] = themes[slug]
+  const { label, photo, object, charm, gallery } = themes[slug]
+  const photos = [photo, ...gallery]
+  const [index, setIndex] = useState(0)
+  const rtl = locale !== 'en'
+  const move = (step) => setIndex((current) => (current + step + photos.length) % photos.length)
   const name = getCatalogue(locale).find((p) => p.slug === slug).name
   const t = words[locale]
   const Chevron = locale === 'en' ? ChevronRight : ChevronLeft
   const dialog = useRef(null)
   const links = [intro, features, 'faq', 'related']
   return (
-    <div className={s.cover} id="product" style={{ '--tone': tone }} dir={locale === 'en' ? 'ltr' : 'rtl'}>
+    <div className={s.cover} id="product" dir={locale === 'en' ? 'ltr' : 'rtl'}>
       <div className={s.hero}>
         <div className={s.scene}>
-          {photo.endsWith('.png') ? (
-            <Image
-              fill
-              src={'/' + photo}
-              sizes="(max-width:760px) 100vw,62vw"
-              alt={name}
-              fetchPriority="high"
-              loading="eager"
-              className={s.photo}
-            />
-          ) : (
-            <img src={'/' + photo} alt={name} fetchPriority="high" className={s.photo} />
-          )}
-          {prop && (
-            <img src={'/images/landing/' + prop + '.webp'} alt="" fetchPriority="high" className={s.prop} />
-          )}
-          <button type="button" aria-label={t[8]} onClick={() => dialog.current.showModal()}>
-            <Maximize2 size={19} />
+          <div className={s.orbit} aria-hidden="true">
+            <img className={s.prop} src={object} fetchPriority="high" alt="" />
+            <i />
+            <i />
+            <i />
+            {charm && <img className={s.charm} src={charm} alt="" />}
+          </div>
+          <button
+            type="button"
+            className={s.preview}
+            aria-label={t[8]}
+            onClick={() => {
+              setIndex(0)
+              dialog.current.showModal()
+            }}
+          >
+            <Image src={'/' + photo} width={84} height={58} alt={name} />
+            <span>{t[8]}</span>
+            <Maximize2 size={16} />
           </button>
         </div>
         <div className={s.copy}>
@@ -121,11 +146,43 @@ export function ProductHero({ slug, locale, title, lead, secondary, intro, featu
         </div>
       )}
       {facts && <div className={s.facts}>{facts}</div>}
-      <dialog ref={dialog} aria-label={name} className={s.zoom} onClick={() => dialog.current.close()}>
-        <button type="button" aria-label={t[9]}>
+      <dialog
+        ref={dialog}
+        aria-label={name}
+        className={s.zoom}
+        onClick={(e) => {
+          if (e.target === e.currentTarget) dialog.current.close()
+        }}
+        onKeyDown={(e) => {
+          if (e.key === 'ArrowRight') move(rtl ? -1 : 1)
+          if (e.key === 'ArrowLeft') move(rtl ? 1 : -1)
+        }}
+      >
+        <button type="button" aria-label={t[9]} onClick={() => dialog.current.close()}>
           <X />
         </button>
-        <img loading="lazy" src={'/' + photo} alt={name} />
+        <img loading="lazy" src={'/' + photos[index]} alt={name} />
+        {photos.length > 1 && (
+          <div className={s.pager}>
+            <button
+              type="button"
+              aria-label={{ fa: 'تصویر قبلی', en: 'Previous image', ar: 'الصورة السابقة' }[locale]}
+              onClick={() => move(-1)}
+            >
+              {rtl ? <ChevronRight /> : <ChevronLeft />}
+            </button>
+            <span dir="ltr" aria-live="polite">
+              {index + 1} / {photos.length}
+            </span>
+            <button
+              type="button"
+              aria-label={{ fa: 'تصویر بعدی', en: 'Next image', ar: 'الصورة التالية' }[locale]}
+              onClick={() => move(1)}
+            >
+              <Chevron />
+            </button>
+          </div>
+        )}
       </dialog>
     </div>
   )
@@ -144,7 +201,8 @@ export function ProductFAQ({ items, title, intro }) {
   return (
     <section className={s.faq} id="faq">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }} />
-      <div>
+      <div className={s.faqHeading}>
+        <img loading="lazy" src="/images/landing/answers.webp" alt="" width={210} height={210} />
         <h2>{title}</h2>
         {intro && <p>{intro}</p>}
       </div>
@@ -205,4 +263,42 @@ export function Panorama({ image, children }) {
       <div>{children}</div>
     </div>
   )
+}
+
+export function Spotlight({ art, children }) {
+  return (
+    <div className="game-spotlight">
+      <div className="game-spotlight-art" aria-hidden="true">
+        <img loading="lazy" src={'/images/landing/' + art + '.webp'} width={290} height={260} alt="" />
+      </div>
+      {children}
+    </div>
+  )
+}
+
+const specSymbols = {
+  '📍': MapPin,
+  '✓': Check,
+  '👥': Users,
+  '⏱️': Timer,
+  '🧩': Puzzle,
+  '⚙️': Settings,
+  '🖥️': Monitor,
+  '📹': Video,
+  '🎭': Drama,
+  '✅': BadgeCheck,
+  '💺': Armchair,
+  '📐': Ruler,
+  '✨': Sparkles,
+  '👓': Glasses,
+  '🔊': Volume2,
+  '🛡️': ShieldCheck,
+  '🎬': Clapperboard,
+  '📺': Tv,
+  '💡': Lightbulb,
+  '🔧': Wrench,
+}
+export function SpecIcon({ code }) {
+  const Icon = specSymbols[code] || Check
+  return <Icon size={22} strokeWidth={1.7} aria-hidden="true" />
 }

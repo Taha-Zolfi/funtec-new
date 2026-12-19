@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ, Chapters} from '../_detail/Sections'
+import { Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -360,18 +360,20 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                     <div className="absolute bottom-0 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-[180px]" />
 
                     <div className="max-w-7xl mx-auto px-6 relative z-10">
-                        <AnimatedSection className="text-center mb-20">
-                            <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-orange-500/10 border border-orange-500/20 rounded-full">
-                                <Zap className="w-4 h-4 text-orange-400" />
-                                <span className="text-sm font-medium text-orange-400">{locale === 'fa' ? 'ویژگی‌ها' : 'Features'}</span>
-                            </div>
-                            <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
-                                {texts.featuresTitle}
-                            </h2>
-                            <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                                {texts.featuresSubtitle}
-                            </p>
-                        </AnimatedSection>
+                        <Spotlight art="group-trophy">
+                            <AnimatedSection className="text-center mb-20">
+                                <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-orange-500/10 border border-orange-500/20 rounded-full">
+                                    <Zap className="w-4 h-4 text-orange-400" />
+                                    <span className="text-sm font-medium text-orange-400">{locale === 'fa' ? 'ویژگی‌ها' : 'Features'}</span>
+                                </div>
+                                <h2 className="text-4xl md:text-5xl font-black text-white mb-4">
+                                    {texts.featuresTitle}
+                                </h2>
+                                <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+                                    {texts.featuresSubtitle}
+                                </p>
+                            </AnimatedSection>
+                        </Spotlight>
 
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                             {texts.features.map((feature, index) => (

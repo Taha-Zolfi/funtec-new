@@ -1,6 +1,6 @@
 "use client"
 
-import {ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -173,7 +173,9 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                 ═══════════════════════════════════════════════════════════════════ */}
                 <section data-block="strengths" id="features" className="py-24 relative">
                     <div className="container mx-auto px-6">
-                        <h2 className="mb-6">{{fa:'مزایای تجهیزات خانه کودک', en:'Benefits of indoor play equipment', ar:'مزايا تجهيزات ألعاب الأطفال'}[locale]}</h2>
+                        <Spotlight art="kids-blocks">
+                            <h2 className="mb-6">{{fa:'مزایای تجهیزات خانه کودک', en:'Benefits of indoor play equipment', ar:'مزايا تجهيزات ألعاب الأطفال'}[locale]}</h2>
+                        </Spotlight>
                         <motion.div
                             initial={false}
                             whileInView={{ opacity: 1 }}

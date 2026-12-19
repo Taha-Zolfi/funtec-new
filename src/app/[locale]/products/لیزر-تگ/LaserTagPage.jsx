@@ -1,6 +1,6 @@
 'use client';
 
-import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -285,7 +285,6 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
             SECTION 2: INTRODUCTION (SEO-RICH)
         ═══════════════════════════════════════════════════════════════════ */}
         <section data-block="laser-intro" id="intro" className="relative py-24">
-          <div className="absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_20%,rgba(245,158,11,0.1),transparent_55%)]" />
           <div className="mx-auto max-w-7xl px-4">
             <div className="grid gap-12 lg:grid-cols-12 items-start">
 
@@ -516,14 +515,16 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
         ═══════════════════════════════════════════════════════════════════ */}
         <section data-block="venues" id="venues" className="py-20">
           <div className="mx-auto max-w-7xl px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
-                خرید تجهیزات لیزرتگ برای چه کسانی <span className="text-amber-300">مناسب است؟</span>
-              </h2>
-              <p className="mt-3 text-slate-400 max-w-2xl mx-auto">
-                اگر به دنبال خرید بازی لیزری شهربازی یا لیزرتگ برای خانه کودک هستید، فان تک بهترین راهکارها را دارد.
-              </p>
-            </div>
+            <Spotlight art="investment-building">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl sm:text-4xl font-black">
+                    خرید تجهیزات لیزرتگ برای چه کسانی <span className="text-amber-300">مناسب است؟</span>
+                  </h2>
+                  <p className="mt-3 text-slate-400 max-w-2xl mx-auto">
+                    اگر به دنبال خرید بازی لیزری شهربازی یا لیزرتگ برای خانه کودک هستید، فان تک بهترین راهکارها را دارد.
+                  </p>
+                </div>
+            </Spotlight>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {targetAudiences.map((item, i) => (

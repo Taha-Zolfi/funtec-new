@@ -420,8 +420,8 @@
 .scoreLane.magenta {--accent:var(--magenta)}
 .scoreLane.green {--accent:var(--green)}
 .scoreLane.blue {--accent:var(--blue)}
-.scoreboard,.scenarioLayout,.scenarioTabs,.dimensionsCard,.finalCtaInner {background:#121b32}
-.scoreboardTop,.scenarioFeature {background:#10182c}
+.scoreboard,.scenarioLayout,.scenarioTabs,.dimensionsCard,.finalCtaInner {background:var(--glass)}
+.scoreboardTop,.scenarioFeature {background:var(--wash)}
 .scenarioSection .sectionHeader {display:block}
 .sectionHeader > p {max-width:680px;color:#c1cde3;font-size:16px}
 .sectionHeader .sectionEyebrow {margin-bottom:14px}
@@ -436,3 +436,8 @@
   .scoreboardTop button {min-height:44px}
   .scenarioTab {font-size:14px}
 }
+.scenarioFeature.red {--accent:var(--red)}
+.scenarioFeature.magenta {--accent:var(--magenta)}
+.scenarioFeature.green {--accent:var(--green)}
+.specGrid svg {color:var(--tone)}
+.page .scenarioFeature .scenarioDetail {color:#bfc8db}

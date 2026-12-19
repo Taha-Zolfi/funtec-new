@@ -1,6 +1,6 @@
 "use client"
 
-import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Panorama, SpecIcon, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -464,7 +464,9 @@ Our equipment includes smart central control system, diverse electronic and mech
                 {/* Why Choose Section */}
                 <section data-block="strengths" id="strengths" className="er-why-choose" ref={el => sectionRefs.current.why = el}>
                     <div className="container">
-                        <h2 className="er-section-title center">{texts.whyChooseTitle}</h2>
+                        <Spotlight art="horror-door">
+                            <h2 className="er-section-title center">{texts.whyChooseTitle}</h2>
+                        </Spotlight>
                         <div className="er-features-grid">
                             {texts.whyChoose.map((item, index) => (
                                 <div key={index} className="er-feature-card" style={{ '--delay': `${index * 0.1}s` }}>
@@ -558,7 +560,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                         <div className="er-specs-grid">
                             {texts.specs.map((spec, index) => (
                                 <div key={index} className="er-spec-card">
-                                    <div className="er-spec-icon">{spec.icon}</div>
+                                    <div className="er-spec-icon"><SpecIcon code={spec.icon}/></div>
                                     <div className="er-spec-title">{spec.label}</div>
                                     <div className="er-spec-value">{spec.value}</div>
                                 </div>
@@ -608,7 +610,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                         <div className="er-benefits-grid">
                             {texts.benefits.map((benefit, index) => (
                                 <div key={index} className="er-benefit-item">
-                                    <div className="er-benefit-icon">✓</div>
+                                    <div className="er-benefit-icon"><SpecIcon code="✓"/></div>
                                     <p className="er-benefit-text">{benefit}</p>
                                 </div>
                             ))}
@@ -623,7 +625,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                         <div className="er-usage-grid">
                             {texts.usage.map((item, index) => (
                                 <div key={index} className="er-usage-item">
-                                    <div className="er-usage-icon">📍</div>
+                                    <div className="er-usage-icon"><SpecIcon code="📍"/></div>
                                     <span className="er-usage-text">{item}</span>
                                 </div>
                             ))}

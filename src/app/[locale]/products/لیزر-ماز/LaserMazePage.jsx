@@ -1,6 +1,6 @@
 'use client';
 
-import {Panorama, ProductHero, ProductFAQ} from '../_detail/Sections'
+import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
@@ -345,7 +345,6 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             SECTION 2: INTRODUCTION (SEO-RICH)
         ═══════════════════════════════════════════════════════════════════ */}
         <section data-block="laser-intro" id="intro" className="relative py-24">
-          <div className="absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_20%,rgba(147,51,234,0.1),transparent_55%)]" />
           <div className="mx-auto max-w-7xl px-4">
             <div className="grid gap-12 lg:grid-cols-12 items-start">
 
@@ -662,14 +661,16 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         ═══════════════════════════════════════════════════════════════════ */}
         <section data-block="equipment" className="py-24" id="highlights">
           <div className="mx-auto max-w-7xl px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
-                ویژگی‌های منحصربه‌فرد <span className="text-purple-300">لیزر ماز فان‌تک</span>
-              </h2>
-              <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
-                تکنولوژی و طراحی که در نمونه‌های دیگر پیدا نمی‌کنید
-              </p>
-            </div>
+            <Spotlight art="lasermaze-node">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl sm:text-4xl font-black">
+                    ویژگی‌های منحصربه‌فرد <span className="text-purple-300">لیزر ماز فان‌تک</span>
+                  </h2>
+                  <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
+                    تکنولوژی و طراحی که در نمونه‌های دیگر پیدا نمی‌کنید
+                  </p>
+                </div>
+            </Spotlight>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {features.map((f, i) => (
