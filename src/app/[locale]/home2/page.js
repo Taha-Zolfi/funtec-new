@@ -165,7 +165,7 @@ export default async function Home2({ params }) {
     "url": "https://funtec.ir",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://funtec.ir/fa/news?q={search_term_string}",
+      "target": "https://funtec.ir/blog?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

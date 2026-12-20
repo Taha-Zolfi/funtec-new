@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Image from 'next/image'
+import { getUrl } from '@/lib/utils'
 import Link from 'next/link'
 import {
   ArrowLeft,
@@ -86,7 +87,7 @@ export default function EditorialNewsPage({ locale = 'fa', article }) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'فان‌تک', item: 'https://funtec.ir' },
-          { '@type': 'ListItem', position: 2, name: 'اخبار و راهنما', item: `https://funtec.ir/${locale}/news` },
+          { '@type': 'ListItem', position: 2, name: 'اخبار و راهنما', item: `https://funtec.ir${getUrl(locale, '/blog')}` },
           { '@type': 'ListItem', position: 3, name: article.title, item: baseUrl },
         ],
       },
@@ -149,7 +150,7 @@ export default function EditorialNewsPage({ locale = 'fa', article }) {
           <nav className={styles.breadcrumb} aria-label="مسیر صفحه">
             <Link href={getPath(locale, '/')}>فان‌تک</Link>
             <ChevronLeft size={14} />
-            <Link href={getPath(locale, '/news')}>راهنمای تخصصی</Link>
+            <Link href={getUrl(locale, '/blog')}>راهنمای تخصصی</Link>
           </nav>
           <div className={styles.heroCopy}>
             <p className={styles.kicker}>{article.kicker}</p>

@@ -116,7 +116,7 @@ const Navbar2 = ({ locale = 'fa' }) => {
   const navItems = [
     { label: t.nav[0], href: l('/'), icon: FiHome, match: '/' },
     { label: t.nav[1], href: l('/products'), icon: FiBox, hasDropdown: true, match: '/products' },
-    { label: t.nav[2], href: l('/news'), icon: FiFileText, match: '/news' },
+    { label: t.nav[2], href: l('/blog'), icon: FiFileText, match: '/news' },
     { label: t.nav[3], href: l('/about'), icon: FiInfo, match: '/about' },
     { label: t.nav[4], href: l('/contact'), icon: FiMail, match: '/contact' },
   ]

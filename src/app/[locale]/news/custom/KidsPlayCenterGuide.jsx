@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from 'react'
 import Image from 'next/image'
+import { getUrl } from '@/lib/utils'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
@@ -108,7 +109,7 @@ const KidsPlayCenterGuide = ({ locale = 'fa' }) => {
                     <nav className="flex items-center gap-3 text-sm font-bold text-slate-500 overflow-x-auto whitespace-nowrap pb-1 md:pb-0">
                         <Link href={`/${locale}`} className="hover:text-pink-400 transition-colors">خانه</Link>
                         <ChevronLeft className="w-4 h-4" />
-                        <Link href={`/${locale}/news`} className="hover:text-pink-400 transition-colors">بلاگ</Link>
+                        <Link href={getUrl(locale, '/blog')} className="hover:text-pink-400 transition-colors">بلاگ</Link>
                         <ChevronLeft className="w-4 h-4" />
                         <span className="text-slate-200 border-b-2 border-yellow-400 pb-0.5">راهنمای خانه کودک</span>
                     </nav>

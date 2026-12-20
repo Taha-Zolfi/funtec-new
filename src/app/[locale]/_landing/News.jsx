@@ -132,7 +132,7 @@ export default async function News({ locale, news }) {
           })}
         </div>
         <div className={s.center}>
-          <a className={s.outline} href={getUrl(locale, '/news')}>
+          <a className={s.outline} href={getUrl(locale, '/blog')}>
             {news.viewAll}
             <Arrow />
           </a>

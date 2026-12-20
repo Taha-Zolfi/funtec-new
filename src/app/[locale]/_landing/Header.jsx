@@ -39,6 +39,9 @@ export default function Header({ locale, nav, products, featured, currentPath = 
   }
 
   useEffect(() => {
+    // On the magazine the lead photo takes priority. Menu interactions
+    // still load product previews on pointer, focus or touch.
+    if (currentPath === '/blog') return
     if (navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)) return
     let idle
     function schedule() {
@@ -54,7 +57,7 @@ export default function Header({ locale, nav, products, featured, currentPath = 
       if (window.cancelIdleCallback) window.cancelIdleCallback(idle)
       else clearTimeout(idle)
     }
-  }, [])
+  }, [currentPath])
 
   useEffect(() => {
     const root = header.current
@@ -146,7 +149,7 @@ export default function Header({ locale, nav, products, featured, currentPath = 
             </summary>
             <ProductMenu locale={locale} nav={nav} products={products} featured={featured} />
           </details>
-          <a href={url('/news')}>
+          <a href={url('/blog')} aria-current={currentPath === '/blog' ? 'page' : undefined}>
             <BookOpen size={19} />
             {nav.news}
           </a>

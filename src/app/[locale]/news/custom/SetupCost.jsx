@@ -159,7 +159,7 @@ const SetupCost = ({ locale }) => {
                 "@type": "ListItem",
                 "position": 2,
                 "name": "اخبار و مقالات",
-                "item": "https://funtec.ir/fa/news"
+                "item": "https://funtec.ir/blog"
             },
             {
                 "@type": "ListItem",

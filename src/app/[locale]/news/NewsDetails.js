@@ -3,6 +3,7 @@
 'use client';
 
 import React, { useState, useCallback, memo, useEffect } from 'react';
+import { getUrl } from '@/lib/utils';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useTranslation } from 'react-i18next';
@@ -37,7 +38,7 @@ const ArticleHero = memo(({ article, locale }) => {
         <div className="breadcrumb">
           <Link href={`/${locale}`}>{t('common:home', 'خانه')}</Link> {/* Assuming 'home' is in 'common' namespace */}
           <span className="breadcrumb-separator">/</span>
-          <Link href={`/${locale}/news`}>{t('details.breadcrumb')}</Link>
+          <Link href={getUrl(locale, '/blog')}>{t('details.breadcrumb')}</Link>
         </div>
         <h1 className="article-title">{article.title}</h1>
         <p className="article-excerpt">{article.excerpt}</p>
@@ -225,7 +226,7 @@ const ArticleContent = memo(({ content, locale }) => {
     };
 
     // اضافه کردن لینک به صفحه اخبار
-    const newsLink = `/${locale}/news`;
+    const newsLink = getUrl(locale, '/blog');
     processed = processed.replace(
       /(اخبار|news|الأخبار)/gi,
       `<a href="${newsLink}" class="internal-link">$1</a>`
@@ -288,7 +289,7 @@ const RelatedArticles = memo(({ articles = [], locale }) => {
         <h2 className="section-title">{t('details.related.title', 'مقالات مرتبط')}</h2>
         <div className="empty-related">
           <p>{t('details.related.emptyText', 'مقاله مرتبطی یافت نشد.')}</p>
-          <Link href={`/${locale}/news`} className="back-to-news-btn">
+          <Link href={getUrl(locale, '/blog')} className="back-to-news-btn">
             <ChevronLeft size={18} />
             <span>{t('details.related.backButton', 'بازگشت به اخبار')}</span>
             <div className="btn-shine"></div>
@@ -345,7 +346,7 @@ const RelatedArticles = memo(({ articles = [], locale }) => {
           </Link>
         ))}
       </div>
-      <Link href={`/${locale}/news`} className="back-to-news-btn">
+      <Link href={getUrl(locale, '/blog')} className="back-to-news-btn">
         <ChevronLeft size={18} />
         <span>{t('details.related.backButton', 'بازگشت به اخبار')}</span>
         <div className="btn-shine"></div>
@@ -467,7 +468,7 @@ export default function NewsDetail({ initialArticle, relatedArticles = [], local
         '@type': 'ListItem',
         position: 2,
         name: i18n.language === 'fa' ? 'اخبار' : i18n.language === 'en' ? 'News' : 'الأخبار',
-        item: `${siteUrl}/${i18n.language}/news`
+        item: siteUrl + getUrl(i18n.language, '/blog')
       },
       {
         '@type': 'ListItem',

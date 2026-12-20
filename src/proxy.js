@@ -8,7 +8,6 @@ const supportedLngs = ['fa', 'en', 'ar'];
 const staticPaths = [
   '/about',
   '/products',
-  '/news',
   '/services',
   '/vip-services',
   '/about-home',
@@ -29,6 +28,21 @@ export async function proxy(req) {
     const target = req.nextUrl.clone();
     target.pathname = '/' + fallbackLng;
     return NextResponse.rewrite(target);
+  }
+
+  // Only the archive moved. Existing /news/<slug> articles stay at their
+  // published URLs. Clone to preserve searches and campaign parameters.
+  const archive = pathname.match(/^\/(?:(fa|en|ar)\/)?news$/)
+  if (archive) {
+    const target = req.nextUrl.clone()
+    const language = archive[1]
+    target.pathname = language && language !== 'fa' ? '/' + language + '/blog' : '/blog'
+    return NextResponse.redirect(target, 308)
+  }
+  if (pathname === '/blog') {
+    const target = req.nextUrl.clone()
+    target.pathname = '/fa/blog'
+    return NextResponse.rewrite(target)
   }
 
   const catalogue = pathname.match(/^\/(?:(fa|en|ar)\/)?product$/)

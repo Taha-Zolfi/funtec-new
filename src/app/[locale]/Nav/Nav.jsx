@@ -170,7 +170,7 @@ const Nav = () => {
             {t('nav.menuItems.2.title')}
           </a>
 
-          <Link href={createLocalizedPath('/news')} onClick={() => setMenuOpen(false)}>
+          <Link href={createLocalizedPath('/blog')} onClick={() => setMenuOpen(false)}>
             {t('nav.menuItems.3.title')}
           </Link>
 

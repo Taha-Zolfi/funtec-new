@@ -230,7 +230,7 @@ const NewsGrid = ({ locale = 'fa', initialNews = [] }) => {
         </div>
 
         <div className="news-cta">
-          <Link href={`/${locale}/news`} className="news-link-button">
+          <Link href={locale === 'fa' ? '/blog' : `/${locale}/blog`} className="news-link-button">
             <span>
               {t('newsSection.viewAll', { defaultValue: locale === 'fa' ? 'مشاهده تمام مقالات و اخبار تخصصی شهربازی' : 'View All Industry Articles' })}
               <div className="arrow-container">

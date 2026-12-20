@@ -242,7 +242,7 @@ export function Contact({ locale, contact, t }) {
             <a href={url('/products')}>{t.nav.products}</a>
             <a href="/funtec-products.pdf">{t.nav.catalogue}</a>
             <a href={url('/about')}>{t.nav.about}</a>
-            <a href={url('/news')}>{t.nav.news}</a>
+            <a href={url('/blog')}>{t.nav.news}</a>
             <a href={url('/contact')}>{t.nav.contact}</a>
           </nav>
           <a href="#top" aria-label={t.top}>

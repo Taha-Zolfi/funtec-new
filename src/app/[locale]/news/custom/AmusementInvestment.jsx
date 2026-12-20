@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Image from 'next/image';
+import { getUrl } from '@/lib/utils';
 import Link from 'next/link';
 import { AnimatePresence } from 'framer-motion';
 import {
@@ -143,7 +144,7 @@ const AmusementInvestment = ({ locale }) => {
             '@context': 'https://schema.org', '@type': 'BreadcrumbList',
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'خانه', item: 'https://funtec.ir' },
-                { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/news' },
+                { '@type': 'ListItem', position: 2, name: 'مقالات', item: 'https://funtec.ir/blog' },
                 { '@type': 'ListItem', position: 3, name: 'سرمایه‌گذاری در شهربازی', item: 'https://funtec.ir/fa/news/درآمد-شهربازی-سرمایه-گذاری' }
             ]
         },
@@ -187,7 +188,7 @@ const AmusementInvestment = ({ locale }) => {
                         <ol className="flex flex-wrap items-center gap-1.5 text-[13px] text-gray-500">
                             <li><Link href={`/${locale}`} className="hover:text-emerald-400 transition-colors">خانه</Link></li>
                             <li><ChevronLeft className="w-3 h-3" /></li>
-                            <li><Link href={`/${locale}/news`} className="hover:text-emerald-400 transition-colors">مقالات</Link></li>
+                            <li><Link href={getUrl(locale, '/blog')} className="hover:text-emerald-400 transition-colors">مقالات</Link></li>
                             <li><ChevronLeft className="w-3 h-3" /></li>
                             <li className="text-emerald-400 font-medium">سرمایه‌گذاری در شهربازی</li>
                         </ol>
