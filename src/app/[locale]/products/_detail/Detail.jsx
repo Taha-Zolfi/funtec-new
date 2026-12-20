@@ -83,12 +83,22 @@ export default function Detail({ locale, slug, children }) {
       manufacturer: { '@type': 'Organization', name: 'FunTec', url: siteUrl },
       ...(slug === 'بسکتبال-شهربازی'
         ? {
+            name: {
+              fa: 'دستگاه بسکتبال شهربازی فلای‌بال پنج‌نفره',
+              en: 'Fly Ball Five-Player Arcade Basketball',
+              ar: 'جهاز كرة السلة فلاي بول لخمسة لاعبين',
+            }[locale],
+            model: 'Fly Ball',
+            alternateName: 'دربی بسکتبال فلای بال',
+            description:
+              'دستگاه بسکتبال شهربازی فان‌تک با پنج سبد مستقل روی یک سازه تمام‌فلزی، نمایشگر مرکزی و چهار حالت بازی.',
+            image: [themes[slug].photo, ...themes[slug].gallery].map((image) => siteUrl + '/' + image),
             additionalProperty: [
-              ['تعداد بازیکن', '۵ نفر هم زمان'],
+              ['تعداد بازیکن', '۵ نفر هم‌زمان'],
               ['جنس بدنه', 'تمام فلز'],
               ['وزن سازه', 'بیش از یک تن فلز'],
               ['ابعاد', '۲۷۰ × ۳۲۰ × ۲۹۰ سانتی متر'],
-              ['سناریوهای بازی', 'دوز، شمارش معکوس، رنگ ها، تایم دار'],
+              ['سناریوهای بازی', 'دوز، شمارش معکوس، رنگ‌ها، تایم‌دار'],
             ].map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
           }
         : {}),
