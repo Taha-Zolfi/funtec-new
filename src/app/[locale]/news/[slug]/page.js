@@ -1,334 +1,282 @@
-// مسیر: src/app/[locale]/news/[id]/page.js
+import Image from 'next/image'
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpLeft,
+  ArrowUpRight,
+  Calculator as CalculatorIcon,
+  CalendarDays,
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  House,
+} from 'lucide-react'
+import { getCatalogue } from '@/lib/catalogue'
+import { serializeJsonLd } from '@/lib/serializeJsonLd'
+import { getUrl } from '@/lib/utils'
+import { videoPosterUrl } from '@/lib/staticContent'
+import NewsPageVisualShell from '@/app/admin/components/NewsPageVisualShell'
+import { copy } from '../../_landing/copy'
+import Header from '../../_landing/Header'
+import base from '../../_landing/landing.module.css'
+import { labels } from '../../blog/copy'
+import { readPost, schema, metadata } from '../post'
+import { Actions, Contact, Contents } from '../Reader'
+import Story from '../Story'
+import s from '../post.module.css'
 
-import { notFound } from 'next/navigation';
-import initTranslations from '../../../i18n';
-import TranslationsProvider from '../../../components/TranslationsProvider';
-import NewsDetail from '../NewsDetails';
-import Navbar2 from '../../home2/Navbar2';
-import { getNewsItemData, getRelatedNews } from '@/lib/data';
-import { videoPosterUrl } from '@/lib/staticContent';
-import NewsPageVisualShell from '@/app/admin/components/NewsPageVisualShell';
+// Do not bake empty CI database responses into the article or the related links.
+export const dynamic = 'force-dynamic'
+export const viewport = { themeColor: '#04081a' }
 
-// Import Custom News Components
-import PriceList1405 from '../custom/PriceList1405';
-import SetupCost from '../custom/SetupCost';
-import InstallmentSales from '../custom/InstallmentSales';
-import EscapeRoomGuide from '../custom/EscapeRoomGuide';
-import LaserTagProfit from '../custom/LaserTagProfit';
-import ModernAmusement from '../custom/ModernAmusement';
-import BestLaserTag from '../custom/BestLaserTag';
-import ModernIndoorPark from '../custom/ModernIndoorPark';
-import AmusementInvestment from '../custom/AmusementInvestment';
-import KidsPlayCenterGuide from '../custom/KidsPlayCenterGuide';
-import BestShootingGameGuide from '../custom/BestShootingGameGuide';
-import FunTouchMetalVsWooden from '../custom/FunTouchMetalVsWooden';
-import NewGroupGames2026 from '../custom/NewGroupGames2026';
-import { shootingGuideArticle } from '../custom/shootingGuideData';
-import { funTouchComparisonArticle } from '../custom/funTouchComparisonData';
-import { groupGamesArticle } from '../custom/groupGamesData';
-
-const i18nNamespaces = ['common', 'news', 'products'];
-
-export const revalidate = 3600;
-export const dynamicParams = true;
-
-const customArticleMetadata = {
-  [shootingGuideArticle.slug]: {
-    article: shootingGuideArticle,
-    image: '/ta1.webp',
-    keywords: [
-      'بهترین دستگاه تیراندازی شهربازی',
-      'خرید دستگاه تیراندازی شهربازی',
-      'قیمت دستگاه تیراندازی چهار نفره',
-      'تیراندازی پنوماتیک شهربازی',
-      'تجهیزات شهربازی فلزی',
-      'دستگاه بازی گروهی',
-    ],
+const words = {
+  fa: {
+    minute: 'دقیقه مطالعه',
+    contents: 'در این مقاله',
+    related: 'به خواندن ادامه دهید',
+    share: 'اشتراک‌گذاری',
+    copied: 'پیوند کپی شد',
+    save: 'ذخیره مقاله',
+    saveOn: 'مقاله ذخیره شد',
+    saveOff: 'ذخیره حذف شد',
+    like: 'پسندیدن',
+    likeOn: 'پسندیدید',
+    likeOff: 'پسند حذف شد',
+    updated: 'به‌روزرسانی',
+    published: 'انتشار',
+    catalogue: 'کاتالوگ محصولات',
   },
-  [funTouchComparisonArticle.slug]: {
-    article: funTouchComparisonArticle,
-    image: '/ft1.webp',
-    keywords: [
-      'فان تاچ فلزی',
-      'قیمت دستگاه فان تاچ',
-      'مقایسه فان تاچ فلزی و چوبی',
-      'دیوار لمسی شهربازی',
-      'بازی واکنشی RGB',
-      'تجهیزات خانه بازی',
-    ],
+  en: {
+    minute: 'min read',
+    contents: 'In this article',
+    related: 'Keep reading',
+    share: 'Share article',
+    copied: 'Link copied',
+    save: 'Save article',
+    saveOn: 'Saved',
+    saveOff: 'Removed',
+    like: 'Like',
+    likeOn: 'Liked',
+    likeOff: 'Like removed',
+    updated: 'Updated',
+    published: 'Published',
+    catalogue: 'Product catalogue',
   },
-  [groupGamesArticle.slug]: {
-    article: groupGamesArticle,
-    image: '/bb1.webp',
-    keywords: [
-      'جدیدترین بازی گروهی شهربازی',
-      'بسکتبال پنج نفره شهربازی',
-      'دربی بسکتبال فلای بال',
-      'بازی گروهی فان تک',
-      'تجهیزات شهربازی ۱۴۰۵',
-      'بازی رقابتی شهربازی',
-    ],
+  ar: {
+    minute: 'دقائق للقراءة',
+    contents: 'في هذا المقال',
+    related: 'تابع القراءة',
+    share: 'شارك المقال',
+    copied: 'تم نسخ الرابط',
+    save: 'حفظ المقال',
+    saveOn: 'تم الحفظ',
+    saveOff: 'تمت إزالة الحفظ',
+    like: 'أعجبني',
+    likeOn: 'أعجبك',
+    likeOff: 'تمت إزالة الإعجاب',
+    updated: 'تحديث',
+    published: 'نشر',
+    catalogue: 'دليل المنتجات',
   },
-};
-
-const customArticleComponents = {
-  'لیست-قیمت-تجهیزات-شهربازی-1405': PriceList1405,
-  'هزینه-راه-اندازی-شهربازی-سرپوشیده': SetupCost,
-  'فروش-اقساطی-وسایل-شهربازی': InstallmentSales,
-  'راهنمای-راه-اندازی-اتاق-فرار': EscapeRoomGuide,
-  'سود-لیزرتگ-تجهیزات': LaserTagProfit,
-  'تجهیزات-مدرن-شهربازی': ModernAmusement,
-  'بهترین-تولید-کننده-لیزرتگ-ایران': BestLaserTag,
-  'تجهیزات-شهربازی-سرپوشیده-مدرن': ModernIndoorPark,
-  'درآمد-شهربازی-سرمایه-گذاری': AmusementInvestment,
-  'راهنمای-خرید-تجهیزات-خانه-کودک': KidsPlayCenterGuide,
-  'راهنمای-خرید-بهترین-دستگاه-تیراندازی-شهربازی': BestShootingGameGuide,
-  'مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی': FunTouchMetalVsWooden,
-  'جدیدترین-بازی-های-گروهی-شهربازی-فان-تک': NewGroupGames2026,
-};
-
-export async function generateStaticParams() {
-  return Object.keys(customArticleComponents).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
-  const { locale, slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
-  const customMetadata = customArticleMetadata[decodedSlug];
-
-  if (customMetadata) {
-    const siteUrl = 'https://funtec.ir';
-    const articleUrl = `${siteUrl}/${locale}/news/${decodedSlug}`;
-    const imageUrl = `${siteUrl}${customMetadata.image}`;
-    const { article, keywords } = customMetadata;
-
-    return {
-      title: `${article.title} | فان‌تک`,
-      description: article.description,
-      keywords,
-      alternates: {
-        canonical: articleUrl,
-        languages: {
-          'fa-IR': `${siteUrl}/fa/news/${decodedSlug}`,
-          'en-US': `${siteUrl}/en/news/${decodedSlug}`,
-          'ar-AE': `${siteUrl}/ar/news/${decodedSlug}`,
-        },
-      },
-      openGraph: {
-        title: article.title,
-        description: article.description,
-        url: articleUrl,
-        siteName: 'فان‌تک',
-        locale: locale === 'fa' ? 'fa_IR' : locale === 'en' ? 'en_US' : 'ar_AE',
-        type: 'article',
-        modifiedTime: '2026-07-17T00:00:00+03:30',
-        authors: ['فان‌تک'],
-        images: [{ url: imageUrl, width: 1200, height: 800, alt: article.heroAlt }],
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title: article.title,
-        description: article.description,
-        images: [imageUrl],
-      },
-      robots: {
-        index: true,
-        follow: true,
-        googleBot: {
-          index: true,
-          follow: true,
-          'max-image-preview': 'large',
-          'max-snippet': -1,
-          'max-video-preview': -1,
-        },
-      },
-    };
-  }
-
-  let article = await getNewsItemData(decodedSlug);
-
-  if (!article) {
-    return { title: 'News Not Found' };
-  }
-
-  let translation = {};
-  if (article.translations && article.translations[locale]) {
-    translation = article.translations[locale];
-  } else if (article.translations && article.translations['fa']) {
-    translation = article.translations['fa'];
-  } else if (article.title) {
-    translation = article;
-  }
-
-  if (!translation.title) {
-    return {
-      title: 'News Not Found',
-    };
-  }
-
-  const siteUrl = 'https://funtec.ir';
-  const articleUrl = `${siteUrl}/${locale}/news/${decodedSlug}`;
-  const articleImage = article.image
-    ? (article.image.startsWith('http') ? article.image : `${siteUrl}${article.image}`)
-    : `${siteUrl}/logo.png`;
-
-  const titleWords = translation.title.split(' ').filter(w => w.length > 3).slice(0, 5);
-  const keywords = [
-    ...titleWords,
-    'فان تک',
-    'اخبار فان تک',
-    'تجهیزات شهربازی',
-    locale === 'fa' ? 'اخبار تجهیزات شهربازی' : locale === 'en' ? 'amusement park equipment news' : 'أخبار معدات الملاهي'
-  ].join(', ');
-
-  const rawDescription = translation.excerpt || translation.title;
-  const optimizedDescription = rawDescription.length > 160
-    ? rawDescription.substring(0, 157).trim() + '...'
-    : rawDescription;
-
-  const articleVideo = article.video
-    ? (article.video.startsWith('http') ? article.video : `${siteUrl}${article.video}`)
-    : null;
-
-  return {
-    title: `${translation.title} | فان تک`,
-    description: optimizedDescription,
-    keywords: keywords,
-    alternates: {
-      canonical: articleUrl,
-      languages: {
-        'fa-IR': `${siteUrl}/fa/news/${decodedSlug}`,
-        'en-US': `${siteUrl}/en/news/${decodedSlug}`,
-        'ar-AE': `${siteUrl}/ar/news/${decodedSlug}`,
-      },
-    },
-    openGraph: {
-      title: `${translation.title} | فان تک`,
-      description: optimizedDescription,
-      url: articleUrl,
-      siteName: 'فان تک',
-      images: [
-        {
-          url: articleImage,
-          width: 1200,
-          height: 630,
-          alt: translation.title,
-        },
-      ],
-      videos: articleVideo ? [{ url: articleVideo }] : undefined,
-      locale: locale === 'fa' ? 'fa_IR' : locale === 'en' ? 'en_US' : 'ar_AE',
-      type: 'article',
-      publishedTime: article.created_at,
-      authors: ['فان تک'],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${translation.title} | فان تک`,
-      description: optimizedDescription,
-      images: [articleImage],
-    },
-  };
+  const { locale, slug } = await params
+  return metadata(await readPost(locale, slug))
 }
 
-export default async function NewsDetailsPage({ params }) {
-  const { locale, slug } = await params;
-  const decodedSlug = decodeURIComponent(slug);
-  const { resources } = await initTranslations(locale, i18nNamespaces);
-
-  const renderCustom = (Component, { withVisualEdits = true, video = null } = {}) => {
-    const content = (
-      <TranslationsProvider namespaces={i18nNamespaces} locale={locale} resources={resources}>
-        <main className="custom-news-loader">
-          <Navbar2 locale={locale} />
-          {video && (
-            <div className="custom-news-video-wrap">
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video src={video} poster={videoPosterUrl(video)} controls playsInline preload="none" />
-            </div>
-          )}
-          <Component locale={locale} />
-        </main>
-      </TranslationsProvider>
-    );
-
-    if (!withVisualEdits) return content;
-
-    return (
-      <NewsPageVisualShell slug={decodedSlug} locale={locale}>
-        {content}
-      </NewsPageVisualShell>
-    );
-  };
-
-  if (customArticleComponents[decodedSlug]) {
-    let overrideVideo = null;
-    try {
-      const customNews = await getNewsItemData(decodedSlug);
-      overrideVideo = customNews?.video || null;
-    } catch (e) {
-      // override fetch is best-effort; the page renders fine without it
-    }
-
-    return renderCustom(customArticleComponents[decodedSlug], {
-      // These editorial pages are source-controlled and should not fetch or
-      // mutate visual-editor data on every public page load.
-      withVisualEdits: !customArticleMetadata[decodedSlug],
-      video: overrideVideo,
-    });
-  }
-
-  let articleData = null;
-  let relatedArticles = [];
-
-  try {
-    const rawArticle = await getNewsItemData(decodedSlug);
-
-    if (rawArticle) {
-      let translation = {};
-
-      if (rawArticle.translations && rawArticle.translations[locale]) {
-        translation = rawArticle.translations[locale];
-      } else if (rawArticle.translations && rawArticle.translations['fa']) {
-        translation = rawArticle.translations['fa'];
-      } else {
-        translation = {
-          title: rawArticle.title,
-          excerpt: rawArticle.excerpt,
-          content: rawArticle.content
-        };
-      }
-
-      articleData = {
-        id: rawArticle.id,
-        slug: rawArticle.slug,
-        image: rawArticle.image,
-        video: rawArticle.video || null,
-        is_featured: rawArticle.is_featured,
-        views: rawArticle.views,
-        created_at: rawArticle.created_at,
-        ...translation
-      };
-
-      relatedArticles = await getRelatedNews(rawArticle.id, locale, 3);
-    }
-  } catch (error) {
-    console.error(`Error fetching news with slug ${slug} on server:`, error);
-  }
-
-  if (!articleData || !articleData.title) {
-    notFound();
-  }
-
+function Headline({ title, highlight }) {
+  const start = highlight ? title.indexOf(highlight) : -1
+  if (start === -1) return title
   return (
-    <TranslationsProvider
-      namespaces={i18nNamespaces}
-      locale={locale}
-      resources={resources}
-    >
-      <NewsPageVisualShell slug={decodedSlug} locale={locale}>
-        <Navbar2 locale={locale} />
-        <NewsDetail initialArticle={articleData} relatedArticles={relatedArticles} locale={locale} />
-      </NewsPageVisualShell>
-    </TranslationsProvider>
-  );
+    <>
+      {title.slice(0, start)}
+      <em>{highlight}</em>
+      {title.slice(start + highlight.length)}
+    </>
+  )
+}
+
+function Cover({ src, alt, hero }) {
+  const original = !src.startsWith('/') || src.startsWith('/api/')
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      unoptimized={original}
+      preload={hero}
+      sizes={hero ? '(max-width: 760px) 100vw, 65vw' : '(max-width: 760px) 34vw, 220px'}
+    />
+  )
+}
+
+export default async function PostPage({ params }) {
+  const { locale, slug } = await params
+  const post = await readPost(locale, slug)
+  const { guide, image, title, video, category, excerpt, minutes, topic, toc } = post
+  const { nav, news, featured, skip } = copy[locale]
+  const t = labels[locale]
+  const l = words[locale]
+  const url = (path) => getUrl(locale, path)
+  const archive = url('/blog')
+  const english = locale === 'en'
+  const Chevron = english ? ChevronRight : ChevronLeft
+  const Arrow = english ? ArrowUpRight : ArrowUpLeft
+  const date = post.modified || post.published
+  const products = getCatalogue(locale)
+  const shortcut = post.sections?.find((section) => ['prices', 'calculator'].includes(section.id))
+  const ActionIcon = shortcut?.id === 'calculator' ? CalculatorIcon : ArrowDown
+  const product =
+    guide?.primaryProduct ||
+    (guide?.product ? { href: '/products/' + guide.product, label: guide.product.replaceAll('-', ' ') } : null)
+
+  const page = (
+    <div id="top" className={base.page} dir={english ? 'ltr' : 'rtl'}>
+      <link
+        rel="preload"
+        href="/fonts/YekanBakh-Black.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema(post)) }} />
+      <a className={base.skip} href="#content">
+        {skip}
+      </a>
+      <Header
+        locale={locale}
+        nav={nav}
+        featured={featured}
+        currentPath={'/news/' + encodeURIComponent(post.slug)}
+        languagePaths={post.languagePaths}
+        products={[products[0], products[1], products[2], products[6]]}
+      />
+      <main className={s.main}>
+        <article id="post">
+          <header className={s.hero} data-press={!guide}>
+            <div className={s.art}>
+              <Cover src={image} alt={post.alt} hero />
+            </div>
+            <div className={s.wrap}>
+              <div className={s.head}>
+                <nav className={s.trail} aria-label={news}>
+                  <a href={url('/')} aria-label={nav.home}>
+                    <House size={17} />
+                  </a>
+                  <Chevron size={15} />
+                  <a href={archive}>{news}</a>
+                  <Chevron size={15} />
+                  <a href={archive + '?topic=' + topic}>{category}</a>
+                </nav>
+                <h1 data-long={title.length > 53}>
+                  <Headline
+                    title={title}
+                    highlight={guide?.highlight || (title.includes('؛') ? title.split('؛')[0] + '؛' : '')}
+                  />
+                </h1>
+                {excerpt && <p>{excerpt}</p>}
+                <div className={s.meta}>
+                  <a rel="author" href={url('/about')}>
+                    {t.brand}
+                  </a>
+                  <span>
+                    <Clock3 />
+                    {minutes.toLocaleString(locale)} {l.minute}
+                  </span>
+                  {date && (
+                    <time dateTime={date} title={post.modified ? l.updated : l.published}>
+                      <CalendarDays />
+                      {new Date(date).toLocaleDateString(locale, {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        timeZone: 'Asia/Tehran',
+                      })}
+                    </time>
+                  )}
+                </div>
+                <div className={s.buttons}>
+                  <a className={s.primary} href={shortcut ? '#' + shortcut.id : '#content'}>
+                    {guide?.shortcut || t.read}
+                    <ActionIcon size={20} />
+                  </a>
+                  <Actions title={title} link={post.canonical} labels={l} like={!guide} />
+                </div>
+              </div>
+            </div>
+          </header>
+          <div className={s.reading} id="content" tabIndex={-1}>
+            <Contents items={toc} label={l.contents} />
+            <div className={s.prose}>
+              {video && (
+                <video
+                  aria-label={title}
+                  src={video}
+                  poster={videoPosterUrl(video)}
+                  controls
+                  playsInline
+                  preload="none"
+                />
+              )}
+              <Story sections={post.sections} html={post.html} />
+            </div>
+          </div>
+        </article>
+        <aside className={s.end}>
+          <div>
+            <h2>{guide?.cta?.title || (locale === 'fa' ? 'برای خرید تجهیزات مشاوره می‌خواهید؟' : t.next)}</h2>
+            {guide?.cta?.text && <p>{guide.cta.text}</p>}
+            <div className={s.buttons}>
+              <Contact locale={locale}>{t.contact}</Contact>
+              <a href={product ? '/fa' + product.href : url('/products')}>
+                {product?.label || t.products}
+                <Arrow size={18} />
+              </a>
+              <a href={url('/catalogue')}>
+                {l.catalogue}
+                <Arrow size={18} />
+              </a>
+            </div>
+          </div>
+        </aside>
+        <section className={s.related}>
+          <div>
+            <h2>{l.related}</h2>
+            <a href={archive}>
+              {news}
+              <Arrow size={20} />
+            </a>
+          </div>
+          <div>
+            {post.related.map((item) => (
+              <a key={item.href} href={item.href} hrefLang={item.language}>
+                <div>
+                  <Cover src={item.image} alt="" />
+                </div>
+                <div>
+                  <span>
+                    {t.categories[item.topic]}
+                    {item.language !== locale && ' · ' + t.persian}
+                  </span>
+                  <h3>{item.title}</h3>
+                </div>
+              </a>
+            ))}
+          </div>
+          <a href="#top">
+            {t.top}
+            <ArrowUp size={18} />
+          </a>
+        </section>
+      </main>
+    </div>
+  )
+  return guide?.gallery ? (
+    page
+  ) : (
+    <NewsPageVisualShell slug={post.slug} locale={locale}>
+      {page}
+    </NewsPageVisualShell>
+  )
 }

@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import * as jose from 'jose';
+import { HARDCODED_NEWS_SLUGS } from './lib/staticContent';
 
 const fallbackLng = 'fa';
 const supportedLngs = ['fa', 'en', 'ar'];
@@ -28,6 +29,19 @@ export async function proxy(req) {
     const target = req.nextUrl.clone();
     target.pathname = '/' + fallbackLng;
     return NextResponse.rewrite(target);
+  }
+
+  // Send an HTTP redirect before Next can start streaming the page. Only
+  // the bundled guides are Persian-only. CMS posts can have translations.
+  const article = pathname.match(/^\/(?:(en|ar)\/)?news\/([^/]+)$/)
+  if (article) {
+    let slug
+    try { slug = decodeURIComponent(article[2]) } catch { return new NextResponse(null, { status: 400 }) }
+    if (!article[1] || HARDCODED_NEWS_SLUGS.includes(slug)) {
+      const target = req.nextUrl.clone()
+      target.pathname = '/fa/news/' + encodeURIComponent(slug)
+      return NextResponse.redirect(target, 308)
+    }
   }
 
   // Only the archive moved. Existing /news/<slug> articles stay at their

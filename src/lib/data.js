@@ -1,7 +1,7 @@
 // مسیر: src/lib/data.js
 
 import { getDb } from './db';
-import { getMergedHardcodedNews, getMergedHardcodedNewsDB } from './pageContent';
+import { getMergedHardcodedNews } from './pageContent';
 
 // ====================================================================
 // Services Data Functions
@@ -215,20 +215,16 @@ export async function getProductsWithSlugs() {
 
 export async function getNewsWithSlugs() {
   const db = await getDb();
-  const dbNews = await db.all('SELECT id, slug, created_at FROM news');
-  const customNews = await getMergedHardcodedNews('fa'); // Use any locale to get slugs
-  const customNewsSlugs = customNews.map(n => ({ id: n.id, slug: n.slug, created_at: n.created_at }));
-  return [...customNewsSlugs, ...dbNews];
+  return db.all(`
+    SELECT n.id, n.slug, t.locale
+    FROM news n JOIN news_translations t ON t.news_id = n.id
+    WHERE trim(t.title) <> ''
+  `);
 }
 
+// Bundled guides are resolved by the archive, including any editor overrides.
 export async function getNewsItemData(identifier) {
   const db = await getDb();
-  const customNewsDB = await getMergedHardcodedNewsDB();
-
-  if (customNewsDB[identifier]) {
-    return customNewsDB[identifier];
-  }
-
   const isNumericId = /^\d+$/.test(identifier);
 
   // Performance: Use single query with JOIN to avoid N+1 problem

@@ -120,6 +120,7 @@ export async function getArticles(locale) {
     return {
       href: '/' + language + '/news/' + encodeURIComponent(slug),
       language,
+      video: item.video || null,
       title: title && item.title === base.title ? title : item.title,
       excerpt: excerpt && item.excerpt === base.excerpt ? excerpt : item.excerpt,
       image: image || '/images/blog/cover.jpg',
