@@ -3,19 +3,31 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bookmark, Check, ChevronDown, Heart, List, Share2, Phone } from 'lucide-react'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
-import s from './post.module.css'
+import press from './post.module.css'
+import guide from './guide.module.css'
 
-export function Contact({ children, locale = 'fa' }) {
+export function Contact({ children, locale = 'fa', custom = true }) {
+  const s = custom ? guide : press
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
+  const [color, setColor] = useState()
   return (
     <>
-      <button ref={trigger} className={s.contact} type="button" onClick={() => setOpen(true)}>
+      <button
+        ref={trigger}
+        className={s.contact}
+        type="button"
+        onClick={() => {
+          if (custom) setColor(getComputedStyle(trigger.current).getPropertyValue('--accent'))
+          setOpen(true)
+        }}
+      >
         <Phone size={18} /> {children}
       </button>
       {open && (
         <PhoneModal
           locale={locale}
+          themeColor={color}
           onClose={() => {
             setOpen(false)
             trigger.current.focus({ preventScroll: true })
@@ -26,7 +38,8 @@ export function Contact({ children, locale = 'fa' }) {
   )
 }
 
-export function Actions({ title, link, labels, like }) {
+export function Actions({ title, link, labels, like, custom = true }) {
+  const s = custom ? guide : press
   const [saved, setSaved] = useState({})
   const [result, setResult] = useState('')
   const storage = 'funtec-journal:' + link
@@ -93,9 +106,11 @@ export function Actions({ title, link, labels, like }) {
   )
 }
 
-export function Contents({ items, label }) {
+export function Contents({ items, label, custom = true }) {
+  const s = custom ? guide : press
   const [active, setActive] = useState(items[0]?.id)
   const progress = useRef(null)
+  const percent = useRef(null)
   const drawer = useRef(null)
   const list = useRef(null)
   useEffect(() => {
@@ -104,17 +119,31 @@ export function Contents({ items, label }) {
     function update() {
       const remaining = article.getBoundingClientRect().bottom - window.innerHeight
       const length = Math.max(1, article.offsetHeight - window.innerHeight)
-      progress.current.style.transform = 'scaleX(' + Math.max(0, Math.min(1, 1 - remaining / length)) + ')'
+      const fraction = Math.max(0, Math.min(1, 1 - remaining / length))
+      progress.current.style.transform = 'scaleX(' + fraction + ')'
+      if (percent.current) percent.current.textContent = Math.round(fraction * 100).toLocaleString('fa') + '٪'
       const current = sections.findLast(
         (section) => section.getBoundingClientRect().top <= window.innerHeight * 0.32,
       )
       setActive((remaining <= 1 ? sections.at(-1) : current || sections[0])?.id)
     }
+    let frame
+    const schedule = () => {
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0
+          update()
+        })
+    }
+    const observer = new ResizeObserver(schedule)
+    observer.observe(article)
     update()
-    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', update)
     return () => {
-      window.removeEventListener('scroll', update)
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', update)
     }
   }, [items])
@@ -138,6 +167,7 @@ export function Contents({ items, label }) {
         drawer.current.open = false
       }}
     >
+      {custom && <i aria-hidden="true" />}
       {title}
     </a>
   ))
@@ -150,6 +180,11 @@ export function Contents({ items, label }) {
             <h2>
               <List />
               {label}
+              {custom && (
+                <small ref={percent} aria-hidden="true">
+                  ۰٪
+                </small>
+              )}
             </h2>
             <nav ref={list} aria-label={label}>
               {links}
@@ -168,6 +203,7 @@ export function Contents({ items, label }) {
             <summary>
               <List />
               {label}
+              {custom && <span>{items.find((item) => item.id === active)?.title}</span>}
               <ChevronDown />
             </summary>
             <nav aria-label={label}>{links}</nav>

@@ -23,7 +23,10 @@ import { labels } from '../../blog/copy'
 import { readPost, schema, metadata } from '../post'
 import { Actions, Contact, Contents } from '../Reader'
 import Story from '../Story'
-import s from '../post.module.css'
+import Artwork, { Prop } from '../Artwork'
+import { editions } from '../editions'
+import press from '../post.module.css'
+import custom from '../guide.module.css'
 
 // Do not bake empty CI database responses into the article or the related links.
 export const dynamic = 'force-dynamic'
@@ -115,6 +118,8 @@ export default async function PostPage({ params }) {
   const { locale, slug } = await params
   const post = await readPost(locale, slug)
   const { guide, image, title, video, category, excerpt, minutes, topic, toc } = post
+  const edition = guide && editions[guide.edition]
+  const s = guide ? custom : press
   const { nav, news, featured, skip } = copy[locale]
   const t = labels[locale]
   const l = words[locale]
@@ -125,11 +130,13 @@ export default async function PostPage({ params }) {
   const Arrow = english ? ArrowUpRight : ArrowUpLeft
   const date = post.modified || post.published
   const products = getCatalogue(locale)
-  const shortcut = post.sections?.find((section) => ['prices', 'calculator'].includes(section.id))
-  const ActionIcon = shortcut?.id === 'calculator' ? CalculatorIcon : ArrowDown
+  const shortcut = post.sections?.find((section) => section.id === edition.jump)
+  const ActionIcon = ['calculator', 'payback', 'sessions'].includes(shortcut?.id) ? CalculatorIcon : ArrowDown
   const product =
     guide?.primaryProduct ||
-    (guide?.product ? { href: '/products/' + guide.product, label: guide.product.replaceAll('-', ' ') } : null)
+    (guide?.product
+      ? { href: '/products/' + guide.product, label: guide.product.replaceAll('-', ' ') }
+      : null)
 
   const page = (
     <div id="top" className={base.page} dir={english ? 'ltr' : 'rtl'}>
@@ -140,7 +147,10 @@ export default async function PostPage({ params }) {
         type="font/woff2"
         crossOrigin="anonymous"
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema(post)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema(post)) }}
+      />
       <a className={base.skip} href="#content">
         {skip}
       </a>
@@ -152,12 +162,18 @@ export default async function PostPage({ params }) {
         languagePaths={post.languagePaths}
         products={[products[0], products[1], products[2], products[6]]}
       />
-      <main className={s.main}>
+      <main
+        className={s.main}
+        data-edition={guide?.edition}
+        style={edition && { '--accent': edition.color, '--glow': edition.light }}
+      >
         <article id="post">
           <header className={s.hero} data-press={!guide}>
-            <div className={s.art}>
-              <Cover src={image} alt={post.alt} hero />
-            </div>
+            {!guide && (
+              <div className={s.art}>
+                <Cover src={image} alt={post.alt} hero />
+              </div>
+            )}
             <div className={s.wrap}>
               <div className={s.head}>
                 <nav className={s.trail} aria-label={news}>
@@ -198,16 +214,21 @@ export default async function PostPage({ params }) {
                 </div>
                 <div className={s.buttons}>
                   <a className={s.primary} href={shortcut ? '#' + shortcut.id : '#content'}>
-                    {guide?.shortcut || t.read}
+                    {shortcut ? edition.action : t.read}
                     <ActionIcon size={20} />
                   </a>
-                  <Actions title={title} link={post.canonical} labels={l} like={!guide} />
+                  <Actions custom={!!guide} title={title} link={post.canonical} labels={l} like={!guide} />
                 </div>
               </div>
+              {guide && (
+                <Artwork edition={edition}>
+                  <Cover src={image} alt={post.alt} hero />
+                </Artwork>
+              )}
             </div>
           </header>
           <div className={s.reading} id="content" tabIndex={-1}>
-            <Contents items={toc} label={l.contents} />
+            <Contents custom={!!guide} items={toc} label={l.contents} />
             <div className={s.prose}>
               {video && (
                 <video
@@ -219,16 +240,23 @@ export default async function PostPage({ params }) {
                   preload="none"
                 />
               )}
-              <Story sections={post.sections} html={post.html} />
+              <Story icon={edition?.icon} sections={post.sections} html={post.html} />
             </div>
           </div>
         </article>
         <aside className={s.end}>
+          {guide && <Prop name="concierge" className={s.advisor} />}
           <div>
-            <h2>{guide?.cta?.title || (locale === 'fa' ? 'برای خرید تجهیزات مشاوره می‌خواهید؟' : t.next)}</h2>
+            <h2>
+              {guide?.cta?.title ||
+                edition?.next ||
+                (locale === 'fa' ? 'برای خرید تجهیزات مشاوره می‌خواهید؟' : t.next)}
+            </h2>
             {guide?.cta?.text && <p>{guide.cta.text}</p>}
             <div className={s.buttons}>
-              <Contact locale={locale}>{t.contact}</Contact>
+              <Contact custom={!!guide} locale={locale}>
+                {t.contact}
+              </Contact>
               <a href={product ? '/fa' + product.href : url('/products')}>
                 {product?.label || t.products}
                 <Arrow size={18} />
@@ -261,6 +289,7 @@ export default async function PostPage({ params }) {
                   </span>
                   <h3>{item.title}</h3>
                 </div>
+                {guide && <Arrow size={22} />}
               </a>
             ))}
           </div>
@@ -272,7 +301,7 @@ export default async function PostPage({ params }) {
       </main>
     </div>
   )
-  return guide?.gallery ? (
+  return guide?.gallery || (guide && !process.env.DATABASE_URL) ? (
     page
   ) : (
     <NewsPageVisualShell slug={post.slug} locale={locale}>

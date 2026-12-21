@@ -2,6 +2,7 @@
 // Inspect the response as delivered, with no browser scripts running.
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { prepareStory } from '../src/app/[locale]/news/cms.js'
 
 const base = 'http://127.0.0.1:' + (process.argv[2] || 3000)
@@ -39,6 +40,7 @@ test('the archive, sitemap, metadata, headings and article schema agree', async 
   const map = await (await get('/sitemap.xml')).text()
   const links = [...archive.matchAll(/<article\b[^>]*><a href="([^"]+)"/g)].map((match) => match[1])
   assert.ok(links.length >= 13)
+  const editions = new Set()
   for (const link of links) {
     const source = await (await get(link)).text()
     const url = site + link
@@ -62,6 +64,31 @@ test('the archive, sitemap, metadata, headings and article schema agree', async 
       [site + '/', site + '/blog', url],
     )
     for (const [, id] of source.matchAll(/href="#([^"]+)"/g)) assert.ok(source.includes('id="' + id + '"'), id)
+    const edition = source.match(/<main[^>]* data-edition="([^"]+)"/)?.[1]
+    if (edition) {
+      assert.ok(!editions.has(edition), edition)
+      editions.add(edition)
+      assert.match(post.timeRequired, /^PT[1-9]\d*M$/)
+      assert.ok(post.wordCount > 0)
+      assert.equal(post.hasPart.length, source.match(/<section id="/g)?.length)
+      for (const section of post.hasPart) {
+        assert.ok(section.url.startsWith(url + '#'))
+        assert.ok(source.includes('id="' + new URL(section.url).hash.slice(1) + '"'))
+      }
+      const page = graph.find(node => node['@type'] === 'WebPage')
+      assert.equal(page.mainEntity['@id'], post['@id'])
+      assert.equal(page.breadcrumb['@id'], crumbs['@id'])
+      for (const href of page.relatedLink) {
+        assert.ok(href !== url && source.includes('href="' + href.slice(site.length) + '"'))
+      }
+      const faq = graph.find(node => node['@type'] === 'FAQPage')
+      assert.ok(faq.mainEntity.length > 0)
+      const article = source.split('<article id="post">')[1].split('</article>')[0]
+      for (const item of faq.mainEntity) {
+        assert.ok(article.includes(renderToStaticMarkup(item.name)), item.name)
+        assert.ok(article.includes(renderToStaticMarkup(item.acceptedAnswer.text)), item.name)
+      }
+    }
     if (link.endsWith(encodeURIComponent('سود-لیزرتگ-تجهیزات'))) {
       assert.equal(post.datePublished, '2024-05-15')
       assert.equal(post.dateModified, undefined)
@@ -74,4 +101,5 @@ test('the archive, sitemap, metadata, headings and article schema agree', async 
       }
     }
   }
+  assert.ok(editions.size >= 13)
 })

@@ -15,24 +15,61 @@ import { groupGamesArticle } from './custom/groupGamesData'
 // Keep the archive's headline, lead photo and CMS overrides. This is the
 // long-form material only. Source dates are publication dates unless noted.
 const guides = [
-  { ...laserIncome, shortcut: 'محاسبه درآمد', product: 'لیزر-تگ' },
-  { ...setupCost, shortcut: 'محاسبه هزینه', published: '2024-06-20', revised: true },
-  { ...paymentPlans, shortcut: 'محاسبه اقساط' },
-  { ...priceGuide, shortcut: 'مشاهده قیمت‌ها' },
-  { ...modernGames, published: '2024-01-05', revised: true, product: 'لیزر-ماز' },
-  { ...laserManufacturer, product: 'لیزر-تگ' },
-  { ...playCentre, product: 'خانه-کودک' },
-  { ...escapeRoom, product: 'اتاق-فرار' },
-  indoorPark,
-  investment,
+  {
+    ...laserIncome,
+    edition: 'arena',
+    related: [laserManufacturer.slug, investment.slug],
+    product: 'لیزر-تگ',
+  },
+  {
+    ...setupCost,
+    edition: 'build',
+    related: [priceGuide.slug, indoorPark.slug],
+    published: '2024-06-20',
+    revised: true,
+  },
+  { ...paymentPlans, edition: 'credit', related: [priceGuide.slug, setupCost.slug] },
+  { ...priceGuide, edition: 'prices', related: [paymentPlans.slug, setupCost.slug] },
+  {
+    ...modernGames,
+    edition: 'maze',
+    related: [escapeRoom.slug, indoorPark.slug],
+    published: '2024-01-05',
+    revised: true,
+    product: 'لیزر-ماز',
+  },
+  {
+    ...laserManufacturer,
+    edition: 'factory',
+    related: [laserIncome.slug, priceGuide.slug],
+    product: 'لیزر-تگ',
+  },
+  { ...playCentre, edition: 'play', related: [indoorPark.slug, setupCost.slug], product: 'خانه-کودک' },
+  { ...escapeRoom, edition: 'escape', related: [modernGames.slug, investment.slug], product: 'اتاق-فرار' },
+  { ...indoorPark, edition: 'park', related: [groupGamesArticle.slug, priceGuide.slug] },
+  { ...investment, edition: 'capital', related: [laserIncome.slug, paymentPlans.slug] },
   {
     ...groupGamesArticle,
+    edition: 'team',
+    related: [funTouchComparisonArticle.slug, shootingGuideArticle.slug],
     highlight: 'بازی‌های گروهی',
     revised: true,
     heroAlt: 'گروهی از بازیکنان در حال رقابت در سالن بازی',
   },
-  { ...funTouchComparisonArticle, highlight: 'فان‌تاچ', revised: true },
-  { ...shootingGuideArticle, highlight: 'دستگاه تیراندازی', revised: true },
+  {
+    ...funTouchComparisonArticle,
+    edition: 'touch',
+    related: [groupGamesArticle.slug, shootingGuideArticle.slug],
+    highlight: 'فان‌تاچ',
+    revised: true,
+  },
+  {
+    ...shootingGuideArticle,
+    edition: 'range',
+    related: [groupGamesArticle.slug, funTouchComparisonArticle.slug],
+    highlight: 'دستگاه تیراندازی',
+    revised: true,
+  },
 ]
 
 export const guideBySlug = new Map(guides.map((guide) => [guide.slug, guide]))
@@ -74,6 +111,7 @@ export function chapters(guide) {
         },
       ]
     : [...sections]
+  if (guide.lead) story[0].blocks.unshift(guide.lead)
   if (faqs?.length)
     story.push({
       id: guide.faqTitle ? 'faq-title' : 'faq',

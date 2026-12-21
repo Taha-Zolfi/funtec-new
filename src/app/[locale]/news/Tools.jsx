@@ -1,10 +1,10 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react'
+import { ArrowUpLeft, ChevronLeft, ChevronRight, X, Expand, Info, RotateCcw } from 'lucide-react'
 import Image from 'next/image'
 import { Contact } from './Reader'
-import s from './post.module.css'
+import s from './guide.module.css'
 
 const number = (n) => n.toLocaleString('fa-IR', { maximumFractionDigits: 2 })
 
@@ -18,6 +18,7 @@ function Range({ label, unit, value, set, min, max, step = 1 }) {
       <input
         type="range"
         dir="ltr"
+        style={{ '--percent': ((value - min) / (max - min)) * 100 + '%' }}
         aria-label={label}
         aria-valuetext={number(value) + ' ' + unit}
         min={min}
@@ -51,12 +52,15 @@ function Estimate({ children, rows, note }) {
           <div key={name}>
             <dt>{name}</dt>
             <dd>
-              <b>{number(value)}</b> {unit}
+              <b>{typeof value === 'string' ? value : number(value)}</b> {unit}
             </dd>
           </div>
         ))}
       </dl>
-      <p>{note}</p>
+      <p>
+        <Info size={19} />
+        {note}
+      </p>
     </div>
   )
 }
@@ -80,7 +84,15 @@ function Laser() {
     >
       <Range label="تعداد جلیقه" unit="عدد" value={players} set={setPlayers} min={5} max={20} />
       <Range label="ساعت کار روزانه" unit="ساعت" value={hours} set={setHours} min={2} max={10} />
-      <Range label="قیمت بلیت" unit="هزار تومان" value={ticket} set={setTicket} min={50} max={1000} step={10} />
+      <Range
+        label="قیمت بلیت"
+        unit="هزار تومان"
+        value={ticket}
+        set={setTicket}
+        min={50}
+        max={1000}
+        step={10}
+      />
       <Range label="درصد اشغال" unit="٪" value={occupancy} set={setOccupancy} min={10} max={100} step={5} />
     </Estimate>
   )
@@ -108,7 +120,12 @@ function Setup() {
       }
     >
       <Range label="مساحت سالن" unit="متر مربع" min={100} max={600} step={50} value={size} set={setSize} />
-      <Choices label="سطح تجهیزات" options={['اقتصادی', 'استاندارد', 'لوکس']} active={level} onChange={setLevel} />
+      <Choices
+        label="سطح تجهیزات"
+        options={['اقتصادی', 'استاندارد', 'لوکس']}
+        active={level}
+        onChange={setLevel}
+      />
       <a href="https://wa.me/989191771727">مشاوره در واتس‌اپ</a>
     </Estimate>
   )
@@ -141,7 +158,15 @@ function Instalments() {
         '٪ روی مانده خرید انجام می‌شود. شرایط نهایی را با واحد فروش بررسی کنید.'
       }
     >
-      <Range label="مبلغ خرید" unit="میلیون تومان" value={price} set={setPrice} min={100} max={10000} step={50} />
+      <Range
+        label="مبلغ خرید"
+        unit="میلیون تومان"
+        value={price}
+        set={setPrice}
+        min={100}
+        max={10000}
+        step={50}
+      />
       <Choices
         label="مدت بازپرداخت"
         options={plans.map((item) => number(item.months) + ' ماه')}
@@ -153,9 +178,87 @@ function Instalments() {
   )
 }
 
+function Sessions() {
+  const [hours, setHours] = useState(8)
+  const [duration, setDuration] = useState(45)
+  const [reset, setReset] = useState(15)
+  const [group, setGroup] = useState(4)
+  const slots = Math.floor((hours * 60) / (duration + reset))
+  return (
+    <Estimate
+      rows={[
+        ['سانس روزانه', slots, 'سانس'],
+        ['ظرفیت روزانه', slots * group, 'نفر'],
+        ['زمان هر نوبت', duration + reset, 'دقیقه'],
+        ['زمان باقی‌مانده', hours * 60 - slots * (duration + reset), 'دقیقه'],
+      ]}
+      note="این ظرفیت با فرض رزرو تمام نوبت‌ها و آماده‌سازی اتاق پس از هر سانس است."
+    >
+      <Range label="ساعت فعالیت" unit="ساعت" value={hours} set={setHours} min={2} max={16} />
+      <Range label="زمان بازی" unit="دقیقه" value={duration} set={setDuration} min={30} max={90} step={5} />
+      <Range label="توضیح و آماده‌سازی" unit="دقیقه" value={reset} set={setReset} min={5} max={30} step={5} />
+      <Range label="اندازه گروه" unit="نفر" value={group} set={setGroup} min={2} max={6} />
+    </Estimate>
+  )
+}
+
+function Payback() {
+  const [capital, setCapital] = useState(1500)
+  const [income, setIncome] = useState(180)
+  const [expenses, setExpenses] = useState(80)
+  const net = income - expenses
+  return (
+    <Estimate
+      rows={[
+        ['بازگشت سرمایه', net > 0 ? Math.ceil(capital / net) : 'بدون بازگشت', net > 0 ? 'ماه' : ''],
+        ['مانده ماهانه', net],
+      ]}
+      note="زمان بازگشت ساده از تقسیم سرمایه اولیه بر مانده مثبت ماهانه به دست می‌آید. این مثال تغییر درآمد، تورم و ارزش فروش دستگاه را در نظر نمی‌گیرد."
+    >
+      <Range
+        label="سرمایه اولیه"
+        unit="میلیون تومان"
+        value={capital}
+        set={setCapital}
+        min={100}
+        max={10000}
+        step={50}
+      />
+      <Range
+        label="درآمد ماهانه"
+        unit="میلیون تومان"
+        value={income}
+        set={setIncome}
+        min={0}
+        max={1000}
+        step={5}
+      />
+      <Range
+        label="هزینه ماهانه"
+        unit="میلیون تومان"
+        value={expenses}
+        set={setExpenses}
+        min={0}
+        max={1000}
+        step={5}
+      />
+    </Estimate>
+  )
+}
+
 export function Calculator({ type }) {
-  const Tool = { laser: Laser, setup: Setup, instalments: Instalments }[type]
-  return <Tool />
+  const [revision, reset] = useState(0)
+  const Tool = { laser: Laser, setup: Setup, instalments: Instalments, sessions: Sessions, payback: Payback }[
+    type
+  ]
+  return (
+    <div className={s.calculator}>
+      <button className={s.reset} type="button" onClick={() => reset((n) => n + 1)}>
+        <RotateCcw size={16} /> بازنشانی
+      </button>
+      <Tool key={revision} />
+    </div>
+  )
 }
 
 export function Prices({ categories, products }) {
@@ -163,7 +266,12 @@ export function Prices({ categories, products }) {
   return (
     <div className={s.prices}>
       <p>بازه قیمت‌ها به میلیون تومان است. برای قیمت روز و شرایط نصب با واحد فروش تماس بگیرید.</p>
-      <Choices label="نوع تجهیزات" options={categories.map((c) => c.name)} active={active} onChange={setActive} />
+      <Choices
+        label="نوع تجهیزات"
+        options={categories.map((c) => c.name)}
+        active={active}
+        onChange={setActive}
+      />
       {products
         .filter((p) => !active || categories[active].id === p.category)
         .map((p) => (
@@ -186,7 +294,6 @@ export function Prices({ categories, products }) {
 
 export function Selector({ tabs }) {
   const [active, setActive] = useState(0)
-  const current = tabs[active]
   return (
     <div className={s.selector}>
       <Choices
@@ -196,10 +303,17 @@ export function Selector({ tabs }) {
         onChange={setActive}
       />
       <div aria-live="polite">
-        <strong>{current.signal}</strong>
-        <h3>{current.title}</h3>
-        <p>{current.text}</p>
-        <a href={'/fa' + current.href}>{current.linkLabel}</a>
+        {tabs.map((tab, i) => (
+          <div className={s.option} data-active={active === i} key={tab.label}>
+            <strong>{tab.signal}</strong>
+            <h3>{tab.title}</h3>
+            <p>{tab.text}</p>
+            <a href={'/fa' + tab.href}>
+              {tab.linkLabel}
+              <ArrowUpLeft size={18} />
+            </a>
+          </div>
+        ))}
       </div>
     </div>
   )
@@ -223,6 +337,7 @@ export function Gallery({ items }) {
           aria-label={'نمایش تصویر ' + item.label}
         >
           <Image src={item.src} alt={item.alt} fill sizes="(max-width: 760px) 48vw, 360px" />
+          <span>{item.label}</span>
           <Expand size={18} />
         </button>
       ))}
@@ -230,6 +345,9 @@ export function Gallery({ items }) {
         ref={dialog}
         className={s.dialog}
         aria-label="گالری عکس"
+        onClick={(event) => {
+          if (event.target === dialog.current) dialog.current.close()
+        }}
         onKeyDown={(event) => {
           if (event.key === 'ArrowLeft') step(1)
           if (event.key === 'ArrowRight') step(-1)
@@ -243,12 +361,43 @@ export function Gallery({ items }) {
           <button type="button" aria-label="تصویر قبلی" onClick={() => step(-1)}>
             <ChevronRight />
           </button>
-          <span aria-live="polite">{current.label}</span>
+          <span aria-live="polite">
+            {current.label} · {number(active + 1)} از {number(items.length)}
+          </span>
           <button type="button" aria-label="تصویر بعدی" onClick={() => step(1)}>
             <ChevronLeft />
           </button>
         </div>
       </dialog>
+    </div>
+  )
+}
+
+export function Checklist({ items }) {
+  const [checked, setChecked] = useState([])
+  return (
+    <div className={s.checklist}>
+      <div>
+        <span aria-live="polite">
+          {number(checked.length)} از {number(items.length)} مورد بررسی شد
+        </span>
+        <button type="button" disabled={!checked.length} onClick={() => setChecked([])}>
+          شروع دوباره
+        </button>
+      </div>
+      <progress value={checked.length} max={items.length} aria-label="پیشرفت بررسی" />
+      {items.map((text, i) => (
+        <label key={text}>
+          <input
+            type="checkbox"
+            checked={checked.includes(i)}
+            onChange={(event) =>
+              setChecked(event.target.checked ? [...checked, i] : checked.filter((n) => n !== i))
+            }
+          />
+          {text}
+        </label>
+      ))}
     </div>
   )
 }
