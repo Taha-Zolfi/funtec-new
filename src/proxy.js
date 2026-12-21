@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import * as jose from 'jose';
+import { featureBySlug } from './app/[locale]/news/features/content';
 import { HARDCODED_NEWS_SLUGS } from './lib/staticContent';
 
 const fallbackLng = 'fa';
@@ -37,7 +38,7 @@ export async function proxy(req) {
   if (article) {
     let slug
     try { slug = decodeURIComponent(article[2]) } catch { return new NextResponse(null, { status: 400 }) }
-    if (!article[1] || HARDCODED_NEWS_SLUGS.includes(slug)) {
+    if (!article[1] || HARDCODED_NEWS_SLUGS.includes(slug) || featureBySlug.has(slug)) {
       const target = req.nextUrl.clone()
       target.pathname = '/fa/news/' + encodeURIComponent(slug)
       return NextResponse.redirect(target, 308)

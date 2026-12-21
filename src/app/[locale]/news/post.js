@@ -8,6 +8,7 @@ import { copy } from '../_landing/copy'
 import { products } from './custom/prices'
 import { editions } from './editions'
 import { guideBySlug, chapters } from './guides'
+import { featureBySlug, featureGuides, featurePublication } from './features/content'
 import { description, prepareStory } from './cms'
 
 const languages = ['fa', 'en', 'ar']
@@ -83,17 +84,35 @@ export const readPost = cache(async (locale, rawSlug) => {
   } catch {
     notFound()
   }
-  const guide = guideBySlug.get(slug)
+  const feature = featureBySlug.get(slug)
+  const guide = feature || guideBySlug.get(slug)
   if (guide && locale !== 'fa') permanentRedirect(address('fa', slug))
   const [articles, cms] = await Promise.all([getArticles(locale), guide ? null : cmsPost(slug, locale)])
   const path = address(locale, slug)
-  const post =
-    cms ||
+  const entry = articles.find((item) => item.href === path)
+  const post = feature ? {
+    ...entry,
+    guide,
+    feature,
+    description: feature.description,
+    published: featurePublication,
+    translations: ['fa'],
+    words: wordCount([feature.summary, feature.sections, feature.faqs]),
+    toc: [
+      { id: 'tool', title: feature.toolName },
+      ...feature.sections.map(([id, title]) => ({ id, title })),
+      { id: 'faq', title: 'پرسش‌های متداول' },
+    ],
+  } : cms ||
     bundledPost(
       guide,
-      articles.find((item) => item.href === path),
+      entry,
     )
   const suggested = guide?.related.map((slug) => address('fa', slug)) || []
+  if (guide && !feature) {
+    const linkedFeature = featureGuides.find((item) => item.related.includes(slug))
+    if (linkedFeature) suggested.unshift(address('fa', linkedFeature.slug))
+  }
   function relevance(item) {
     const rank = suggested.indexOf(item.href)
     return rank < 0 ? Number(item.topic === post.topic) : suggested.length + 1 - rank
@@ -104,12 +123,13 @@ export const readPost = cache(async (locale, rawSlug) => {
     .slice(0, 2)
   return {
     ...post,
+    minutes: post.minutes || Math.max(1, Math.ceil(post.words / 200)),
     path,
     slug,
     locale,
     related,
     canonical: siteUrl + path,
-    alt: guide?.heroAlt || post.title,
+    alt: feature?.alt || guide?.heroAlt || post.title,
     category: labels[locale].categories[post.topic],
     languagePaths: Object.fromEntries(
       languages.map((lang) => [

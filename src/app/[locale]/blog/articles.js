@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache'
 import { getNewsData } from '@/lib/data'
 import { getCustomNewsSync } from '@/lib/staticContent'
+import { featureGuides, featurePath, featurePublication } from '../news/features/content'
 
 // The bundled feed synthesizes dates relative to Date.now(). Sort these guides
 // by the fixed publication or revision dates in their source articles instead.
@@ -109,7 +110,21 @@ export async function getArticles(locale) {
   }
 
   const order = Object.keys(guides)
-  return Array.from(items, ([slug, item]) => {
+  const features = featureGuides.map((guide, index) => ({
+    href: featurePath(guide.slug),
+    language: 'fa',
+    video: null,
+    title: guide.title,
+    excerpt: guide.description,
+    image: guide.image,
+    topic: guide.topic,
+    search: [guide.title, guide.description, guide.byline, guide.slug].join(' '),
+    timestamp: Date.parse(featurePublication),
+    views: 0,
+    rank: index + 1,
+  }))
+  return [...features, ...Array.from(items, ([slug, item]) => {
+    if (featureGuides.some((guide) => guide.slug === slug)) return null
     const base = originals.get(slug)
     const guide = base && guides[slug]
     const [title, excerpt] = guide?.[locale] || []
@@ -130,5 +145,5 @@ export async function getArticles(locale) {
       views: base ? 0 : Number(item.views) || 0,
       rank: (item.is_featured ? 0 : order.length + 1) + (guide ? order.indexOf(slug) : 3),
     }
-  }).sort((a, b) => a.rank - b.rank || b.timestamp - a.timestamp)
+  })].filter(Boolean).sort((a, b) => a.rank - b.rank || b.timestamp - a.timestamp)
 }

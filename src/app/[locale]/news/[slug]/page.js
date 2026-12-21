@@ -25,6 +25,7 @@ import { Actions, Contact, Contents } from '../Reader'
 import Story from '../Story'
 import Artwork, { Prop } from '../Artwork'
 import { editions } from '../editions'
+import FeatureArticle from '../features/FeatureArticle'
 import press from '../post.module.css'
 import custom from '../guide.module.css'
 
@@ -117,6 +118,7 @@ function Cover({ src, alt, hero }) {
 export default async function PostPage({ params }) {
   const { locale, slug } = await params
   const post = await readPost(locale, slug)
+  if (post.feature) return <FeatureArticle post={post} />
   const { guide, image, title, video, category, excerpt, minutes, topic, toc } = post
   const edition = guide && editions[guide.edition]
   const s = guide ? custom : press
@@ -130,7 +132,7 @@ export default async function PostPage({ params }) {
   const Arrow = english ? ArrowUpRight : ArrowUpLeft
   const date = post.modified || post.published
   const products = getCatalogue(locale)
-  const shortcut = post.sections?.find((section) => section.id === edition.jump)
+  const shortcut = post.sections?.find((section) => section.id === edition?.jump)
   const ActionIcon = ['calculator', 'payback', 'sessions'].includes(shortcut?.id) ? CalculatorIcon : ArrowDown
   const product =
     guide?.primaryProduct ||

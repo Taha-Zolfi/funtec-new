@@ -1,6 +1,7 @@
 import { getNewsWithSlugs, getProductsWithSlugs } from '@/lib/data'
 import { getCatalogue } from '@/lib/catalogue'
 import { HARDCODED_NEWS_SLUGS } from '@/lib/staticContent'
+import { featureBySlug, featureGuides, featurePath } from './[locale]/news/features/content'
 import { getUrl, siteUrl } from '@/lib/utils'
 
 export const dynamic = 'force-dynamic'
@@ -27,7 +28,7 @@ export default async function sitemap() {
       productSlugs.add(basketballAliases.has(slug) ? 'بسکتبال-شهربازی' : slug)
     }
     for (const { id, slug, locale } of news.value ?? []) {
-      if (locales.includes(locale) && !HARDCODED_NEWS_SLUGS.includes(slug)) {
+      if (locales.includes(locale) && !HARDCODED_NEWS_SLUGS.includes(slug) && !featureBySlug.has(slug)) {
         articlePaths.add('/' + locale + '/news/' + encodeURIComponent(slug || id))
       }
     }
@@ -42,5 +43,6 @@ export default async function sitemap() {
       return pages('/products/' + encodeURIComponent(slug), faOnly.has(slug) ? ['fa'] : locales)
     }),
     ...Array.from(articlePaths, path => ({ url: siteUrl + path })),
+    ...featureGuides.map(({ slug }) => ({ url: siteUrl + featurePath(slug) })),
   ]
 }
