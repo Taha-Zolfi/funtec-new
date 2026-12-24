@@ -18,7 +18,7 @@ for (const locale of ['fa', 'en', 'ar']) {
     const source = await html(path)
     assert.equal(source.match(/<h1[ >]/g)?.length, 1)
     assert.ok(source.includes('<link rel="canonical" href="' + origin + path + '"'))
-    assert.ok(source.includes('<meta name="robots" content="index, follow"'))
+    assert.ok(source.includes(`<meta name="robots" content="${locale === 'fa' ? 'index' : 'noindex'}, follow"`))
     const scripts = source.matchAll(/<script type="application\/ld\+json">([^<]+)<\/script>/g)
     const graph = Array.from(scripts).flatMap(match => JSON.parse(match[1])['@graph'] || [])
     const archive = graph.find(item => item['@type'] === 'CollectionPage')
@@ -44,8 +44,8 @@ for (const locale of ['fa', 'en', 'ar']) {
 test('sitemap lists canonical archives and Persian article URLs', async () => {
   const map = await html('/sitemap.xml')
   for (const prefix of ['', '/en', '/ar']) {
-    assert.ok(map.includes('<loc>' + origin + prefix + '/blog</loc>'))
+    assert.equal(map.includes('<loc>' + origin + prefix + '/blog</loc>'), prefix === '')
     assert.ok(!map.includes('<loc>' + origin + prefix + '/news</loc>'))
   }
-  assert.ok(map.includes('<loc>' + origin + '/fa/news/'))
+  assert.ok(map.includes('<loc>' + origin + '/news/'))
 })

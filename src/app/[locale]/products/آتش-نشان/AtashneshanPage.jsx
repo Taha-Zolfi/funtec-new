@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
@@ -596,7 +597,7 @@ const AtashneshanPage = ({ locale = 'fa' }) => {
                                         {texts.ctaButton}
                                     </button>
                                     <Link
-                                        href={`/${locale}/catalogue`}
+                                        href={getUrl(locale, `/catalogue`)}
                                         className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-orange-600 hover:bg-orange-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />

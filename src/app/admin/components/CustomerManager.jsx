@@ -14,7 +14,7 @@ const DEFAULT_TEMPLATES = [
         id: 1,
         name: "خوش‌آمدمید ویژه",
         text: "سلام {{name}} عزیز 🌟🎉\nبه خانواده فان‌تِک خوش اومدی! 🤍🚀\nاز این‌که به ما اعتماد کردی واقعاً ممنونیم 🙏✨\n\n📲 لینک کاتالوگ محصولات و\n👤 صفحه اختصاصی شما\nهمین الان از طریق واتساپ برات ارسال شد 💬📩\n\nاگه سوالی داشتی یا راهنمایی خواستی، ما همیشه کنارتیم 💙😎\nبه دنیای هیجان و تکنولوژی فان‌تک خوش اومدی! ⚡🎯🔥",
-        whatsappText: "سلام {{name}} عزیز 🌟\nبه خانواده بزرگ فان‌تِک خوش اومدی! 🎉🤍\nخیلی خوشحالیم که فان‌تک رو انتخاب کردی و به ما اعتماد کردی 🙏✨\n\n🔹 کاتالوگ آنلاین محصولات\n👉 funtec.ir/fa/catalogue 📘🔥\n\n🔹 صفحه اختصاصی شما\n👉 {{link}} 👤🚀\n\nاگه سوالی داشتی یا کمکی خواستی، ما همیشه کنارت هستیم 💬💙\nبه دنیای هیجان و تکنولوژی خوش اومدی! 😎⚡🎯",
+        whatsappText: "سلام {{name}} عزیز 🌟\nبه خانواده بزرگ فان‌تِک خوش اومدی! 🎉🤍\nخیلی خوشحالیم که فان‌تک رو انتخاب کردی و به ما اعتماد کردی 🙏✨\n\n🔹 کاتالوگ آنلاین محصولات\n👉 funtec.ir/catalogue 📘🔥\n\n🔹 صفحه اختصاصی شما\n👉 {{link}} 👤🚀\n\nاگه سوالی داشتی یا کمکی خواستی، ما همیشه کنارت هستیم 💬💙\nبه دنیای هیجان و تکنولوژی خوش اومدی! 😎⚡🎯",
         isWelcome: true
     },
     {
@@ -55,7 +55,7 @@ const replaceVariables = (text, customer) => {
     if (typeof window !== 'undefined') {
         base = window.location.origin
     }
-    const link = customer.slug ? `${base}/fa/club/${customer.slug}` : ''
+    const link = customer.slug ? `${base}/club/${customer.slug}` : ''
 
     return text
         .replace(/\{\{name\}\}/g, customer.name || 'مشتری عزیز')
@@ -622,7 +622,7 @@ export default function CustomerManager() {
                                         <td className="hide-mobile" style={{ color: '#64748b', fontSize: 13 }}>{new Date(customer.created_at).toLocaleDateString('fa-IR')}</td>
                                         <td>
                                             <div className="action-btns">
-                                                <button className="action-btn link" onClick={(e) => { e.stopPropagation(); window.open(`/fa/club/${customer.slug || customer.id}`, '_blank'); }} title="صفحه اختصاصی"><FiExternalLink size={14} /></button>
+                                                <button className="action-btn link" onClick={(e) => { e.stopPropagation(); window.open(`/club/${customer.slug || customer.id}`, '_blank'); }} title="صفحه اختصاصی"><FiExternalLink size={14} /></button>
                                                 <button className="action-btn edit" onClick={(e) => { e.stopPropagation(); openEditModal(customer); }} title="ویرایش"><FiEdit2 size={14} /></button>
                                                 <button className="action-btn delete" onClick={(e) => { e.stopPropagation(); handleDelete(customer.id); }} title="حذف"><FiTrash2 size={14} /></button>
                                             </div>

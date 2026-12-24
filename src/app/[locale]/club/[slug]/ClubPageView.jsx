@@ -1,5 +1,6 @@
 'use client';
 
+import { getUrl } from '@/lib/utils'
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import html2canvas from 'html2canvas';
@@ -428,7 +429,7 @@ export default function ClubPageView({ customer, recommendedProducts, allProduct
                                     </button>
                                 ))}
                             </div>
-                            <a href={`/${locale}`} className="w-10 h-10 sm:w-14 sm:h-14 rounded-[20px] bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-500 shadow-xl group cursor-pointer no-underline text-white/40">
+                            <a href={getUrl(locale, '/')} className="w-10 h-10 sm:w-14 sm:h-14 rounded-[20px] bg-white/5 border border-white/10 flex items-center justify-center hover:bg-gold hover:text-black hover:border-gold transition-all duration-500 shadow-xl group cursor-pointer no-underline text-white/40">
                                 <Icon kind="chevron" className="rotate-180 group-hover:-translate-x-1 transition-transform" size={20} />
                             </a>
                         </div>
@@ -649,7 +650,7 @@ export default function ClubPageView({ customer, recommendedProducts, allProduct
                             {activeTab === 'products' && (
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                     {filteredProducts.map(p => (
-                                        <a href={`/${locale}/products/${p.slug}`} key={p.id} className="glass border border-white/5 rounded-[48px] p-8 flex flex-col hover:border-gold/40 transition-all duration-500 group shadow-2xl no-underline transform hover:-translate-y-3 hover:scale-[1.02]">
+                                        <a href={getUrl(locale, `/products/${p.slug}`)} key={p.id} className="glass border border-white/5 rounded-[48px] p-8 flex flex-col hover:border-gold/40 transition-all duration-500 group shadow-2xl no-underline transform hover:-translate-y-3 hover:scale-[1.02]">
                                             <div className="rounded-[40px] overflow-hidden aspect-video bg-white/3 border border-white/5 relative mb-8">
                                                 <img src={p.images?.[0] || 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1400'} className="w-full h-full object-cover group-hover:scale-110 transition duration-[2s]" />
                                                 <div className="absolute top-6 right-6 badge bg-black/60 backdrop-blur-3xl border-white/10 text-[10px] py-2 px-5 font-black">#VIP_ACCESS</div>
@@ -735,7 +736,7 @@ export default function ClubPageView({ customer, recommendedProducts, allProduct
                             {activeTab === 'offers' && (
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                     {recommendedProducts.map(p => (
-                                        <a href={`/${locale}/products/${p.slug}`} key={p.id} className="glass border border-white/5 rounded-[48px] p-8 flex flex-col hover:border-gold/40 transition-all duration-500 group shadow-2xl no-underline transform hover:-translate-y-3 hover:scale-[1.02]">
+                                        <a href={getUrl(locale, `/products/${p.slug}`)} key={p.id} className="glass border border-white/5 rounded-[48px] p-8 flex flex-col hover:border-gold/40 transition-all duration-500 group shadow-2xl no-underline transform hover:-translate-y-3 hover:scale-[1.02]">
                                             <div className="rounded-[40px] overflow-hidden aspect-video bg-white/3 border border-white/5 relative mb-8">
                                                 <img src={p.images?.[0] || 'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?auto=format&fit=crop&w=1400'} className="w-full h-full object-cover group-hover:scale-110 transition duration-[2s]" />
                                                 <div className="absolute top-6 right-6 badge bg-gold text-black border-none text-[10px] py-2 px-5 font-black uppercase tracking-widest shadow-xl shadow-gold/20">#VIP_PICK</div>

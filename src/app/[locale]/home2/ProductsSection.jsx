@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl, siteUrl } from '@/lib/utils'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
@@ -15,7 +16,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
 
   const createLocalizedPath = (path) => {
     if (path.startsWith('http')) return path
-    return `/${locale}${path.startsWith('/') ? '' : '/'}${path}`
+    return getUrl(locale, path)
   }
 
   const products = [
@@ -116,7 +117,8 @@ const ProductsSection = ({ locale = 'fa' }) => {
         'name': item.name,
         'description': item.description,
         'category': item.category,
-        'image': `https://funtecco.com${item.image}`,
+        'image': siteUrl + item.image,
+        'url': siteUrl + getUrl(locale, item.href),
         'brand': {
           '@type': 'Brand',
           'name': 'FunTec'
@@ -124,11 +126,6 @@ const ProductsSection = ({ locale = 'fa' }) => {
         'manufacturer': {
           '@type': 'Organization',
           'name': locale === 'fa' ? 'شرکت فنی مهندسی فان‌تک' : 'FunTec Engineering'
-        },
-        'offers': {
-          '@type': 'AggregateOffer',
-          'priceCurrency': 'IRR',
-          'availability': 'https://schema.org/InStock'
         }
       }
     }))
@@ -242,7 +239,7 @@ const ProductsSection = ({ locale = 'fa' }) => {
 
         {/* View All Button */}
         <div className="products-cta scroll-animate delay-5">
-          <Link href={`/${locale}/products`} className="products-view-all-button">
+          <Link href={getUrl(locale, `/products`)} className="products-view-all-button">
             <span>
               {t('productsSection.viewAll') || (locale === 'fa' ? 'مشاهده کاتالوگ کامل تجهیزات شهربازی' : 'View Complete Amusement Catalog')}
               <span className="view-all-arrow">

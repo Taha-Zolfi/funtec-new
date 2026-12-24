@@ -1,5 +1,6 @@
 'use client';
 
+import { getUrl } from '@/lib/utils'
 import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import './Login.css';
@@ -62,7 +63,7 @@ export default function LoginPage() {
       <div className="login-container">
         <div className="login-card">
           {/* Back Button */}
-          <a href={`/${locale}`} className="back-button" aria-label="بازگشت">
+          <a href={getUrl(locale, '/')} className="back-button" aria-label="بازگشت">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7"/>
             </svg>

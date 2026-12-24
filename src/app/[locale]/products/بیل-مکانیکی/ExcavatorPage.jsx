@@ -1,5 +1,6 @@
 'use client';
 
+import { getUrl } from '@/lib/utils'
 import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
@@ -479,7 +480,7 @@ const ExcavatorPage = ({ locale = 'fa' }) => {
                             <button className="btn-primary" onClick={openModal}>
                                 دریافت مشاوره و قیمت رایگان <ArrowLeft size={15} />
                             </button>
-                            <Link href={`/${locale}/catalogue`} className="btn-ghost-light">
+                            <Link href={getUrl(locale, `/catalogue`)} className="btn-ghost-light">
                                 مشاهده کاتالوگ
                             </Link>
                         </div>

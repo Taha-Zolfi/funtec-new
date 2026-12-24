@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useRef, useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -48,7 +49,7 @@ const VideoSection = ({ locale = 'fa' }) => {
   }, [])
 
   const isFa = locale === 'fa'
-  const localized = (path) => `/${locale}${path.startsWith('/') ? path : `/${path}`}`
+  const localized = (path) => getUrl(locale, path)
 
   const c = isFa
     ? {

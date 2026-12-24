@@ -12,12 +12,9 @@ for (const [locale, path] of Object.entries(paths)) {
     const canonical = origin + path
     assert.equal(html.match(/<h1\b/g)?.length, 1)
     assert.ok(html.includes('<link rel="canonical" href="' + canonical + '"'))
-    assert.match(html, /<meta name="robots" content="index, follow"/)
+    assert.ok(html.includes(`<meta name="robots" content="${locale === 'fa' ? 'index' : 'noindex'}, follow"`))
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)]
-    assert.deepEqual(Object.fromEntries(alternates.map(([, code, href]) => [code, new URL(href).pathname])), {
-      ...paths,
-      'x-default': paths.fa,
-    })
+    assert.equal(alternates.length, 0)
     const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)
     const graph = JSON.parse(json[1])['@graph']
     const page = graph.find((item) => item['@type'] === 'CollectionPage')

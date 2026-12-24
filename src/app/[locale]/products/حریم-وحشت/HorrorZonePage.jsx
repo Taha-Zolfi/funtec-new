@@ -1,5 +1,6 @@
 'use client';
 
+import { getUrl } from '@/lib/utils'
 import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
@@ -379,15 +380,15 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
                       دانستنی‌های حریم وحشت
                     </h3>
                     <div className="space-y-3">
-                      <Link href={`/${locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                      <Link href={getUrl('fa', `/news/تجهیزات-مدرن-شهربازی`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                         <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات مدرن شهربازی</span>
                         <ChevronLeft className="h-4 w-4 text-slate-500" />
                       </Link>
-                      <Link href={`/${locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                      <Link href={getUrl('fa', `/news/تجهیزات-شهربازی-سرپوشیده-مدرن`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                         <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">تجهیزات شهربازی سرپوشیده</span>
                         <ChevronLeft className="h-4 w-4 text-slate-500" />
                       </Link>
-                      <Link href={`/${locale}/news/لیست-قیمت-تجهیزات-شهربازی-1405`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                      <Link href={getUrl('fa', `/news/لیست-قیمت-تجهیزات-شهربازی-1405`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                         <span className="text-sm font-bold text-slate-300 group-hover:text-red-300">لیست قیمت تجهیزات ۱۴۰۵</span>
                         <ChevronLeft className="h-4 w-4 text-slate-500" />
                       </Link>
@@ -618,7 +619,7 @@ const HorrorZonePage = ({ locale = 'fa' }) => {
                   </button>
 
                   <Link
-                    href={`/${locale}/catalogue`}
+                    href={getUrl(locale, `/catalogue`)}
                     className="inline-flex items-center gap-4 px-12 py-7 bg-white/5 backdrop-blur-xl border border-white/10 text-white rounded-3xl font-bold text-2xl transition-all hover:bg-white/10 hover:border-white/30"
                   >
                     <Package className="w-8 h-8 text-red-500" />

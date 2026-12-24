@@ -2,6 +2,7 @@
 
 "use client";
 
+import { getUrl } from '@/lib/utils'
 import HomeClient from './HomeClient';
 import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
@@ -13,10 +14,10 @@ export default function Home({ onReady }) {
 
   const createLocalizedPath = (path) => {
     if (path.startsWith('#')) {
-      return `/${i18n.language}/${path}`;
+      return getUrl(i18n.language, '/' + path);
     }
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    return `/${i18n.language}${cleanPath}`;
+    return getUrl(i18n.language, cleanPath);
   };
 
   return (

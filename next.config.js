@@ -2,6 +2,22 @@
 
 const nextConfig = {
   output: 'standalone',
+  skipTrailingSlashRedirect: true,
+  // Local destinations keep the internal locale out of the browser and avoid
+  // a second HTTP request when standalone normalizes 127.0.0.1 to localhost.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/', destination: '/fa' },
+        { source: '/contact', destination: '/fa/Contact' },
+        { source: '/:lang(en|ar)/contact', destination: '/:lang/Contact' },
+        {
+          source: '/:section(products|news|blog|about|catalogue|club|login|services|vip-services|about-home|home2)/:rest*',
+          destination: '/fa/:section/:rest*',
+        },
+      ],
+    };
+  },
   // 2. Image optimization (Clean and functional)
   images: {
     formats: ['image/avif', 'image/webp'],

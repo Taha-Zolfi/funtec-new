@@ -8,10 +8,6 @@ export default function robots() {
         allow: '/',
         disallow: [
           '/admin',
-          '/login',
-          '/fa/login',
-          '/en/login',
-          '/ar/login',
           '/api/',
         ],
       },

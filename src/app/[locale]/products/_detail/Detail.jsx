@@ -22,10 +22,6 @@ export function detailMetadata(locale, slug, meta) {
     title,
     alternates: {
       canonical,
-      languages: {
-        ...Object.fromEntries(['fa', 'en', 'ar'].map((lang) => [lang, address(lang, slug)])),
-        'x-default': address('fa', slug),
-      },
     },
     openGraph: { ...meta.openGraph, url: canonical, images: [{ url: image, alt: title }] },
     twitter: {

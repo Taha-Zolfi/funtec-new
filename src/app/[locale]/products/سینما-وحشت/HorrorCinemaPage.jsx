@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { Panorama, SpecIcon, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
@@ -657,7 +658,7 @@ Unmatched Cinema Experience: Fun Tech with its experience creates horror cinemas
                     {texts.contactUs}
                   </button>
                   <Link
-                    href={`/${locale}/catalogue`}
+                    href={getUrl(locale, `/catalogue`)}
                     className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-red-600 hover:bg-red-500 rounded-2xl font-bold text-xl transition text-white"
                   >
                     <Package className="w-6 h-6" />

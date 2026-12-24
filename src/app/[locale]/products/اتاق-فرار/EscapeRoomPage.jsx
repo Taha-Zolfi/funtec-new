@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { Panorama, SpecIcon, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
@@ -686,7 +687,7 @@ Our equipment includes smart central control system, diverse electronic and mech
                                         {texts.contactUs}
                                     </button>
                                     <Link
-                                        href={`/${locale}/catalogue`}
+                                        href={getUrl(locale, `/catalogue`)}
                                         className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-purple-600 hover:bg-purple-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />
