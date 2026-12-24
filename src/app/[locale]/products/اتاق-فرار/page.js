@@ -40,11 +40,6 @@ async function originalMetadata({ params }) {
         keywords: meta.keywords,
         alternates: {
             canonical: getUrl(locale, '/products/اتاق-فرار'),
-            languages: {
-                'fa-IR': '/products/اتاق-فرار',
-                'en-US': '/en/products/اتاق-فرار',
-                'ar-AE': '/ar/products/اتاق-فرار',
-            },
         },
         openGraph: {
             title: meta.title,
@@ -69,10 +64,10 @@ async function originalMetadata({ params }) {
             images: ['/escaperoom_hero.webp'],
         },
         robots: {
-            index: true,
+            index: locale === 'fa',
             follow: true,
             googleBot: {
-                index: true,
+                index: locale === 'fa',
                 follow: true,
                 'max-video-preview': -1,
                 'max-image-preview': 'large',

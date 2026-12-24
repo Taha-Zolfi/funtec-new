@@ -38,11 +38,6 @@ async function originalMetadata({ params }) {
         keywords: keywords[locale] || keywords.fa,
         alternates: {
             canonical: getUrl(locale, '/products/خانه-کودک'),
-            languages: {
-                'fa-IR': '/products/خانه-کودک',
-                'en-US': '/en/products/خانه-کودک',
-                'ar-AE': '/ar/products/خانه-کودک',
-            },
         },
         openGraph: {
             title: titles[locale] || titles.fa,

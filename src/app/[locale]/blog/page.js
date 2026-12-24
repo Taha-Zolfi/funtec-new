@@ -28,10 +28,9 @@ export async function generateMetadata({ params, searchParams }) {
   return {
     title: { absolute: title },
     description,
-    robots: { index: !(q || topic || sort), follow: true, googleBot: { 'max-image-preview': 'large' } },
+    robots: { index: locale === 'fa' && !(q || topic || sort), follow: true, googleBot: { 'max-image-preview': 'large' } },
     alternates: {
       canonical,
-      languages: { fa: address('fa'), en: address('en'), ar: address('ar'), 'x-default': address('fa') },
     },
     openGraph: {
       title, description, images, type: 'website', siteName: 'FunTec', url: canonical,

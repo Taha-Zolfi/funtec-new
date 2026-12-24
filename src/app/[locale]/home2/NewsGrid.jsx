@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useState, useEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
@@ -109,7 +110,7 @@ const NewsGrid = ({ locale = 'fa', initialNews = [] }) => {
         <div className="news-grid">
           {/* Main News - Large Featured Article */}
           <Link
-            href={`/${locale}/news/${mainNews.slug || mainNews.id}`}
+            href={getUrl(locale, `/news/${mainNews.slug || mainNews.id}`)}
             className="news-card main-news scroll-animate delay-1"
             prefetch={false}
           >
@@ -178,7 +179,7 @@ const NewsGrid = ({ locale = 'fa', initialNews = [] }) => {
             {sideNews.map((item, index) => (
               <Link
                 key={item.id}
-                href={`/${locale}/news/${item.slug || item.id}`}
+                href={getUrl(locale, `/news/${item.slug || item.id}`)}
                 className={`side-news-card scroll-animate delay-${index + 2}`}
                 prefetch={false}
               >
@@ -230,7 +231,7 @@ const NewsGrid = ({ locale = 'fa', initialNews = [] }) => {
         </div>
 
         <div className="news-cta">
-          <Link href={locale === 'fa' ? '/blog' : `/${locale}/blog`} className="news-link-button">
+          <Link href={getUrl(locale, '/blog')} className="news-link-button">
             <span>
               {t('newsSection.viewAll', { defaultValue: locale === 'fa' ? 'مشاهده تمام مقالات و اخبار تخصصی شهربازی' : 'View All Industry Articles' })}
               <div className="arrow-container">

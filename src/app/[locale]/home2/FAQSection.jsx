@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
 import { HelpCircle, MessageCircle, ArrowLeftRight } from 'lucide-react'
@@ -60,7 +61,7 @@ const FAQSection = ({ locale = 'fa' }) => {
                   : 'Our technical experts are ready to provide free consultation for your entertainment center.'}
               </p>
             </div>
-            <a href={`/${locale}/contact`} className="cta-button">
+            <a href={getUrl(locale, `/contact`)} className="cta-button">
               {locale === 'fa' ? 'دریافت مشاوره رایگان' : 'Get Free Consultation'}
               <ArrowLeftRight size={18} className="btn-arrow" />
             </a>

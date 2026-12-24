@@ -83,7 +83,7 @@ export default {
           ],
         },
         {
-          href: '/fa/products/لیزر-تگ',
+          href: '/products/لیزر-تگ',
           label: 'خرید تجهیزات لیزرتگ و مشخصات فنی کامل',
         },
         {

@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useEffect, useMemo, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
@@ -63,7 +64,7 @@ const TimelineItem = ({ milestone, index, locale }) => {
   const [ref, isVisible] = useAnimateOnScroll({ threshold: 0.2 })
 
   const link = milestone.target_link
-  const localizedLink = link && link.startsWith("/") ? `/${locale}${link}` : link
+  const localizedLink = link && link.startsWith("/") ? getUrl(locale, link) : link
 
   const CardContent = (
     <>
@@ -182,10 +183,10 @@ export default function AboutClient({ data, locale }) {
               <h1 className="about-hero-title">{data.hero?.title}</h1>
               <p className="about-hero-subtitle">{data.hero?.subtitle}</p>
               <div className="about-hero-actions">
-                <Link href={`/${locale}/products`} className="about-btn about-btn-primary">
+                <Link href={getUrl(locale, `/products`)} className="about-btn about-btn-primary">
                   {locale === "fa" ? "مشاهده محصولات" : "View Products"}
                 </Link>
-                <Link href={`/${locale}/contact`} className="about-btn about-btn-ghost">
+                <Link href={getUrl(locale, `/contact`)} className="about-btn about-btn-ghost">
                   {locale === "fa" ? "درخواست مشاوره" : "Request Consultation"}
                 </Link>
               </div>

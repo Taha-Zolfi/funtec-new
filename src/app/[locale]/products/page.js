@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { getCatalogue } from '@/lib/catalogue'
 import { getProductsData } from '@/lib/data'
 import { serializeJsonLd } from '@/lib/serializeJsonLd'
-import { siteUrl, getUrl } from '@/lib/utils'
+import { siteUrl, getUrl, productSlug } from '@/lib/utils'
 import { copy } from '../_landing/copy'
 import Header from '../_landing/Header'
 import base from '../_landing/landing.module.css'
@@ -31,10 +31,9 @@ export async function generateMetadata({ params }) {
   return {
     title,
     description,
-    robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
+    robots: { index: locale === 'fa', follow: true, googleBot: { 'max-image-preview': 'large' } },
     alternates: {
       canonical: address(locale),
-      languages: { fa: address('fa'), en: address('en'), ar: address('ar'), 'x-default': address('fa') },
     },
     openGraph: {
       title,
@@ -49,7 +48,6 @@ export async function generateMetadata({ params }) {
   }
 }
 
-const aliases = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball'])
 async function getItems(locale, catalogue) {
   let rows = []
   if (process.env.DATABASE_URL) {
@@ -63,7 +61,7 @@ async function getItems(locale, catalogue) {
   const selected = new Map()
   for (const row of rows.length ? rows : catalogue) {
     if (/اسلپر|هند ?اسپید|ایرهاکی/.test(row.name)) continue
-    const slug = aliases.has(row.slug?.toLowerCase()) ? 'بسکتبال-شهربازی' : String(row.slug || row.id)
+    const slug = productSlug(String(row.slug || row.id))
     if (selected.has(slug) && slug !== row.slug) continue
     const fallback = defaults.get(slug)
     const comingSoon = row.name?.includes('آتش نشان')

@@ -1,3 +1,4 @@
+import { articlePath } from '@/lib/utils'
 import { unstable_cache } from 'next/cache'
 import { getNewsData } from '@/lib/data'
 import { getCustomNewsSync } from '@/lib/staticContent'
@@ -118,7 +119,7 @@ export async function getArticles(locale) {
     const image = item.image !== '/placeholder-news.webp' && /^(?:\/(?!\/)|https?:\/\/)/i.test(item.image)
       ? item.image : base?.image
     return {
-      href: '/' + language + '/news/' + encodeURIComponent(slug),
+      href: articlePath(language, slug),
       language,
       video: item.video || null,
       title: title && item.title === base.title ? title : item.title,

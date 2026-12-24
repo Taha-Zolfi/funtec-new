@@ -35,10 +35,10 @@ export async function generateMetadata({ params }) {
     creator: 'FunTec',
     publisher: 'FunTec',
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
@@ -47,11 +47,6 @@ export async function generateMetadata({ params }) {
     },
     alternates: {
       canonical: getUrl(locale, '/about'),
-      languages: {
-        'fa-IR': '/about',
-        'en-US': '/en/about',
-        'ar-AE': '/ar/about',
-      },
     },
     openGraph: {
       title: titles[locale] || titles.fa,

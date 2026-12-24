@@ -21,7 +21,7 @@ async function originalMetadata({ params }) {
   }
 
   const descriptions = {
-    fa: 'خرید تجهیزات لیزرتگ با قیمت کارخانه. تولید کننده برتر دستگاه لیزر تگ در ایران. مشاوره رایگان راه‌اندازی باشگاه، طراحی آرنا و گارانتی طلایی تعویض قطعات.',
+    fa: 'خرید تجهیزات لیزرتگ برای باشگاه و شهربازی. فضای لازم، تعداد جلیقه و تفنگ، سیستم امتیازدهی و شرایط گارانتی را بررسی کنید و قیمت نصب آرنا را استعلام بگیرید.',
     en: 'Buy Laser Tag equipment at factory prices. Top manufacturer in Iran. Free arena setup consultation, professional design, and golden warranty.',
     ar: 'شراء معدات ليزر تاغ بأسعار المصنع. أفضل مصنع في إيران. استشارة مجانية لإعداد الساحة وضمان ذهبي.'
   }
@@ -38,11 +38,6 @@ async function originalMetadata({ params }) {
     keywords: keywords[locale] || keywords.fa,
     alternates: {
       canonical: getUrl(locale, '/products/لیزر-تگ'),
-      languages: {
-        'fa-IR': '/products/لیزر-تگ',
-        'en-US': '/en/products/لیزر-تگ',
-        'ar-AE': '/ar/products/لیزر-تگ',
-      },
     },
     openGraph: {
       title: titles[locale] || titles.fa,
@@ -67,10 +62,10 @@ async function originalMetadata({ params }) {
       images: ['/seo-lasertag.webp'],
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

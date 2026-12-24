@@ -40,11 +40,6 @@ export async function generateMetadata({ params }) {
     keywords: meta.keywords,
     alternates: {
       canonical: getUrl(locale, '/contact'),
-      languages: {
-        'fa-IR': '/contact',
-        'en-US': '/en/contact',
-        'ar-AE': '/ar/contact',
-      },
     },
     openGraph: {
       title: meta.title,
@@ -69,10 +64,10 @@ export async function generateMetadata({ params }) {
       images: ['/logo.png'],
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

@@ -47,7 +47,7 @@ export function chapters(guide) {
         ...sections.map(({ id, title, paragraphs, image, link }) => ({
           id,
           title,
-          blocks: [...paragraphs, image, link && { ...link, href: '/fa' + link.href }].filter(Boolean),
+          blocks: [...paragraphs, image, link].filter(Boolean),
         })),
         {
           id: 'comparison-title',

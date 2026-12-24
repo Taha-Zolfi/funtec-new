@@ -1,3 +1,4 @@
+import { getUrl } from '@/lib/utils'
 
 export async function generateMetadata({ params }) {
     const { locale } = await params
@@ -27,17 +28,12 @@ export async function generateMetadata({ params }) {
         description: descriptions[locale] || descriptions.fa,
         keywords: keywords[locale] || keywords.fa,
         alternates: {
-            canonical: `/products/${slug}`,
-            languages: {
-                'fa-IR': `/products/${slug}`,
-                'en-US': `/en/products/${slug}`,
-                'ar-AE': `/ar/products/${slug}`,
-            },
+            canonical: getUrl(locale, `/products/${slug}`),
         },
         openGraph: {
             title: titles[locale] || titles.fa,
             description: descriptions[locale] || descriptions.fa,
-            url: `/products/${slug}`,
+            url: getUrl(locale, `/products/${slug}`),
             siteName: 'فان‌تک | FunTec',
             images: [
                 {

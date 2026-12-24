@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { Panorama, Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useState } from 'react'
 import Image from 'next/image'
@@ -136,7 +137,7 @@ export default function FunTouchPageRedesign({ locale = 'fa' }) {
                 features="highlights"
                 title={<> {copy.title} </>}
                 secondary={
-                  <Link href={`/${locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`}>
+                  <Link href={getUrl(locale, `/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`)}>
                     {copy.article}
                     <ArrowUpLeft size={17} />
                   </Link>

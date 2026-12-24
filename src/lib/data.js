@@ -210,7 +210,12 @@ export async function getNewsData({ locale = 'fa', limit = 10 } = {}) {
 
 export async function getProductsWithSlugs() {
   const db = await getDb();
-  return db.all('SELECT id, slug, created_at FROM products');
+  return db.all(`
+    SELECT p.id, p.slug, p.created_at,
+      EXISTS (SELECT 1 FROM product_translations t
+        WHERE t.product_id = p.id AND t.locale = 'fa' AND trim(t.name) <> '') AS has_fa
+    FROM products p
+  `);
 }
 
 export async function getNewsWithSlugs() {

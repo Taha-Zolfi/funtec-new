@@ -38,11 +38,6 @@ async function originalMetadata({ params }) {
     keywords: keywords[locale] || keywords.fa,
     alternates: {
       canonical: getUrl(locale, '/products/حریم-وحشت'),
-      languages: {
-        'fa-IR': '/products/حریم-وحشت',
-        'en-US': '/en/products/حریم-وحشت',
-        'ar-AE': '/ar/products/حریم-وحشت',
-      },
     },
     openGraph: {
       title: titles[locale] || titles.fa,
@@ -67,10 +62,10 @@ async function originalMetadata({ params }) {
       images: ['/horrorzone.webp'],
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

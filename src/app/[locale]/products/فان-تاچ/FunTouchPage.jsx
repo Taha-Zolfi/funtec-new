@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -32,23 +33,6 @@ import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
 
 const green = '#22c55e'
 
-const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'فان‌تاچ فان‌تک',
-    alternateName: 'FunTouch Metal Hexagonal Touch Game',
-    description: 'فان‌تاچ فان‌تک دستگاه بازی گروهی و انفرادی با بلوک‌های شش‌ضلعی، سازه تمام فلزی، مانیتور بزرگ، نورپردازی RGB مستقل برای هر بلوک و سناریوهای متنوع بازی است.',
-    image: 'https://funtec.ir/ft1.webp',
-    brand: { '@type': 'Brand', name: 'فان‌تک' },
-    manufacturer: { '@type': 'Organization', name: 'فان‌تک', url: 'https://funtec.ir' },
-    category: 'تجهیزات شهربازی',
-    offers: {
-        '@type': 'Offer',
-        availability: 'https://schema.org/InStock',
-        priceCurrency: 'IRR',
-        seller: { '@type': 'Organization', name: 'فان‌تک' },
-    },
-}
 
 const AnimatedIcon = ({ icon: Icon, className = '', delay = 0 }) => (
     <motion.span
@@ -184,7 +168,6 @@ export function LegacyFunTouchPage({ locale = 'fa' }) {
 
     return (
         <div className="funtouch-page min-h-screen overflow-hidden text-white" dir={locale === 'fa' ? 'rtl' : 'ltr'}>
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
 
             <section className="funtouch-hero relative min-h-[calc(100vh-80px)] overflow-hidden px-5 py-20 md:px-10">
                 <div className="funtouch-hero-bg absolute inset-0" />
@@ -206,7 +189,7 @@ export function LegacyFunTouchPage({ locale = 'fa' }) {
                                 <Phone className="h-5 w-5" />
                                 مشاوره خرید فان‌تاچ
                             </button>
-                            <Link href={`/${locale}/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`} className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-7 py-4 font-extrabold text-white transition hover:border-emerald-300/50 hover:bg-emerald-300/10">
+                            <Link href={getUrl(locale, `/news/مقایسه-فان-تاچ-فلزی-با-نمونه-چوبی`)} className="inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 px-7 py-4 font-extrabold text-white transition hover:border-emerald-300/50 hover:bg-emerald-300/10">
                                 مقاله مقایسه فلزی و چوبی
                                 <ArrowRight className="h-5 w-5" />
                             </Link>
