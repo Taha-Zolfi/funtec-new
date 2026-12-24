@@ -1,6 +1,5 @@
 "use client";
 
-import { getUrl } from '@/lib/utils'
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { api } from '@/lib/api';
@@ -42,7 +41,7 @@ export default function ServiceDetailPage() {
     return (
       <div className="service-detail-error">
         <h1>{t('serviceDetail.notFound') || 'خدمت پیدا نشد'}</h1>
-        <Link href={getUrl(locale, `/services`)} className="back-link">
+        <Link href={`/${locale}/services`} className="back-link">
           <ArrowLeft size={20} />
           <span>{t('serviceDetail.backToServices') || 'بازگشت به خدمات'}</span>
         </Link>
@@ -55,7 +54,7 @@ export default function ServiceDetailPage() {
       <div className="service-detail-hero">
         <img src={service.images || '/placeholder.webp'} alt={service.name} className="service-detail-image" />
         <div className="service-detail-overlay">
-          <Link href={getUrl(locale, `/services`)} className="back-link">
+          <Link href={`/${locale}/services`} className="back-link">
             <ArrowLeft size={20} />
             <span>بازگشت به خدمات</span>
           </Link>
@@ -88,7 +87,7 @@ export default function ServiceDetailPage() {
             <h3>خدمات مرتبط</h3>
             <div className="related-grid">
               {related.map(item => (
-                <Link key={item.id} href={getUrl(locale, `/services/${item.id}`)} className="related-card">
+                <Link key={item.id} href={`/${locale}/services/${item.id}`} className="related-card">
                   <img src={item.images || '/placeholder.webp'} alt={item.name} />
                   <div className="related-info"><h4>{item.name}</h4></div>
                 </Link>

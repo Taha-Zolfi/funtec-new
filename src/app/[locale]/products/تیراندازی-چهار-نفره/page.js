@@ -40,6 +40,11 @@ async function originalMetadata({ params }) {
         keywords: meta.keywords,
         alternates: {
             canonical: getUrl(locale, '/products/تیراندازی-چهار-نفره'),
+            languages: {
+                'fa-IR': '/products/تیراندازی-چهار-نفره',
+                'en-US': '/en/products/تیراندازی-چهار-نفره',
+                'ar-AE': '/ar/products/تیراندازی-چهار-نفره',
+            },
         },
         openGraph: {
             title: meta.title,

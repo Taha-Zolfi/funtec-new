@@ -1,7 +1,7 @@
 import { cache } from 'react'
 import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import { getNewsItemData } from '@/lib/data'
-import { siteUrl, getUrl, articlePath as address } from '@/lib/utils'
+import { siteUrl, getUrl } from '@/lib/utils'
 import { getArticles } from '../blog/articles'
 import { labels } from '../blog/copy'
 import { copy } from '../_landing/copy'
@@ -9,6 +9,7 @@ import { guideBySlug, chapters } from './guides'
 import { description, prepareStory } from './cms'
 
 const languages = ['fa', 'en', 'ar']
+const address = (lang, slug) => '/' + lang + '/news/' + encodeURIComponent(slug)
 
 function wordCount(value) {
   if (typeof value === 'string') return value.trim().split(/\s+/).length
@@ -107,16 +108,20 @@ export const readPost = cache(async (locale, rawSlug) => {
 })
 
 export function metadata(post) {
-  const { locale, canonical, description, image, alt, category } = post
+  const { locale, canonical, description, image, alt, translations, languagePaths, category } = post
   const title = post.title + ' | ' + labels[locale].brand
   const images = [{ url: new URL(image, siteUrl).href, alt }]
   const alternates = { canonical }
+  if (translations.length > 1) {
+    alternates.languages = Object.fromEntries(translations.map((lang) => [lang, siteUrl + languagePaths[lang]]))
+    alternates.languages['x-default'] = siteUrl + languagePaths[translations[0]]
+  }
   return {
     title: { absolute: title },
     description,
     alternates,
     robots: {
-      index: locale === 'fa',
+      index: true,
       follow: true,
       googleBot: {
         'max-image-preview': 'large',

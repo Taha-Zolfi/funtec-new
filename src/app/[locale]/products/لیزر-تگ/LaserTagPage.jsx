@@ -1,6 +1,5 @@
 'use client';
 
-import { getUrl } from '@/lib/utils'
 import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
@@ -223,7 +222,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
     },
     {
       q: 'حداقل فضای لازم برای راه‌اندازی آرنای لیزرتگ چقدر است؟',
-      a: 'برای پکیج پنج‌نفره، راهنمای قیمت ۱۴۰۵ فضای ۸۰ تا ۱۰۰ مترمربع را پیشنهاد می‌کند. مسیرهای رفت‌وآمد، موانع و محل آماده‌سازی بازیکنان را روی نقشه مشخص کنید تا ظرفیت و ابعاد آرنا پیش از خرید بررسی شود.'
+      a: 'حداقل ۱۰۰ متر مربع با ارتفاع ۲.۵ متر برای شروع کافی است. برای تجربه بهتر و ظرفیت بیشتر، ۱۵۰ تا ۳۰۰ متر ایده‌آل است. فضا می‌تواند سرپوشیده (ترجیحاً) یا نیمه‌روباز باشد. تیم فان‌تک طراحی ۳D رایگان آرنا را بر اساس فضای شما انجام می‌دهد.'
     },
     {
       q: 'زمان نصب و راه‌اندازی چقدر طول می‌کشد؟',
@@ -261,10 +260,9 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
               }
               lead={
                 <>
-                  برای <strong>خرید تجهیزات لیزرتگ</strong>، ظرفیت هم‌زمان و مساحت مفید آرنا را مشخص کنید.
-                  در <Link href={getUrl('fa', '/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices')}>راهنمای قیمت ۱۴۰۵</Link>،
-                  پکیج پنج‌نفره برای ۸۰ تا ۱۰۰ مترمربع و پکیج ده‌نفره برای ۱۵۰ تا ۲۰۰ مترمربع پیشنهاد شده است.
-                  هزینهٔ دکور، نصب و آموزش را جدا از قیمت جلیقه و تفنگ استعلام کنید.
+                  <strong>فان‌تک</strong> بزرگترین تولیدکننده و فروشنده <strong>تجهیزات لیزرتگ</strong> در ایران. خرید
+                  مدرن‌ترین <strong>دستگاه لیزرتگ</strong> و سیستم <strong>بازی لیزری شهربازی</strong> با گارانتی ۱۲
+                  ماهه، نرم‌افزار فارسی و پشتیبانی مادام‌العمر. ما در تمام مراحل موفقیت در کنار شما هستیم.
                 </>
               }
               facts={
@@ -424,15 +422,15 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
                     دانستنی‌های لیزرتگ
                   </h3>
                   <div className="space-y-3">
-                    <Link href={getUrl('fa', `/news/بهترین-تولید-کننده-لیزرتگ-ایران`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/بهترین-تولید-کننده-لیزرتگ-ایران`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-amber-300">بهترین تولید کننده لیزرتگ</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={getUrl('fa', `/news/سود-لیزرتگ-تجهیزات`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/سود-لیزرتگ-تجهیزات`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-amber-300">سود و درآمد بازی لیزری</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={getUrl('fa', `/news/هزینه-راه-اندازی-شهربازی-سرپوشیده`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={`/${locale}/news/هزینه-راه-اندازی-شهربازی-سرپوشیده`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-amber-300">هزینه راه اندازی لیزرتگ</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
@@ -643,7 +641,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
                 لیست قیمت <span className="text-amber-300">خرید تجهیزات لیزرتگ</span>
               </h2>
               <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
-                این برآوردها برای ظرفیت‌های ۸، ۱۴ و ۲۴ نفره‌اند. برای مقایسه با پکیج‌های راهنمای قیمت، تعداد ست‌ها، دکور و نصب را در پیش‌فاکتور تفکیک کنید.
+                انتخاب پکیج مناسب بر اساس بودجه، فضای لیزرتگ سالنی و مدل درآمدی شما
               </p>
             </div>
 
@@ -940,7 +938,7 @@ const LaserTagPage = ({ locale = 'fa', slides = [] }) => {
                     تماس با واحد فروش
                   </button>
                   <Link
-                    href={getUrl(locale, `/catalogue`)}
+                    href={`/${locale}/catalogue`}
                     className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-green-500 hover:bg-green-400 rounded-2xl font-bold text-xl transition"
                   >
                     <Package className="w-6 h-6 text-white" />

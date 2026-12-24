@@ -2,7 +2,6 @@
 
 "use client";
 
-import { getUrl } from '@/lib/utils';
 import React from 'react';
 import { usePathname, useParams } from 'next/navigation';
 import Link from 'next/link';
@@ -28,7 +27,7 @@ const LanguageSwitcher = () => {
       if (pLocale) setLocale(pLocale);
       else if (pathname) {
         const parts = pathname.split('/').filter(Boolean);
-        setLocale(locales.includes(parts[0]) ? parts[0] : 'fa');
+        if (parts && parts.length > 0) setLocale(parts[0]);
       }
     } catch (e) {
       setLocale('fa');
@@ -36,9 +35,10 @@ const LanguageSwitcher = () => {
   }, [params, pathname]);
 
   const getRedirectedPath = (newLocale) => {
-    const parts = (pathname || '/').split('/').filter(Boolean);
-    if (locales.includes(parts[0])) parts.shift();
-    return getUrl(newLocale, '/' + parts.join('/'));
+    if (!pathname) return '/';
+    const segments = pathname.split('/');
+    segments[1] = newLocale;
+    return segments.join('/');
   };
 
   return (

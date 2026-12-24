@@ -1,6 +1,5 @@
 'use client';
 
-import { getUrl } from '@/lib/utils'
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ArrowLeft, X, Share2 } from 'lucide-react';
 import Link from 'next/link';
@@ -130,7 +129,7 @@ export default function CatalogueClient({ products = [], locale }) {
                     <div className="flex items-center justify-between gap-3 pointer-events-auto">
                         {/* BRANDING SECTION */}
                         {/* BRANDING SECTION */}
-                        <Link href={getUrl(locale, '/')} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
+                        <Link href={`/${locale}`} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
                             {/* Dynamic Logo Container */}
                             <div
                                 className="w-12 h-12 relative flex items-center justify-center transition-transform hover:scale-105"
@@ -244,7 +243,7 @@ export default function CatalogueClient({ products = [], locale }) {
 
                                 {/* Buttons */}
                                 <div className="reveal mt-7 flex flex-row gap-3 max-w-2xl transition-delay-[220ms]">
-                                    <Link href={getUrl(locale, `/products/${p.slug || p.id}`)} className="flex-1">
+                                    <Link href={`/${locale}/products/${p.slug || p.id}`} className="flex-1">
                                         <button
                                             className="w-full rounded-2xl px-4 sm:px-5 py-3 font-bold text-black transition active:scale-[.99] hover:brightness-110"
                                             style={{ background: p.extra?.color, boxShadow: `0 18px 55px -25px ${p.extra?.color}` }}

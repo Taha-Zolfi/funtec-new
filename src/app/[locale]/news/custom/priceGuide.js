@@ -80,7 +80,7 @@ export default {
           ],
         },
         {
-          href: '/news/هزینه-راه-اندازی-شهربازی-سرپوشیده#calculator',
+          href: '/fa/news/هزینه-راه-اندازی-شهربازی-سرپوشیده#calculator',
           label: 'محاسبه هزینه راه‌اندازی',
         },
       ],
@@ -148,7 +148,7 @@ export default {
           phone: 'تماس با کارشناسان',
         },
         {
-          href: '/catalogue',
+          href: '/fa/catalogue',
           label: 'کاتالوگ محصولات',
         },
         {

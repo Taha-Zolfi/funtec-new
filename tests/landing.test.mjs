@@ -18,16 +18,19 @@ const paths = { fa: '/', en: '/en', ar: '/ar' }
 const built = (name) => readFile(new URL('../.next/server/app/' + name, import.meta.url), 'utf8')
 
 for (const [locale, path] of Object.entries(paths)) {
-  test(`${locale} publishes a localized landing page with the correct index policy`, async () => {
+  test(`${locale} publishes a localized, indexable landing page`, async () => {
     const html = await built(locale + '.html')
     const canonical = new URL(path, origin).href
     assert.ok(html.includes(`<html lang="${locale}" dir="${locale === 'en' ? 'ltr' : 'rtl'}"`))
     assert.equal(html.match(/<h1\b/g)?.length, 1)
-    assert.ok(html.includes(`<meta name="robots" content="${locale === 'fa' ? 'index' : 'noindex'}, follow"`))
+    assert.match(html, /<meta name="robots" content="index, follow"/)
     assert.doesNotMatch(html, /YOUR_GOOGLE_VERIFICATION_CODE|search_term_string/)
     assert.equal(new URL(html.match(/<link rel="canonical" href="([^"]+)"/)[1]).href, canonical)
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)]
-    assert.equal(alternates.length, 0)
+    assert.deepEqual(Object.fromEntries(alternates.map(([, code, href]) => [code, new URL(href).pathname])), {
+      ...paths,
+      'x-default': '/',
+    })
 
     const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)
     const graph = JSON.parse(json[1])['@graph']

@@ -41,6 +41,11 @@ async function originalMetadata({ params }) {
         keywords: keywords[locale] || keywords.fa,
         alternates: {
             canonical: getUrl(locale, `/products/${slug}`),
+            languages: {
+                'fa-IR': `/products/${slug}`,
+                'en-US': `/en/products/${slug}`,
+                'ar-AE': `/ar/products/${slug}`,
+            },
         },
         openGraph: {
             title: titles[locale] || titles.fa,
@@ -65,7 +70,7 @@ async function originalMetadata({ params }) {
             images: ['/uploads/products/excavator-main.webp'],
         },
         robots: {
-            index: locale === 'fa',
+            index: true,
             follow: true,
         },
     }

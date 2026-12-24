@@ -1,4 +1,3 @@
-import { publicLink } from '../../../lib/utils.js'
 import sanitizeHtml from 'sanitize-html'
 
 // Pasted Word content contains inline styles, empty paragraphs, and sometimes
@@ -26,7 +25,6 @@ export function prepareStory(content, title = '') {
       td: ['colspan', 'rowspan'],
     },
     transformTags: {
-      a: (tagName, attribs) => ({ tagName, attribs: { ...attribs, href: publicLink(attribs.href) } }),
       main: 'div',
       article: 'div',
       nav: 'div',

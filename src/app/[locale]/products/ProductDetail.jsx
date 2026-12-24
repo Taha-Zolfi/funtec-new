@@ -1,7 +1,5 @@
 "use client";
 
-import { getUrl, canonicalUrl, siteUrl } from '@/lib/utils'
-import { serializeJsonLd } from '@/lib/serializeJsonLd'
 import React, { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from 'react-dom';
@@ -302,15 +300,15 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
     setIsGalleryModalOpen(true);
   };
 
+  if (!isMounted) return <Loading />;
   if (!product || !translatedProduct) {
-    if (!isMounted) return <Loading />;
     return (
       <div className="productdetail2-container">
         <div className="productdetail2-not-found">
           <div className="productdetail2-not-found-content">
             <h2>{t('detail.notFound.title')}</h2>
             <p>{t('detail.notFound.body')}</p>
-            <button onClick={() => router.push(getUrl(locale, `/products`))} className="productdetail2-back-home-btn">
+            <button onClick={() => router.push(`/${locale}/products`)} className="productdetail2-back-home-btn">
               <Home className="productdetail2-icon" />
               <span>{t('detail.notFound.button')}</span>
             </button>
@@ -320,7 +318,10 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
     );
   }
 
-  const productUrl = canonicalUrl(locale, '/products/' + encodeURIComponent(product.slug || product.id));
+  const siteUrl = 'https://funtec.ir';
+  const productUrl = typeof window !== 'undefined'
+    ? window.location.href
+    : `${siteUrl}/${locale}/products/${product.slug || product.id}`;
 
   // ساخت URL کامل برای تصاویر
   const productImages = product.images && product.images.length > 0
@@ -336,14 +337,14 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
         '@type': 'ListItem',
         position: 1,
         name: locale === 'fa' ? 'فان تک (خانه)' : locale === 'en' ? 'Home' : 'الرئيسية',
-        item: siteUrl + getUrl(locale, '/')
+        item: `${siteUrl}/${locale}`
       },
       {
         '@type': 'ListItem',
         position: 2,
         // استراتژی سئو: استفاده از کلمه کلیدی اصلی به جای کلمه عمومی "محصولات"
         name: locale === 'fa' ? 'خرید تجهیزات شهربازی' : locale === 'en' ? 'Buy Amusement Equipment' : 'شراء معدات الملاهي',
-        item: siteUrl + getUrl(locale, '/products')
+        item: `${siteUrl}/${locale}/products`
       },
       {
         '@type': 'ListItem',
@@ -382,7 +383,17 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
         height: 512
       }
     },
-    url: productUrl,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: locale === 'fa' ? 'IRR' : locale === 'en' ? 'USD' : 'AED',
+      availability: 'https://schema.org/InStock',
+      url: productUrl,
+      seller: {
+        '@type': 'Organization',
+        name: 'فان تک',
+        url: siteUrl
+      }
+    },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': productUrl
@@ -413,17 +424,18 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
     inLanguage: locale === 'fa' ? 'fa-IR' : locale === 'en' ? 'en-US' : 'ar-AE',
   };
 
-  const schema = (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(productSchema) }} />
-    </>
-  );
-  if (!isMounted) return <>{schema}<Loading /></>;
-
   return (
     <div className={`productdetail2-container lang-${locale}`} itemScope itemType="https://schema.org/Product">
-      {schema}
+      {/* Breadcrumb Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
+      {/* Product Schema */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      />
       <AnimatePresence>
         {showPhoneModal && <PhoneModal onClose={() => setShowPhoneModal(false)} locale={locale} themeColor={product.extra?.color || '#ffb300'} />}
         {isGalleryModalOpen && <GalleryModal images={product.images} initialIndex={activeImageIndex} onClose={() => setIsGalleryModalOpen(false)} />}
@@ -467,7 +479,7 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
                 <Phone className="productdetail2-icon" />
                 <span>{t('detail.hero.contactButton')}</span>
               </button>
-              <Link href={getUrl(locale, `/catalogue`)} className="productdetail2-cta-btn secondary">
+              <Link href={`/${locale}/catalogue`} className="productdetail2-cta-btn secondary">
                 <Eye className="productdetail2-icon" />
                 <span>{t('detail.viewCatalog') || 'مشاهده کاتالوگ'}</span>
               </Link>
@@ -700,7 +712,7 @@ const ProductDetail = ({ product: initialProduct, locale = 'fa' }) => {
                     <span>{t('detail.hero.contactButton') || 'تماس با ما'}</span>
                   </button>
                   <Link
-                    href={getUrl(locale, `/catalogue`)}
+                    href={`/${locale}/catalogue`}
                     className="productdetail2-cta-btn secondary"
                   >
                     <Package className="productdetail2-icon" />

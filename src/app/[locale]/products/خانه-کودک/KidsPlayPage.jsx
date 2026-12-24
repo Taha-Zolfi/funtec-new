@@ -1,6 +1,5 @@
 "use client"
 
-import { getUrl } from '@/lib/utils'
 import { Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
@@ -211,7 +210,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                 </h2>
                                 <p className="text-slate-400 max-w-md">گلچینی از بهترین تجهیزات مناسب کودکان با بالاترین استاندارد.</p>
                             </div>
-                            <Link href={getUrl(locale, `/products`)} className="flex items-center gap-2 text-pink-400 hover:text-pink-300 font-bold transition-colors">
+                            <Link href={`/${locale}/products`} className="flex items-center gap-2 text-pink-400 hover:text-pink-300 font-bold transition-colors">
                                 مشاهده تمام محصولات <ChevronLeft className="w-4 h-4" />
                             </Link>
                         </div>
@@ -484,7 +483,7 @@ const KidsPlayPage = ({ locale = 'fa' }) => {
                                         تماس با واحد فروش
                                     </button>
                                     <Link
-                                        href={getUrl(locale, `/catalogue`)}
+                                        href={`/${locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-emerald-500 hover:bg-emerald-400 text-white rounded-2xl font-black text-xl shadow-2xl transition-all hover:-translate-y-1"
                                     >
                                         <Package className="w-6 h-6" />

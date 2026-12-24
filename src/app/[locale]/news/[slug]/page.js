@@ -229,7 +229,7 @@ export default async function PostPage({ params }) {
             {guide?.cta?.text && <p>{guide.cta.text}</p>}
             <div className={s.buttons}>
               <Contact locale={locale}>{t.contact}</Contact>
-              <a href={product ? getUrl('fa', product.href) : url('/products')}>
+              <a href={product ? '/fa' + product.href : url('/products')}>
                 {product?.label || t.products}
                 <Arrow size={18} />
               </a>

@@ -1,6 +1,5 @@
 "use client"
 
-import { getUrl } from '@/lib/utils'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -99,7 +98,7 @@ const Navbar2 = ({ locale = 'fa' }) => {
 
   // Locale-prefixed href. `fa` is served from the bare path.
   const l = useCallback(
-    (path) => getUrl(locale, path),
+    (path) => (locale === 'fa' ? path : `/${locale}${path === '/' ? '' : path}`),
     [locale]
   )
 
@@ -280,7 +279,22 @@ const Navbar2 = ({ locale = 'fa' }) => {
   }, [pathname])
 
   // Swap only the locale segment so the visitor keeps their current page.
-  const getRedirectedPath = (newLocale) => getUrl(newLocale, routePath)
+  const getRedirectedPath = (newLocale) => {
+    if (!pathname) return newLocale === 'fa' ? '/' : `/${newLocale}`
+
+    const segments = pathname.split('/').filter(Boolean)
+    if (segments.length && LANGUAGES[segments[0]]) {
+      if (newLocale === 'fa') {
+        segments.shift()
+      } else {
+        segments[0] = newLocale
+      }
+    } else if (newLocale !== 'fa') {
+      segments.unshift(newLocale)
+    }
+
+    return '/' + segments.join('/')
+  }
 
   const renderLanguageOptions = () =>
     Object.entries(LANGUAGES).map(([langCode, lang]) => {

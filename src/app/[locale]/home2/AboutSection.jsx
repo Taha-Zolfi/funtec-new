@@ -1,6 +1,5 @@
 "use client"
 
-import { getUrl } from '@/lib/utils'
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -258,11 +257,11 @@ const AboutSection = ({ locale = 'fa' }) => {
               </p>
             </div>
             <div className="cta-actions">
-              <Link href={getUrl(locale, `/contact`)} className="about-primary-btn">
+              <Link href={`/${locale}/contact`} className="about-primary-btn">
                 <span>{locale === 'fa' ? 'درخواست استعلام قیمت و مشاوره' : 'Request Pricing & Consultation'}</span>
                 <ArrowIcon size={18} />
               </Link>
-              <Link href={getUrl(locale, `/products`)} className="about-secondary-btn">
+              <Link href={`/${locale}/products`} className="about-secondary-btn">
                 <span>{locale === 'fa' ? 'کاتالوگ محصولات' : 'View Products'}</span>
               </Link>
             </div>

@@ -1,6 +1,5 @@
 "use client"
 
-import { getUrl } from '@/lib/utils'
 import { Panorama, Spotlight, ProductHero, ProductFAQ, Chapters } from '../_detail/Sections'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
@@ -889,7 +888,7 @@ const ShootingGameFourPlayerPage = ({ locale = 'fa' }) => {
                                         {texts.ctaButton}
                                     </button>
                                     <Link
-                                        href={getUrl(locale, `/catalogue`)}
+                                        href={`/${locale}/catalogue`}
                                         className="inline-flex items-center justify-center gap-3 px-10 py-5 bg-blue-600 hover:bg-blue-500 rounded-2xl font-bold text-xl transition-all hover:-translate-y-1 text-white shadow-xl"
                                     >
                                         <Package className="w-6 h-6" />

@@ -1,14 +1,3 @@
-export async function generateMetadata({ params }) {
-    const { locale } = await params
-    const canonical = getUrl(locale, '/catalogue')
-    return {
-        title: { fa: 'کاتالوگ تجهیزات شهربازی', en: 'Equipment catalogue', ar: 'كتالوج المعدات' }[locale],
-        alternates: { canonical },
-        openGraph: { url: canonical },
-    }
-}
-
-import { getUrl } from '@/lib/utils'
 import { getProductsData } from '@/lib/data';
 import { getCatalogue } from '@/lib/catalogue';
 import CatalogueClient from './CatalogueClient';

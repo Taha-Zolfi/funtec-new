@@ -1,6 +1,5 @@
 'use client';
 
-import { getUrl } from '@/lib/utils'
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -91,12 +90,12 @@ export default function NotFound() {
     <div className="not-found-container" dir={locale === 'fa' || locale === 'ar' ? 'rtl' : 'ltr'}>
       <SpaceBackground />
       <div className="not-found-content">
-        <Link href={getUrl(locale, '/')} className="logo-link">
+        <Link href={`/${locale}`} className="logo-link">
           <Image src="/logo.png" alt="Logo" width={160} height={51} priority />
         </Link>
         <h1 className="title">{t.title}</h1>
         <p className="message">{t.message}</p>
-        <Link href={getUrl(locale, '/')} className="action-btn">
+        <Link href={`/${locale}`} className="action-btn">
           {t.backToHome}
         </Link>
       </div>

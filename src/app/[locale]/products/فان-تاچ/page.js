@@ -40,6 +40,11 @@ async function originalMetadata({ params }) {
         keywords: meta.keywords,
         alternates: {
             canonical: getUrl(locale, '/products/فان-تاچ'),
+            languages: {
+                'fa-IR': '/products/فان-تاچ',
+                'en-US': '/en/products/فان-تاچ',
+                'ar-AE': '/ar/products/فان-تاچ',
+            },
         },
         openGraph: {
             title: meta.title,

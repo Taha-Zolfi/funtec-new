@@ -1,6 +1,5 @@
 'use client';
 
-import { getUrl } from '@/lib/utils'
 import { useState, useEffect, useRef } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import './Login.css';
@@ -153,7 +152,7 @@ export default function LoginPage() {
 
 setValidationStatus('valid');
             setTimeout(() => {
-                window.location.href = getUrl(locale, `/products`);
+                window.location.href = `/${locale}/products`;
             }, 800);
             // در حالت موفقیت، دیگر loading را false نمی‌کنیم چون صفحه در حال ترک شدن است.
 
@@ -183,7 +182,7 @@ setValidationStatus('valid');
             <div className="login-container">
                 <div className="login-card" ref={cardRef}>
                     <div className="card-aurora"></div>
-                    <a href={getUrl(locale, '/')} className="back-button" aria-label={t.back}>
+                    <a href={`/${locale}`} className="back-button" aria-label={t.back}>
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <path d="M19 12H5M12 19l-7-7 7-7" />
                         </svg>

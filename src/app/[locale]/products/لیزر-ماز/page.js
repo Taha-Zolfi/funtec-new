@@ -40,6 +40,11 @@ async function originalMetadata({ params }) {
     keywords: meta.keywords,
     alternates: {
       canonical: getUrl(locale, '/products/لیزر-ماز'),
+      languages: {
+        'fa-IR': '/products/لیزر-ماز',
+        'en-US': '/en/products/لیزر-ماز',
+        'ar-AE': '/ar/products/لیزر-ماز',
+      },
     },
     openGraph: {
       title: meta.title,
@@ -64,10 +69,10 @@ async function originalMetadata({ params }) {
       images: ['/lasermaze.webp'],
     },
     robots: {
-      index: locale === 'fa',
+      index: true,
       follow: true,
       googleBot: {
-        index: locale === 'fa',
+        index: true,
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

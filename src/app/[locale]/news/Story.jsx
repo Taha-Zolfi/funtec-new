@@ -1,4 +1,3 @@
-import { getUrl } from '@/lib/utils'
 import Image from 'next/image'
 import { ArrowUpLeft } from 'lucide-react'
 import { Calculator, Gallery, Prices, Selector } from './Tools'
@@ -47,7 +46,7 @@ function Block({ data, title }) {
     )
   if (data.href)
     return (
-      <a className={s.inlineLink} href={getUrl('fa', data.href)}>
+      <a className={s.inlineLink} href={data.href}>
         {data.label}
         <ArrowUpLeft size={18} />
       </a>
@@ -93,7 +92,7 @@ function Block({ data, title }) {
     )
   if (data.products)
     return data.products.map((product) => (
-      <a key={product.href} className={s.product} href={getUrl('fa', product.href)}>
+      <a key={product.href} className={s.product} href={'/fa' + product.href}>
         <Image src={product.image} width={150} height={120} alt={product.alt} />
         <div>
           <h3>{product.title}</h3>

@@ -329,7 +329,7 @@ const HeroSlideEditor = ({ item, onClose, onSave }) => {
                         fa: { ...prev.translations.fa, primary_button_link: e.target.value }
                       }
                     }))}
-                    placeholder="/products"
+                    placeholder="/fa/products" 
                     className="big-input"
                     dir="ltr"
                   />
@@ -366,7 +366,7 @@ const HeroSlideEditor = ({ item, onClose, onSave }) => {
                         fa: { ...prev.translations.fa, secondary_button_link: e.target.value }
                       }
                     }))}
-                    placeholder="/contact"
+                    placeholder="/fa/Contact" 
                     className="big-input"
                     dir="ltr"
                   />

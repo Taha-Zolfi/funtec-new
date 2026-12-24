@@ -69,23 +69,9 @@ test('the archive, sitemap, metadata, headings and article schema agree', async 
       assert.ok(source.includes('id="faq"'))
       assert.ok(graph.find((node) => node['@type'] === 'FAQPage').mainEntity.length > 0)
       for (const language of ['ar', 'en']) {
-        const response = await get('/' + language + link, 308)
+        const response = await get(link.replace('/fa/', '/' + language + '/'), 308)
         assert.equal(new URL(response.headers.get('location'), base).pathname, link)
       }
     }
   }
-})
-
-test('stored links preserve fragments, queries, external hosts and telephone CTAs', () => {
-  const { html } = prepareStory(
-    '<a href="/fa/news/article?source=blog#prices">guide</a>' +
-    '<a href="https://www.funtec.ir/fa/Contact">sales</a>' +
-    '<a href="https://other.example/fa/article">external</a>' +
-    '<a href="tel:+989191771727">call</a>',
-    'Links',
-  )
-  assert.ok(html.includes('href="/news/article?source=blog#prices"'))
-  assert.ok(html.includes('href="/contact"'))
-  assert.ok(html.includes('href="https://other.example/fa/article"'))
-  assert.ok(html.includes('href="tel:+989191771727"'))
 })

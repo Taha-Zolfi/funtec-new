@@ -1,6 +1,5 @@
 "use client"
 
-import { getUrl } from '@/lib/utils'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -75,7 +74,7 @@ const DEFAULT_SLIDES = {
       theme: 'general',
       title: 'بزرگترین تولید کننده تجهیزات شهربازی مدرن',
       subtitle: 'طراحی، تولید و راه‌اندازی جدیدترین دستگاه‌های شهربازی سرپوشیده و روباز با استاندارد ملی و گارانتی طلایی.',
-      primary_button_text: 'استعلام قیمت کارخانه',
+      primary_button_text: 'لیست قیمت کارخانه',
       primary_button_link: '/contact',
       secondary_button_text: 'مشاهده محصولات',
       secondary_button_link: '/products',
@@ -513,7 +512,9 @@ const HeroSlider = ({ slides = [], locale = 'fa' }) => {
   const getLink = (link) => {
     if (!link) return '/'
     if (/^(https?:|mailto:|tel:|#)/.test(link)) return link
-    return getUrl(locale, link)
+    if (locale === 'fa') return link.startsWith('/') ? link : `/${link}`
+    if (link.startsWith(`/${locale}`)) return link
+    return `/${locale}${link.startsWith('/') ? link : `/${link}`}`
   }
 
   const slide = activeSlides[currentSlide] || activeSlides[0]

@@ -1,6 +1,5 @@
 export const products = [
   {
-    id: 'laser-5',
     category: 'laser',
     name: 'پکیج لیزرتگ ۵ نفره',
     subtitle: 'مناسب فضای ۸۰–۱۰۰ متر',

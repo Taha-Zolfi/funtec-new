@@ -115,7 +115,7 @@ export default {
           caption: 'آرنای لیزرتگ کهکشانی — شعبه تهران',
         },
         {
-          href: '/news/سود-لیزرتگ-تجهیزات#calculator',
+          href: '/fa/news/سود-لیزرتگ-تجهیزات#calculator',
           label: 'محاسبه درآمد ماهانه لیزرتگ',
         },
       ],

@@ -106,7 +106,7 @@ export default function VisualEditorIndex() {
                     <button className="admin-btn ghost" onClick={() => router.push("/admin")}>
                         <FiArrowLeft /> بازگشت به پنل
                     </button>
-                    <a className="admin-btn ghost" href="/products/لیزر-تگ" target="_blank" rel="noreferrer">
+                    <a className="admin-btn ghost" href="/fa/products/لیزر-تگ" target="_blank" rel="noreferrer">
                         <FiExternalLink /> مشاهده نمونه صفحه
                     </a>
                 </div>

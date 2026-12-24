@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
   const { locale } = await params
   const meta = metadataByLocale[locale] || metadataByLocale.fa
   // The product guide is currently published in Persian only.
-  return detailMetadata(locale, slug, {
+  const data = detailMetadata(locale, slug, {
     title: meta.title,
     description: meta.description,
     category: 'تجهیزات شهربازی سرپوشیده',
@@ -38,6 +38,9 @@ export async function generateMetadata({ params }) {
       googleBot: { index: locale === 'fa', follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
     },
   })
+  const { fa } = data.alternates.languages
+  data.alternates.languages = { fa, 'x-default': fa }
+  return data
 }
 
 export default async function BasketballProductPage({ params }) {

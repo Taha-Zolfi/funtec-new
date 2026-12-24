@@ -1,6 +1,5 @@
 'use client'
 
-import { getUrl } from '@/lib/utils'
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X, Expand } from 'lucide-react'
 import Image from 'next/image'
@@ -200,7 +199,7 @@ export function Selector({ tabs }) {
         <strong>{current.signal}</strong>
         <h3>{current.title}</h3>
         <p>{current.text}</p>
-        <a href={getUrl('fa', current.href)}>{current.linkLabel}</a>
+        <a href={'/fa' + current.href}>{current.linkLabel}</a>
       </div>
     </div>
   )

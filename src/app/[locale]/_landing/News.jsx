@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Photo from './Photo'
 import { ArrowLeft, ArrowRight, BookOpen, Eye } from 'lucide-react'
-import { getUrl, articlePath } from '@/lib/utils'
+import { getUrl } from '@/lib/utils'
 import { getNewsData } from '@/lib/data'
 import { getCustomNewsSync, HARDCODED_NEWS_SLUGS } from '@/lib/staticContent'
 import s from './landing.module.css'
@@ -83,7 +83,7 @@ export default async function News({ locale, news }) {
             const live = !HARDCODED_NEWS_SLUGS.includes(slug)
             return (
               <article key={slug}>
-                <a href={articlePath(HARDCODED_NEWS_SLUGS.includes(slug) ? 'fa' : locale, slug)}>
+                <a href={getUrl(locale, '/news/' + slug)}>
                   <div className={s.crop}>
                     <Photo
                       src={image}

@@ -40,6 +40,11 @@ async function originalMetadata({ params }) {
     keywords: meta.keywords,
     alternates: {
       canonical: getUrl(locale, '/products/سینما-وحشت'),
+      languages: {
+        'fa-IR': '/products/سینما-وحشت',
+        'en-US': '/en/products/سینما-وحشت',
+        'ar-AE': '/ar/products/سینما-وحشت',
+      },
     },
     openGraph: {
       title: meta.title,
@@ -64,10 +69,10 @@ async function originalMetadata({ params }) {
       images: ['/horrorcinema.webp'],
     },
     robots: {
-      index: locale === 'fa',
+      index: true,
       follow: true,
       googleBot: {
-        index: locale === 'fa',
+        index: true,
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

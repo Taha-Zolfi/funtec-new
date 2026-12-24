@@ -48,6 +48,15 @@ async function originalMetadata({ params }) {
 
                 canonical: getUrl(locale, '/products/آتش-نشان'),
 
+                languages: {
+
+                    'fa-IR': '/products/آتش-نشان',
+
+                    'en-US': '/en/products/آتش-نشان',
+
+                    'ar-AE': '/ar/products/آتش-نشان',
+
+                },
 
             },
 
