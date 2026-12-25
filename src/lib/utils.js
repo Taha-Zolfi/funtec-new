@@ -1,7 +1,7 @@
 export const siteUrl = 'https://funtec.ir'
 
 const aliases = new Map([
-  ['/news', '/blog'], ['/product', '/products'], ['/Contact', '/contact'],
+  ['/news', '/blog'], ['/product', '/products'], ['/contact', '/Contact'],
 ])
 const basketball = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball'])
 
@@ -14,6 +14,7 @@ export function getUrl(locale, path = '/') {
   const [, raw, suffix] = path.match(/^([^?#]*)(.*)$/s)
   let route = raw.replace(/^\/fa(?=\/|$)/, '').replace(/\/+$/, '') || '/'
   if (!route.startsWith('/')) route = '/' + route
+  route = route.replace(/^\/(en|ar)\/contact$/, '/$1/Contact')
   if (locale !== 'fa' && (route === '/' + locale || route.startsWith('/' + locale + '/'))) return route + suffix
   route = aliases.get(route) || route
   if (route.startsWith('/products/')) {

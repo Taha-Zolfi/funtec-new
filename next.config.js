@@ -9,8 +9,10 @@ const nextConfig = {
     return {
       beforeFiles: [
         { source: '/', destination: '/fa' },
+        // Keep the deployed case-sensitive page. The edge can also supply /fa/Contact directly.
+        { source: '/Contact', destination: '/fa/Contact' },
         {
-          source: '/:section(products|news|blog|about|contact|catalogue|club|login|services|vip-services|about-home|home2)/:rest*',
+          source: '/:section(products|news|blog|about|catalogue|club|login|services|vip-services|about-home|home2)/:rest*',
           destination: '/fa/:section/:rest*',
         },
       ],

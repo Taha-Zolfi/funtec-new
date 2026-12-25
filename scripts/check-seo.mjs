@@ -23,7 +23,7 @@ async function redirect(path, destination, www = false) {
   assert.equal(new URL(response.headers.location, base).href, origin + destination + query, path)
 }
 
-assert.equal(publicLink('https://www.funtec.ir/fa/contact?q=1#map'), '/contact?q=1#map')
+assert.equal(publicLink('https://www.funtec.ir/fa/contact?q=1#map'), '/Contact?q=1#map')
 assert.equal(publicLink('https://example.org/fa/about'), 'https://example.org/fa/about')
 const [robots] = await read('/robots.txt')
 assert.doesNotMatch(robots, /Disallow: \/(?:fa|ar|en|login|news|products|blog)/)
@@ -53,7 +53,10 @@ for (const path of paths) {
     schemas++
   }
   const old = path === '/' ? '/fa' : '/fa' + path
-  await redirect(old, path)
+  if (path === '/Contact') {
+    const [alias] = await read(old + query)
+    assert.ok(alias.includes('rel="canonical" href="' + siteUrl + path + '"'))
+  } else await redirect(old, path)
   await redirect(old + '/', path, true)
   await redirect(path, path, true)
   if (path.startsWith('/news/')) continue
@@ -66,12 +69,12 @@ for (const path of paths) {
     assert.equal(new URL(page.match(/rel="canonical" href="([^"]+)"/)[1]).href, siteUrl + translated)
   }
 }
-for (const [from, to] of [['/fa/news','/blog'], ['/fa/Contact','/contact'], ['/fa/product','/products'],
+for (const [from, to] of [['/fa/news','/blog'], ['/fa/Contact','/Contact'], ['/fa/product','/products'],
   ['/fa/products/fly-ball','/products/' + encodeURIComponent('بسکتبال-شهربازی')]]) {
   await redirect(from, to, true)
 }
 const [home] = await read('/')
-assert.match(home, /استعلام قیمت کارخانه/)
+assert.ok(home.includes('href="/Contact">استعلام قیمت کارخانه'))
 assert.doesNotMatch(home, /لیست قیمت کارخانه/)
 assert.ok(home.includes('/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices'))
 const [laser] = await read('/products/' + encodeURIComponent('لیزر-تگ'))

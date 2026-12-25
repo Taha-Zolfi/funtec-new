@@ -25,7 +25,10 @@ export async function proxy(req) {
   const www = req.headers.get('host')?.split(':')[0].toLowerCase() === 'www.funtec.ir'
   const target = req.nextUrl.clone()
   target.pathname = getUrl(locale, path)
-  if (www || target.pathname !== pathname) {
+  // The host can pass public /contact to Next as /fa/Contact. Sending it back
+  // to a public alias caused a redirect loop. Serve both as canonical /Contact.
+  const contactAlias = pathname === '/fa/Contact' || pathname === '/contact'
+  if (www || (!contactAlias && target.pathname !== pathname)) {
     if (www) return NextResponse.redirect(siteUrl + target.pathname + target.search, 308)
     return NextResponse.redirect(target, 308)
   }

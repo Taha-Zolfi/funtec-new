@@ -1,4 +1,4 @@
-// src/app/[locale]/contact/Contact.jsx
+// src/app/[locale]/Contact/Contact.jsx
 "use client";
 import ContactClient from './ContactClient';
 import './Contact.css';

@@ -85,7 +85,7 @@ test('stored links preserve fragments, queries, external hosts and telephone CTA
     'Links',
   )
   assert.ok(html.includes('href="/news/article?source=blog#prices"'))
-  assert.ok(html.includes('href="/contact"'))
+  assert.ok(html.includes('href="/Contact"'))
   assert.ok(html.includes('href="https://other.example/fa/article"'))
   assert.ok(html.includes('href="tel:+989191771727"'))
 })

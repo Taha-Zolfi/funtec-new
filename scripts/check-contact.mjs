@@ -26,27 +26,36 @@ function probe(host, path) {
   }
 }
 
+const edge = !upstream || process.argv.includes('--edge')
 for (const suffix of ['', query]) {
   for (const [prefix, locale] of [['', 'fa'], ['/en', 'en'], ['/ar', 'ar']]) {
-    const target = prefix + '/contact'
-    const aliases = prefix ? [prefix + '/Contact'] : ['/fa/Contact', '/fa/contact', '/Contact']
+    const target = prefix + '/Contact'
+    const aliases = prefix ? [prefix + '/contact'] : ['/fa/Contact', '/fa/contact', '/contact']
     for (const host of ['funtec.ir', 'www.funtec.ir']) {
       for (const path of [target, ...aliases]) {
-        const direct = host === 'funtec.ir' && path === target
         const url = 'https://' + host + path + suffix
-        const { code, location, body } = probe(host, path + suffix)
-        console.log(code, url, location || '')
+        const direct = host === 'funtec.ir' && [target, '/contact', '/fa/Contact'].includes(path)
+        const edgeRedirect = edge && /^\/(fa|en|ar)\/contact$/.test(path)
         try {
+          const { code, location, body } = probe(host, path + suffix)
+          console.log(code, url, location || '')
+          // All redirect destinations are also tested directly, including www/Contact.
           if (direct) {
             assert.equal(code, 200)
             assert.equal(location, undefined)
             assert.ok(body.includes('<html lang="' + locale + '"'))
             assert.ok(body.includes('rel="canonical" href="' + siteUrl + target + '"'))
+            assert.ok(body.includes('property="og:url" content="' + siteUrl + target + '"'))
             assert.ok(body.includes('href="tel:'))
             assert.equal(/name="robots" content="noindex/.test(body), locale !== 'fa')
           } else {
             assert.ok([301, 308].includes(code))
-            assert.equal(new URL(location, url).href, siteUrl + target + suffix)
+            const to = new URL(location, url).href
+            assert.notEqual(to, url)
+            if (edgeRedirect) {
+              assert.ok([siteUrl + target, siteUrl + '/Contact', 'https://' + host + '/Contact']
+                .some(destination => to === destination + suffix))
+            } else assert.equal(to, siteUrl + target + suffix)
           }
         } catch (error) {
           results.push([url, error.message])
