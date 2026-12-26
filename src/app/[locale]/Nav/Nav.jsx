@@ -2,6 +2,7 @@
 
 "use client";
 
+import { getUrl } from '@/lib/utils'
 import { useEffect, useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -80,10 +81,10 @@ const Nav = () => {
     if (path.startsWith('#') || path.startsWith('/#')) {
         // برای لینک‌های انکر، فقط قسمت انکر را برمی‌گردانیم
         const anchor = path.substring(path.indexOf('#'));
-        return `/${i18n.language}${anchor}`;
+        return getUrl(i18n.language, '/' + anchor);
     }
     const cleanPath = path.startsWith('/') ? path : `/${path}`;
-    return `/${i18n.language}${cleanPath}`;
+    return getUrl(i18n.language, cleanPath);
   };
 
   const handleMobileItemClick = (item, key, e) => {
@@ -170,7 +171,7 @@ const Nav = () => {
             {t('nav.menuItems.2.title')}
           </a>
 
-          <Link href={createLocalizedPath('/news')} onClick={() => setMenuOpen(false)}>
+          <Link href={createLocalizedPath('/blog')} onClick={() => setMenuOpen(false)}>
             {t('nav.menuItems.3.title')}
           </Link>
 

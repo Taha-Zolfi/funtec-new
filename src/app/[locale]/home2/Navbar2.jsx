@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -98,7 +99,7 @@ const Navbar2 = ({ locale = 'fa' }) => {
 
   // Locale-prefixed href. `fa` is served from the bare path.
   const l = useCallback(
-    (path) => (locale === 'fa' ? path : `/${locale}${path === '/' ? '' : path}`),
+    (path) => getUrl(locale, path),
     [locale]
   )
 
@@ -116,7 +117,7 @@ const Navbar2 = ({ locale = 'fa' }) => {
   const navItems = [
     { label: t.nav[0], href: l('/'), icon: FiHome, match: '/' },
     { label: t.nav[1], href: l('/products'), icon: FiBox, hasDropdown: true, match: '/products' },
-    { label: t.nav[2], href: l('/news'), icon: FiFileText, match: '/news' },
+    { label: t.nav[2], href: l('/blog'), icon: FiFileText, match: '/news' },
     { label: t.nav[3], href: l('/about'), icon: FiInfo, match: '/about' },
     { label: t.nav[4], href: l('/contact'), icon: FiMail, match: '/contact' },
   ]
@@ -279,22 +280,7 @@ const Navbar2 = ({ locale = 'fa' }) => {
   }, [pathname])
 
   // Swap only the locale segment so the visitor keeps their current page.
-  const getRedirectedPath = (newLocale) => {
-    if (!pathname) return newLocale === 'fa' ? '/' : `/${newLocale}`
-
-    const segments = pathname.split('/').filter(Boolean)
-    if (segments.length && LANGUAGES[segments[0]]) {
-      if (newLocale === 'fa') {
-        segments.shift()
-      } else {
-        segments[0] = newLocale
-      }
-    } else if (newLocale !== 'fa') {
-      segments.unshift(newLocale)
-    }
-
-    return '/' + segments.join('/')
-  }
+  const getRedirectedPath = (newLocale) => getUrl(newLocale, routePath)
 
   const renderLanguageOptions = () =>
     Object.entries(LANGUAGES).map(([langCode, lang]) => {

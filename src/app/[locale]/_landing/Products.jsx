@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import Photo from './Photo'
 import {
   ArrowLeft,
   ArrowRight,
@@ -35,15 +36,30 @@ export function Products({ locale, t, products, content }) {
           <p>{content.subtitle}</p>
         </div>
         <div className={p.catalogue}>
-          {featured.map(({ slug, image, title, description, specs, category, badge }) => (
+          {featured.map(({ slug, title, image, model, description, specs, category, badge }, index) => (
             <article key={slug}>
               <a href={getUrl(locale, '/products/' + slug)}>
-                <div className={s.crop}>
-                  <Image alt="" width={860} height={480} src={image} sizes="(max-width: 820px) 92vw, 45vw" />
-                  <span>{badge}</span>
+                <div className={p.scene}>
+                  <Photo alt="" width={960} height={680} src={image} sizes="(max-width: 820px) 94vw, 51vw" />
+                  <div className={p.orb}>
+                    <Image
+                      alt=""
+                      src={'/images/landing/' + model + '.webp'}
+                      width={500}
+                      height={500}
+                      unoptimized
+                    />
+                  </div>
+                  <span>
+                    <i />
+                    {badge}
+                  </span>
                 </div>
                 <div className={p.caption}>
-                  <div className={s.meta}>{category}</div>
+                  <div className={s.meta}>
+                    <b>{(index + 1).toLocaleString(locale, { minimumIntegerDigits: 2 })}</b>
+                    {category}
+                  </div>
                   <h3>{title}</h3>
                   <p>{description}</p>
                   <ul>
@@ -66,7 +82,7 @@ export function Products({ locale, t, products, content }) {
         <Shelf rtl={rtl} previous={t.previous} next={t.next} heading={<h3>{t.equipment}</h3>}>
           {more.map(({ slug, name, images }) => (
             <a className={s.card} key={slug} href={getUrl(locale, '/products/' + slug)}>
-              <Image src={images[0]} alt="" width={420} height={480} sizes="(max-width: 760px) 72vw, 23vw" />
+              <Photo src={images[0]} alt="" width={420} height={480} sizes="(max-width: 760px) 72vw, 23vw" />
               <div>
                 {name}
                 <Arrow size={19} />
@@ -126,7 +142,11 @@ export function Arena({ locale, video }) {
             </div>
           </div>
           <div className={p.player}>
-            <ArenaFilm title={video.title} />
+            <div className={p.screen}>
+              <ArenaFilm title={video.title} />
+              <i />
+              <i />
+            </div>
             <h3>
               <Radio size={19} />
               {video.panelKicker}

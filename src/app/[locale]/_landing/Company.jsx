@@ -1,10 +1,13 @@
+import { products as priceGuide } from '../news/custom/prices'
 import Image from 'next/image'
+import Photo from './Photo'
 import { Factory, ShieldCheck, Compass, Wrench, ArrowLeft, ArrowRight, Sparkles } from 'lucide-react'
 import { getUrl } from '@/lib/utils'
 import s from './landing.module.css'
 import a from './company.module.css'
 
 export default function Company({ locale, t }) {
+  const starter = priceGuide.find(item => item.id === 'laser-5')
   const ar = locale === 'ar'
   const isRtl = locale !== 'en'
   const ArrowIcon = isRtl ? ArrowLeft : ArrowRight
@@ -173,12 +176,11 @@ export default function Company({ locale, t }) {
             <p>
               {locale === 'fa' ? (
                 <>
-                  <strong>فان‌تک (FunTec)</strong> بزرگترین مرکز تخصصی{' '}
-                  <strong>خرید تجهیزات شهربازی سرپوشیده و روباز</strong>، سیستم‌های لیزرتگ، اتاق فرار، حریم وحشت و
-                  مجموعه‌های مدرن تفریحی در ایران است. ما با بیش از یک دهه تجربه در مهندسی سازه، الکترونیک تعاملی و
-                  اجرای ده‌ها پروژه موفق کشوری، بهترین کیفیت صنعتی را با مناسب‌ترین{' '}
-                  <strong>لیست قیمت وسایل شهربازی</strong> و گارانتی طلایی بدون واسطه به سرمایه‌گذاران ارائه
-                  می‌دهیم.
+                  برای <strong>خرید تجهیزات شهربازی</strong> از ظرفیت هر بازی شروع کنید. برای رقابت گروهی،
+                  <a href={getUrl(locale, '/products/بسکتبال-شهربازی#gallery')}>نمونهٔ بسکتبال پنج‌نفره</a> و تیراندازی چهارنفره را مقایسه کنید. برای کودکان، بازی آتش‌نشان و بیل مکانیکی
+                  و برای سالن‌های ماجراجویی، اتاق فرار و <a href={getUrl(locale, '/products/لیزر-تگ')}>لیزرتگ</a> را ببینید.
+                  در <a href={getUrl(locale, '/news/لیست-قیمت-تجهیزات-شهربازی-1405#prices')}>راهنمای قیمت ۱۴۰۵</a>،
+                  بازهٔ پکیج لیزرتگ پنج‌نفره {starter.priceFrom.toLocaleString('fa-IR')} تا {starter.priceTo.toLocaleString('fa-IR')} میلیون تومان است. قیمت روز و هزینهٔ نصب را جداگانه استعلام کنید.
                 </>
               ) : locale === 'ar' ? (
                 <>
@@ -254,6 +256,15 @@ export default function Company({ locale, t }) {
 
           <div className={a.guideColumns}>
             <article>
+              <div className={s.crop}>
+                <Photo
+                  alt=""
+                  width={500}
+                  height={280}
+                  src="/kids-club-softplay.webp"
+                  sizes="(max-width:820px) 92vw,30vw"
+                />
+              </div>
               <h4>
                 {locale === 'fa'
                   ? '۱. تجهیزات شهربازی سرپوشیده؛ سودآوری بالا در تمام فصول'
@@ -282,6 +293,15 @@ export default function Company({ locale, t }) {
             </article>
 
             <article>
+              <div className={s.crop}>
+                <Photo
+                  alt=""
+                  width={500}
+                  height={280}
+                  src="/laser-tag-profit-hero.webp"
+                  sizes="(max-width:820px) 92vw,30vw"
+                />
+              </div>
               <h4>
                 {locale === 'fa'
                   ? '۲. سیستم‌های های‌تک و پرهیجان؛ لیزرتگ و اتاق وحشت'
@@ -309,6 +329,15 @@ export default function Company({ locale, t }) {
             </article>
 
             <article>
+              <div className={s.crop}>
+                <Photo
+                  alt=""
+                  width={500}
+                  height={280}
+                  src="/setup-cost-plan.webp"
+                  sizes="(max-width:820px) 92vw,30vw"
+                />
+              </div>
               <h4>
                 {locale === 'fa'
                   ? '۳. گارانتی طلایی، تأمین قطعات و خدمات پس از فروش'
@@ -319,10 +348,9 @@ export default function Company({ locale, t }) {
               <p>
                 {locale === 'fa' ? (
                   <>
-                    بزرگترین ریسک در راه‌اندازی شهربازی، توقف دستگاه‌ها به دلیل نبود قطعات یدکی است.
-                    <strong>کارخانه فان‌تک</strong> با ارائه <strong>۲۴ ماه گارانتی طلایی</strong> و تأمین مستقیم
-                    ۱۰ ساله کلیه قطعات از انبار مرکزی، تضمین می‌کند که مرکز تفریحی شما در روزهای شلوغ و تعطیلات
-                    هرگز دچار توقف کاری نخواهد شد.
+                    مثلاً برای تجهیز یک سالن لیزرتگ ۸۰ تا ۱۰۰ مترمربعی، پکیج پنج‌نفره شامل پنج جلیقه و تفنگ،
+                    سیستم امتیازدهی و نرم‌افزار مدیریت است. در راهنمای قیمت، برای این پکیج <strong>۱۲ ماه گارانتی</strong>
+                    آمده است. پیش از سفارش، پوشش قطعات، هزینهٔ تعمیر و امکان بازدید از نمونهٔ اجراشده را از فروش بپرسید.
                   </>
                 ) : ar ? (
                   'توفر فان تك ضمان المصنع لمدة ٢٤ شهراً وقطع الغيار من المخزون المحلي لمدة عشر سنوات للمساعدة في تقليل فترات التوقف في مواسم الإقبال.'

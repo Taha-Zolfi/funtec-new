@@ -10,14 +10,15 @@ export function specifications(locale, mainProducts) {
           : ar
             ? 'معدات الملاهي الداخلية'
             : 'Indoor Amusement Equipment',
-      image: '/lasertag.webp',
+      image: '/laser-tag-profit-hero.webp',
+      model: 'lasertag-vest',
       specs:
         locale === 'fa'
           ? [
               'جلیقه بی‌سیم فرکانس اختصاصی',
               '۱۶ سناریوی بازی هوشمند',
-              'گارانتی ۲۴ ماهه قطعات',
-              'بازگشت سرمایه < ۶ ماه',
+              'سیستم امتیازدهی',
+              'نرم‌افزار مدیریت',
             ]
           : ar
             ? ['سترات ذكية لاسلكية', '١٦ سيناريو للعب', 'ضمان لمدة ٢٤ شهراً', 'استرداد تقديري خلال ٦ أشهر']
@@ -29,7 +30,8 @@ export function specifications(locale, mainProducts) {
       ...mainProducts.laserMaze,
       category:
         locale === 'fa' ? 'بازی‌های حرکتی و مهارتی' : ar ? 'ألعاب الحركة والمهارة' : 'Agility & Skill Maze',
-      image: '/lasermaze.webp',
+      image: '/laser-maze-detail.webp',
+      model: 'lasermaze-cube',
       specs:
         locale === 'fa'
           ? [
@@ -62,7 +64,8 @@ export function specifications(locale, mainProducts) {
           : ar
             ? 'تجارب الرعب والمغامرة'
             : 'Horror Walkthrough & Escape',
-      image: '/horrorzone.webp',
+      image: '/horror-tunnel-entrance.webp',
+      model: 'horror-mask',
       specs:
         locale === 'fa'
           ? [
@@ -86,6 +89,7 @@ export function specifications(locale, mainProducts) {
       ...mainProducts.horrorCinema,
       category: locale === 'fa' ? 'سینماهای چندبعدی و VR' : ar ? 'سينما متعددة الأبعاد' : 'Multi-D Motion Cinema',
       image: '/horrorcinema.webp',
+      model: 'cinema',
       specs:
         locale === 'fa'
           ? [
@@ -154,7 +158,7 @@ export function videoCopy(locale) {
           { value: '۱۶+', label: 'سناریوی بازی هوشمند', bars: 5 },
           { value: '۱۲۰۰m²', label: 'پوشش رادیویی یکپارچه', bars: 4 },
           { value: '۹۹.۹٪', label: 'پایداری بدون قطعی', bars: 5 },
-          { value: '۲۴ ماه', label: 'گارانتی رسمی کارخانه', bars: 4 },
+          { value: '۱۲ ماه', label: 'گارانتی پکیج پنج‌نفره', bars: 4 },
         ],
         calloutTitle: 'تست و بازدید حضوری در کارخانه یا پروژه',
         calloutSub: 'هماهنگی فوری با کارشناسان فنی برای تست تجهیزات و بررسی نقشهٔ پلان',

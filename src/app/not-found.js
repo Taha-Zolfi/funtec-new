@@ -57,12 +57,12 @@ export default function RootNotFound() {
     <div className="not-found-container" dir="rtl">
       <SpaceBackground />
       <div className="not-found-content">
-        <Link href="/fa" className="logo-link">
+        <Link href="/" className="logo-link">
           <Image src="/logo.png" alt="لوگو فان تک" width={160} height={51} priority />
         </Link>
         <h1 className="title">404</h1>
         <p className="message">صفحه‌ای که به دنبال آن بودید پیدا نشد</p>
-        <Link href="/fa" className="action-btn">
+        <Link href="/" className="action-btn">
           بازگشت به صفحه اصلی
         </Link>
       </div>

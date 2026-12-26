@@ -11,8 +11,8 @@ export default function ArenaFilm({ title }) {
     let visible = false
     function sync() {
       if (!visible || document.hidden || reduced.matches) {
-        video.pause()
-      } else if (!manuallyPaused && !navigator.connection?.saveData) {
+        if (!video.paused) video.pause()
+      } else if (video.paused && !manuallyPaused && !navigator.connection?.saveData) {
         video.play().catch(() => {}) // The controls remain available if autoplay is blocked.
       }
     }

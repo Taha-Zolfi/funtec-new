@@ -1,120 +1,163 @@
+import { notFound } from 'next/navigation'
 import { getCatalogue } from '@/lib/catalogue'
-import Products from './Products'
-import initTranslations from '../../i18n'
-import TranslationsProvider from '../../components/TranslationsProvider'
-import Navbar2 from '../home2/Navbar2'
 import { getProductsData } from '@/lib/data'
-import { siteUrl, getUrl } from '@/lib/utils'
-import Script from 'next/script'
+import { serializeJsonLd } from '@/lib/serializeJsonLd'
+import { siteUrl, getUrl, productSlug } from '@/lib/utils'
+import { copy } from '../_landing/copy'
+import Header from '../_landing/Header'
+import base from '../_landing/landing.module.css'
+import { faqs } from './guide'
+import { labels } from './copy'
+import Products from './Products'
 
+export const revalidate = 3600
+export const viewport = { themeColor: '#060711' }
+export function generateStaticParams() {
+  return Object.keys(labels).map((locale) => ({ locale }))
+}
+
+const path = '/products'
+const address = (locale) => siteUrl + getUrl(locale, path)
 export async function generateMetadata({ params }) {
   const { locale } = await params
-
-  // استراتژی سئو: تبدیل صفحه محصولات به "صفحه پیلار" برای خرید و قیمت
-  const titles = {
-    fa: 'خرید دستگاه بازی گروهی و تجهیزات شهربازی | لیست قیمت ۱۴۰۵',
-    en: 'Buy Group Game Machines & Amusement Park Equipment | 2026 Price List',
-    ar: 'شراء آلات الألعاب الجماعية ومعدات الملاهي | قائمة أسعار 2026'
-  }
-
-  const descriptions = {
-    fa: 'بزرگترین مرکز فروش و خرید دستگاه بازی گروهی و تجهیزات شهربازی سرپوشیده. مشاهده قیمت انواع بازی های گروهی شهربازی و تفریحات تیمی با گارانتی فان‌تک.',
-    en: 'Leading supplier for group game machines and indoor amusement equipment. Check prices for team games and group activities with FunTec warranty.',
-    ar: 'المورد الرائد لآلات الألعاب الجماعية ومعدات الملاهي الداخلية. تحقق من أسعار الألعاب الجماعية والأنشطة الجماعية بضمان فان تك.'
-  }
-
-  const canonical = `${siteUrl}${getUrl(locale, '/products')}`
-
+  if (!Object.hasOwn(labels, locale)) notFound()
+  const title = {
+    fa: 'خرید تجهیزات شهربازی و دستگاه بازی گروهی | قیمت کارخانه',
+    en: 'Amusement Park Equipment & Group Games | Product Catalogue',
+    ar: 'معدات الملاهي والألعاب الجماعية | كتالوج المنتجات',
+  }[locale]
+  const description = labels[locale].intro
+  const images = [{ url: '/laser-tag-profit-hero.webp', width: 1408, height: 768, alt: labels[locale].title }]
   return {
-    title: titles[locale] || titles.fa,
-    description: descriptions[locale] || descriptions.fa,
-    keywords: locale === 'fa'
-      ? ['بازی های گروهی شهربازی', 'تجهیزات شهربازی', 'خرید دستگاه بازی گروهی', 'قیمت دستگاه بازی گروهی', 'تولید کننده تجهیزات شهربازی', 'وسایل شهربازی سرپوشیده', 'لیست قیمت تجهیزات شهربازی']
-      : ['buy group game machines', 'amusement park equipment', 'playground equipment prices'],
-    openGraph: {
-      title: titles[locale] || titles.fa,
-      description: descriptions[locale] || descriptions.fa,
-      type: 'website',
-      locale: locale === 'fa' ? 'fa_IR' : locale === 'en' ? 'en_US' : 'ar_SA',
-      url: canonical,
-      images: [
-        {
-          url: 'https://funtec.ir/products-og.jpg',
-          width: 1200,
-          height: 630,
-          alt: 'Funtec Product Catalog',
-        }
-      ]
-    },
+    title,
+    description,
+    robots: { index: locale === 'fa', follow: true, googleBot: { 'max-image-preview': 'large' } },
     alternates: {
-      canonical: canonical,
-      languages: {
-        'fa-IR': `${siteUrl}/products`,
-        'en-US': `${siteUrl}/en/products`,
-        'ar-AE': `${siteUrl}/ar/products`,
-      },
-    }
+      canonical: address(locale),
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      siteName: 'FunTec',
+      locale: { fa: 'fa_IR', en: 'en_US', ar: 'ar_SA' }[locale],
+      url: address(locale),
+      images,
+    },
+    twitter: { card: 'summary_large_image', title, description, images },
   }
 }
 
-export const revalidate = 3600
+async function getItems(locale, catalogue) {
+  let rows = []
+  if (process.env.DATABASE_URL) {
+    try {
+      rows = await getProductsData({ locale })
+    } catch (error) {
+      console.warn('Using bundled product catalogue', error.message)
+    }
+  }
+  const defaults = new Map(catalogue.map((item) => [item.slug, item]))
+  const selected = new Map()
+  for (const row of rows.length ? rows : catalogue) {
+    if (/اسلپر|هند ?اسپید|ایرهاکی/.test(row.name)) continue
+    const slug = productSlug(String(row.slug || row.id))
+    if (selected.has(slug) && slug !== row.slug) continue
+    const fallback = defaults.get(slug)
+    const comingSoon = row.name?.includes('آتش نشان')
+    selected.set(slug, {
+      slug,
+      name: row.name || fallback?.name || slug.replaceAll('-', ' '),
+      short_description: row.short_description || fallback?.short_description || '',
+      image: row.images?.[0] || fallback?.images[0] || '/seo-hero.webp',
+      category: fallback?.category || 'active',
+      color: fallback?.color || '#89b9ff',
+      href: comingSoon ? null : getUrl(locale, path + '/' + encodeURIComponent(slug)),
+    })
+  }
+  return [...selected.values()]
+}
 
-const i18nNamespaces = ['common', 'products']
-
-export async function generateStaticParams() {
-  const supportedLngs = ['fa', 'en', 'ar']
-  return supportedLngs.map((lang) => ({ locale: lang }))
+function schema(locale, products) {
+  const url = address(locale)
+  const nav = copy[locale].nav
+  const items = products
+    .filter((p) => p.href)
+    .map(({ href, name }, i) => ({ '@type': 'ListItem', position: i + 1, name, url: siteUrl + href }))
+  const trail = {
+    '@type': 'BreadcrumbList',
+    '@id': url + '#breadcrumb',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: nav.home, item: siteUrl + getUrl(locale, '/') },
+      { '@type': 'ListItem', position: 2, name: nav.products, item: url },
+    ],
+  }
+  const graph = [
+    trail,
+    {
+      '@type': 'CollectionPage',
+      url,
+      name: nav.products,
+      description: labels[locale].intro,
+      inLanguage: locale,
+      breadcrumb: { '@id': trail['@id'] },
+      mainEntity: { '@type': 'ItemList', numberOfItems: items.length, itemListElement: items },
+    },
+  ]
+  if (locale === 'fa')
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    })
+  return { '@context': 'https://schema.org', '@graph': graph }
 }
 
 export default async function ProductsPage({ params }) {
   const { locale } = await params
-  const { resources } = await initTranslations(locale, i18nNamespaces)
-
-  let productsData = []
-  try {
-    if (process.env.DATABASE_URL) productsData = await getProductsData({ locale })
-  } catch (error) {
-    console.error("Error fetching products on server:", error.message)
-  }
-
-  if (!productsData.length) productsData = getCatalogue(locale)
-
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": locale === 'fa' ? "خانه" : locale === 'en' ? "Home" : "الرئيسية",
-        "item": `${siteUrl}${getUrl(locale, '')}`
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": locale === 'fa' ? "محصولات" : locale === 'en' ? "Products" : "المنتجات",
-        "item": `${siteUrl}${getUrl(locale, '/products')}`
-      }
-    ]
-  }
-
+  if (!Object.hasOwn(labels, locale)) notFound()
+  const catalogue = getCatalogue(locale)
+  const [
+    items,
+    {
+      default: { list },
+    },
+  ] = await Promise.all([getItems(locale, catalogue), import('@/locales/' + locale + '/products.json')])
+  const t = copy[locale]
   return (
-    <TranslationsProvider
-      namespaces={i18nNamespaces}
-      locale={locale}
-      resources={resources}
-    >
-      <main className="products-main-layout">
-        <Script
-          id="breadcrumb-schema"
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(breadcrumbSchema)
-          }}
-        />
-        <Navbar2 locale={locale} />
-        <Products initialProducts={productsData} locale={locale} />
-      </main>
-    </TranslationsProvider>
+    <div className={base.page} id="top">
+      <link
+        rel="preload"
+        href="/fonts/YekanBakh-Black.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <link
+        rel="preload"
+        href="/fonts/YekanBakh-Regular.woff2"
+        as="font"
+        type="font/woff2"
+        crossOrigin="anonymous"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema(locale, items)) }}
+      />
+      <a className={base.skip} href="#main">
+        {t.skip}
+      </a>
+      <Header
+        locale={locale}
+        nav={t.nav}
+        currentPath={path}
+        featured={t.featured}
+        products={[catalogue[0], catalogue[1], catalogue[2], catalogue[6]]}
+      />
+      <Products locale={locale} items={items} list={list} />
+    </div>
   )
 }

@@ -7,7 +7,7 @@ import ProductDetail from '../ProductDetail';
 import Navbar2 from '../../home2/Navbar2';
 import ProductPageShell from '@/app/admin/components/ProductPageShell';
 import { getProductData, getProductsWithSlugs } from '@/lib/data';
-import { siteUrl, getUrl } from '@/lib/utils';
+import { siteUrl, getUrl, productSlug, canonicalUrl } from '@/lib/utils';
 import { getDb } from '@/lib/db';
 
 async function getHeroSlides(pageSlug, locale) {
@@ -33,7 +33,7 @@ async function getHeroSlides(pageSlug, locale) {
   }
 }
 
-// Import Client Components directly
+import Detail from '../_detail/Detail'
 import LaserTagPage from '../لیزر-تگ/LaserTagPage';
 import LaserMazePage from '../لیزر-ماز/LaserMazePage';
 import HorrorZonePage from '../حریم-وحشت/HorrorZonePage';
@@ -54,20 +54,19 @@ import { generateMetadata as generateHorrorCinemaMetadata } from '../سینما-
 import { generateMetadata as generateEscapeRoomMetadata } from '../اتاق-فرار/page';
 import { generateMetadata as generateAtashneshanMetadata } from '../آتش-نشان/page';
 import { generateMetadata as generateKidsPlayMetadata } from '../خانه-کودک/page';
-import { generateMetadata as generateExcavatorMetadata } from '../بیل-مکانیکی/product-metadata';
+import { generateMetadata as generateExcavatorMetadata } from '../بیل-مکانیکی/page';
 import { generateMetadata as generateShootingGameFourPlayerMetadata } from '../تیراندازی-چهار-نفره/page';
 import { generateMetadata as generateFunTouchMetadata } from '../فان-تاچ/page';
 import { generateMetadata as generateBasketballArenaMetadata } from '../بسکتبال-شهربازی/page';
 
 const i18nNamespaces = ['common', 'home', 'products', 'contact'];
-const basketballSlug = 'بسکتبال-شهربازی';
-const legacyBasketballSlugs = new Set(['فلای-بال', 'فلاي-بال', 'fall-ball', 'fly-ball']);
 
 // Fallback so product pages self-heal even if an on-demand revalidate is missed.
 // Admin edits trigger immediate revalidation via the products API routes.
 export const revalidate = 3600;
 
 export async function generateStaticParams() {
+  if (!process.env.DATABASE_URL) return []
   try {
     const products = await getProductsWithSlugs();
     const supportedLngs = ['fa', 'en', 'ar'];
@@ -117,7 +116,7 @@ export async function generateMetadata(props) {
     };
   }
 
-  const productUrl = `${siteUrl}${getUrl(locale, `/products/${slug}`)}`;
+  const productUrl = canonicalUrl(locale, '/products/' + encodeURIComponent(product.slug || product.id));
 
   const productImage = product.images && product.images.length > 0
     ? (product.images[0].startsWith('http') ? product.images[0] : `${siteUrl}${product.images[0]}`)
@@ -144,12 +143,7 @@ export async function generateMetadata(props) {
     description: optimizedDescription,
     keywords: keywords,
     alternates: {
-      canonical: getUrl(locale, `/products/${slug}`),
-      languages: {
-        'fa-IR': `/products/${slug}`,
-        'en-US': `/en/products/${slug}`,
-        'ar-AE': `/ar/products/${slug}`,
-      },
+      canonical: productUrl,
     },
     openGraph: {
       title: `${translation.name} | فان تک`,
@@ -183,10 +177,10 @@ export async function generateMetadata(props) {
       images: [productImage],
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
@@ -202,8 +196,8 @@ export default async function ProductDetailsPage(props) {
   const slug = decodeURIComponent(rawSlug);
 
   // Preserve existing links while consolidating the product under its search-friendly URL.
-  if (legacyBasketballSlugs.has(slug)) {
-    permanentRedirect(`/${locale}/products/${encodeURIComponent(basketballSlug)}`);
+  if (productSlug(slug) !== slug) {
+    permanentRedirect(getUrl(locale, `/products/${encodeURIComponent(productSlug(slug))}`));
   }
 
   const { resources } = await initTranslations(locale, i18nNamespaces);
@@ -224,12 +218,9 @@ export default async function ProductDetailsPage(props) {
       locale={locale}
       resources={resources}
     >
-      <main className="productdetail2-page-container">
-        <Navbar2 locale={locale} />
-        <ProductPageShell slug={slug} locale={locale}>
-          <Component locale={locale} slides={heroSlides} />
-        </ProductPageShell>
-      </main>
+      <Detail slug={slug} locale={locale}>
+        <Component locale={locale} slides={heroSlides} />
+      </Detail>
     </TranslationsProvider>
   );
 
@@ -247,18 +238,10 @@ export default async function ProductDetailsPage(props) {
 
   const product = await getProductData(slug);
 
-  if (!product) {
+  if (!product || !(product.translations?.[locale]?.name || product.translations?.fa?.name)) {
     notFound();
   }
 
-  if (product?.custom_page_path) {
-    const customPath = `/${locale}${product.custom_page_path}`;
-    const currentPath = `/${locale}/products/${slug}`;
-
-    if (customPath !== currentPath && !customPath.endsWith(slug)) {
-      // redirect(customPath);
-    }
-  }
 
   return (
     <TranslationsProvider
@@ -269,7 +252,7 @@ export default async function ProductDetailsPage(props) {
       <main className="productdetail2-page-container">
         <Navbar2 locale={locale} />
         <ProductPageShell slug={slug} locale={locale}>
-          <ProductDetail product={product} />
+          <ProductDetail product={product} locale={locale} />
         </ProductPageShell>
       </main>
     </TranslationsProvider>

@@ -1,13 +1,17 @@
 import HorrorCinemaPage from './HorrorCinemaPage'
 import initTranslations from '../../../i18n'
 import TranslationsProvider from '../../../components/TranslationsProvider'
-import Navbar2 from '../../home2/Navbar2'
+import Detail, { detailMetadata } from '../_detail/Detail'
 import { siteUrl, getUrl } from '@/lib/utils'
-import ProductPageShell from '@/app/admin/components/ProductPageShell'
 
 const i18nNamespaces = ['common', 'home', 'products']
 
 export async function generateMetadata({ params }) {
+  const { locale } = await params
+  return detailMetadata(locale, 'سینما-وحشت', await originalMetadata({ params }))
+}
+
+async function originalMetadata({ params }) {
   const { locale } = await params
 
   const metadata = {
@@ -36,11 +40,6 @@ export async function generateMetadata({ params }) {
     keywords: meta.keywords,
     alternates: {
       canonical: getUrl(locale, '/products/سینما-وحشت'),
-      languages: {
-        'fa-IR': '/products/سینما-وحشت',
-        'en-US': '/en/products/سینما-وحشت',
-        'ar-AE': '/ar/products/سینما-وحشت',
-      },
     },
     openGraph: {
       title: meta.title,
@@ -65,10 +64,10 @@ export async function generateMetadata({ params }) {
       images: ['/horrorcinema.webp'],
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
@@ -95,10 +94,9 @@ export default async function HorrorCinemaProductPage({ params }) {
       locale={locale}
       resources={resources}
     >
-      <Navbar2 locale={locale} />
-      <ProductPageShell slug="سینما-وحشت" locale={locale}>
+      <Detail slug="سینما-وحشت" locale={locale}>
         <HorrorCinemaPage locale={locale} />
-      </ProductPageShell>
+      </Detail>
     </TranslationsProvider>
   )
 }

@@ -1,13 +1,17 @@
 import LaserMazePage from './LaserMazePage'
 import initTranslations from '../../../i18n'
 import TranslationsProvider from '../../../components/TranslationsProvider'
-import Navbar2 from '../../home2/Navbar2'
+import Detail, { detailMetadata } from '../_detail/Detail'
 import { siteUrl, getUrl } from '@/lib/utils'
-import ProductPageShell from '@/app/admin/components/ProductPageShell'
 
 const i18nNamespaces = ['common', 'home', 'products']
 
 export async function generateMetadata({ params }) {
+  const { locale } = await params
+  return detailMetadata(locale, 'لیزر-ماز', await originalMetadata({ params }))
+}
+
+async function originalMetadata({ params }) {
   const { locale } = await params
 
   const metadata = {
@@ -36,11 +40,6 @@ export async function generateMetadata({ params }) {
     keywords: meta.keywords,
     alternates: {
       canonical: getUrl(locale, '/products/لیزر-ماز'),
-      languages: {
-        'fa-IR': '/products/لیزر-ماز',
-        'en-US': '/en/products/لیزر-ماز',
-        'ar-AE': '/ar/products/لیزر-ماز',
-      },
     },
     openGraph: {
       title: meta.title,
@@ -65,10 +64,10 @@ export async function generateMetadata({ params }) {
       images: ['/lasermaze.webp'],
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',
@@ -95,10 +94,9 @@ export default async function LaserMazeProductPage({ params }) {
       locale={locale}
       resources={resources}
     >
-      <Navbar2 locale={locale} />
-      <ProductPageShell slug="لیزر-ماز" locale={locale}>
+      <Detail slug="لیزر-ماز" locale={locale}>
         <LaserMazePage locale={locale} />
-      </ProductPageShell>
+      </Detail>
     </TranslationsProvider>
   )
 }

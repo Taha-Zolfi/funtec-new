@@ -1,45 +1,43 @@
-import React from 'react';
-import './DeveloperFooter.css';
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react'
+import './DeveloperFooter.css'
 
-const DeveloperFooter = ({ locale = 'fa' }) => {
-    const isRtl = locale === 'fa' || locale === 'ar';
+const credits = {
+  fa: { text: 'طراحی و توسعه توسط', name: 'طاها زلفی' },
+  en: { text: 'Designed & Developed by', name: 'Taha Zolfi' },
+  ar: { text: 'تصميم وتطوير', name: 'طاها زلفی' },
+}
 
-    // Translations
-    const content = {
-        fa: {
-            text: 'طراحی و توسعه توسط',
-            name: 'طاها زلفی'
-        },
-        en: {
-            text: 'Designed & Developed by',
-            name: 'Taha Zolfi'
-        },
-        ar: {
-            text: 'تم التصميم والتطوير بواسطة',
-            name: 'طاها زلفی'
-        }
-    };
+export default function DeveloperFooter({ locale = 'fa' }) {
+  const { text, name } = credits[locale] || credits.fa
+  const Arrow = locale === 'en' ? ArrowUpRight : ArrowUpLeft
 
-    const t = content[locale] || content.fa;
-
-    return (
-        <footer className={`pp-dev-bottom-signature ${isRtl ? 'is-rtl' : 'is-ltr'}`}>
-            <div className="pp-dev-container">
-                <div className="pp-dev-wrapper">
-                    <p className="pp-dev-signature-text">
-                        {t.text}
-                        <span className="pp-dev-name-link">
-                            {t.name}
-                        </span>
-                    </p>
-                    <span className="pp-dev-dot"></span>
-                    <a href="tel:09046116920" className="pp-dev-contact-link">
-                        0904 611 6920
-                    </a>
-                </div>
-            </div>
-        </footer>
-    );
-};
-
-export default DeveloperFooter;
+  return (
+    <div className="pp-dev-bottom-signature">
+      <a
+        className="pp-dev-portfolio"
+        href="https://taha-zolfi.github.io/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <svg
+          className="pp-dev-mark"
+          viewBox="0 0 60 32"
+          width="36"
+          height="20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M1 3h25v6h-9v20h-7V9H1zM29 3h23v5L37.5 23H52v6H28v-5L42.5 9H29z" />
+          <path d="M54 23h6v6h-6z" fill="#60ffac" />
+        </svg>
+        <span className="pp-dev-credit">
+          {text}{' '}
+          <strong>
+            {name}
+            <Arrow size={15} strokeWidth={2.2} aria-hidden="true" />
+          </strong>
+        </span>
+      </a>
+    </div>
+  )
+}

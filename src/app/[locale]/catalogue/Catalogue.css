@@ -21,7 +21,7 @@
 
 /* Background layers */
 .bg-wrap {
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: 0;
     pointer-events: none;
@@ -106,7 +106,7 @@
 }
 
 .spotlight {
-    position: fixed;
+    position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;

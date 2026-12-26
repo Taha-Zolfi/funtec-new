@@ -1,13 +1,17 @@
 import FunTouchPage from './FunTouchPageRedesign'
 import initTranslations from '../../../i18n'
 import TranslationsProvider from '../../../components/TranslationsProvider'
-import Navbar2 from '../../home2/Navbar2'
+import Detail, { detailMetadata } from '../_detail/Detail'
 import { getUrl } from '@/lib/utils'
-import ProductPageShell from '@/app/admin/components/ProductPageShell'
 
 const i18nNamespaces = ['common', 'home', 'products']
 
 export async function generateMetadata({ params }) {
+  const { locale } = await params
+  return detailMetadata(locale, 'فان-تاچ', await originalMetadata({ params }))
+}
+
+async function originalMetadata({ params }) {
     const { locale } = await params
 
     const metadata = {
@@ -36,11 +40,6 @@ export async function generateMetadata({ params }) {
         keywords: meta.keywords,
         alternates: {
             canonical: getUrl(locale, '/products/فان-تاچ'),
-            languages: {
-                'fa-IR': '/products/فان-تاچ',
-                'en-US': '/en/products/فان-تاچ',
-                'ar-AE': '/ar/products/فان-تاچ',
-            },
         },
         openGraph: {
             title: meta.title,
@@ -60,10 +59,9 @@ export default async function FunTouchProductPage({ params }) {
 
     return (
         <TranslationsProvider namespaces={i18nNamespaces} locale={locale} resources={resources}>
-            <Navbar2 locale={locale} />
-            <ProductPageShell slug="فان-تاچ" locale={locale}>
+            <Detail slug="فان-تاچ" locale={locale}>
                 <FunTouchPage locale={locale} />
-            </ProductPageShell>
+            </Detail>
         </TranslationsProvider>
     )
 }

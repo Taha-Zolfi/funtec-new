@@ -1,5 +1,6 @@
 "use client"
 
+import { getUrl } from '@/lib/utils'
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -107,7 +108,7 @@ const ServicesSection = ({ locale = 'fa' }) => {
                   {services.slice(0, 6).map((service) => (
                     <Link 
                       key={service.id} 
-                      href={`/${locale}/services/${service.id}`}
+                      href={getUrl(locale, `/services/${service.id}`)}
                       className="service-item"
                     >
                       {service.images && (
@@ -127,7 +128,7 @@ const ServicesSection = ({ locale = 'fa' }) => {
                 </div>
                 {services.length > 6 && (
                   <div className="services-actions">
-                    <Link href={`/${locale}/services`} className="view-all-services-button">
+                    <Link href={getUrl(locale, `/services`)} className="view-all-services-button">
                       مشاهده همه خدمات
                     </Link>
                   </div>

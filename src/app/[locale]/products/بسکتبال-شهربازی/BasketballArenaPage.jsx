@@ -1,410 +1,405 @@
-"use client"
-
-import { useEffect, useMemo, useState } from 'react'
-import Image from 'next/image'
-import Link from 'next/link'
 import {
+  Download,
+  ArrowDownLeft,
   ArrowLeft,
-  ArrowUpLeft,
-  Check,
-  ChevronDown,
   ChevronLeft,
-  ChevronRight,
-  CircleGauge,
-  Clock3,
-  Grid3X3,
-  Monitor,
-  Phone,
-  RotateCcw,
-  Ruler,
-  ShieldCheck,
-  Sparkles,
-  Trophy,
+  House,
   UsersRound,
+  Monitor,
   Weight,
-  X,
+  Gamepad2,
+  Phone,
+  MessageCircle,
+  Plus,
+  Ruler,
+  Check,
+  MoveUpLeft,
 } from 'lucide-react'
-import PhoneModal from '@/app/components/PhoneModal/PhoneModal'
-import { comparisonRows, faqs, scenarios, seoSections } from './basketballContent'
-import styles from './BasketballArenaPage.module.css'
+import { getUrl } from '@/lib/utils'
+import { serializeJsonLd } from '@/lib/serializeJsonLd'
+import Sales from '../Sales'
+import { checklist, comparison, questions, photos } from './basketballContent'
+import { Gallery, Playbook, Measure, SalesEstimate } from './Court'
+import s from './BasketballArenaPage.module.css'
 
-const scenarioIcons = {
-  'tic-tac-toe': Grid3X3,
-  countdown: Clock3,
-  colors: Sparkles,
-  timed: CircleGauge,
-}
-
-const galleryItems = [
-  { src: '/bb1.webp', alt: 'نمای روبه رو از دربی بسکتبال فلای بال پنج نفره فان تک', label: 'میدان پنج نفره' },
-  { src: '/bb2.webp', alt: 'نمای جانبی دستگاه بسکتبال گروهی فلای بال', label: 'بدنه تمام فلز' },
-  { src: '/bb3.webp', alt: 'نمای نزدیک از لاین های رنگی بسکتبال فلای بال', label: 'لاین های رقابت' },
-  { src: '/bb4.webp', alt: 'دربی بسکتبال فلای بال در محیط شهربازی', label: 'حضور در مجموعه' },
+const facts = [
+  [UsersRound, '۵ بازیکن', 'به‌صورت هم‌زمان', '#ff834b'],
+  [Gamepad2, '۴ حالت بازی', 'روی یک دستگاه', '#ff5e91'],
+  [Monitor, 'نمایشگر مرکزی', 'نتیجهٔ هر پنج نفر', '#59d9ff'],
+  [Weight, 'بیش از ۱ تن', 'فلز در سازه', '#8deda2'],
 ]
-
-const lanes = [
-  { label: 'لاین زرد', accent: 'amber' },
-  { label: 'لاین قرمز', accent: 'red' },
-  { label: 'لاین صورتی', accent: 'magenta' },
-  { label: 'لاین سبز', accent: 'green' },
-  { label: 'لاین آبی', accent: 'blue' },
-]
-
-function localizedPath(locale, path) {
-  return locale === 'fa' ? path : `/${locale}${path}`
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(([name, text]) => ({
+    '@type': 'Question',
+    name,
+    acceptedAnswer: { '@type': 'Answer', text },
+  })),
 }
+const request =
+  'سلام، برای خرید دستگاه بسکتبال شهربازی فلای‌بال پنج‌نفره، قیمت روز، هزینه حمل و نصب و شرایط خدمات را می‌خواهم.\nشهر و طبقه محل نصب: \nابعاد فضای آزاد: '
+const whatsapp = 'https://wa.me/989194609590?text=' + encodeURIComponent(request)
 
-export default function BasketballArenaPage({ locale = 'fa' }) {
-  const [activeScenario, setActiveScenario] = useState(scenarios[0].id)
-  const [openFaq, setOpenFaq] = useState(null)
-  const [showPhoneModal, setShowPhoneModal] = useState(false)
-  const [scores, setScores] = useState([0, 0, 0, 0, 0])
-  const [activeGallery, setActiveGallery] = useState(null)
-  const [dimensionUnit, setDimensionUnit] = useState('cm')
-  const currentScenario = useMemo(
-    () => scenarios.find((scenario) => scenario.id === activeScenario) || scenarios[0],
-    [activeScenario]
-  )
-
-  useEffect(() => {
-    if (activeGallery === null) return undefined
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') setActiveGallery(null)
-      if (event.key === 'ArrowLeft') setActiveGallery((current) => (current + 1) % galleryItems.length)
-      if (event.key === 'ArrowRight') setActiveGallery((current) => (current - 1 + galleryItems.length) % galleryItems.length)
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [activeGallery])
-
-  const addScore = (index) => {
-    setScores((current) => current.map((score, scoreIndex) => scoreIndex === index ? score + 1 : score))
-  }
-
-  const dimensions = dimensionUnit === 'cm'
-    ? ['۲۷۰', '۳۲۰', '۲۹۰']
-    : ['۲٫۷', '۳٫۲', '۲٫۹']
-
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'دربی بسکتبال فلای بال پنج نفره',
-    description: 'دستگاه بسکتبال شهربازی پنج نفره با بدنه تمام فلز، بیش از یک تن فلز، مانیتور مرکزی و چهار سناریوی بازی.',
-    image: galleryItems.map((item) => `https://funtec.ir${item.src}`),
-    brand: { '@type': 'Brand', name: 'فان تک' },
-    category: 'تجهیزات شهربازی و بازی گروهی',
-    additionalProperty: [
-      { '@type': 'PropertyValue', name: 'تعداد بازیکن', value: '۵ نفر هم زمان' },
-      { '@type': 'PropertyValue', name: 'جنس بدنه', value: 'تمام فلز' },
-      { '@type': 'PropertyValue', name: 'وزن سازه', value: 'بیش از یک تن فلز' },
-      { '@type': 'PropertyValue', name: 'ابعاد', value: '۲۷۰ × ۳۲۰ × ۲۹۰ سانتی متر' },
-      { '@type': 'PropertyValue', name: 'سناریوهای بازی', value: 'دوز، شمارش معکوس، رنگ ها، تایم دار' },
-    ],
-  }
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  }
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'فان تک', item: 'https://funtec.ir/' },
-      { '@type': 'ListItem', position: 2, name: 'محصولات', item: 'https://funtec.ir/products' },
-      { '@type': 'ListItem', position: 3, name: 'دربی بسکتبال فلای بال', item: 'https://funtec.ir/products/بسکتبال-شهربازی' },
-    ],
-  }
-
+function Kicker({ children }) {
   return (
-    <main className={styles.page} dir="rtl">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+    <div className={s.kicker}>
+      <i aria-hidden="true" />
+      {children}
+    </div>
+  )
+}
 
-      <section className={styles.hero} aria-labelledby="basketball-title">
-        <Image
-          src="/bb1.webp"
-          alt="دربی بسکتبال فلای بال فان تک با پنج لاین بازی"
-          fill
-          priority
-          sizes="100vw"
-          className={styles.heroImage}
+function Hero({ locale }) {
+  return (
+    <div className={s.opening} id="product">
+      <div className={s.lead}>
+        <div className={s.scene}>
+          <img
+            src="/images/products/fly-ball.webp"
+            srcSet="/images/products/fly-ball-small.webp 850w, /images/products/fly-ball.webp 1402w"
+            sizes="(max-width: 800px) 100vw, (min-width: 1550px) 865px, 56vw"
+            width="1402"
+            height="1122"
+            fetchPriority="high"
+            alt="رندر دستگاه بسکتبال شهربازی فلای‌بال با پنج سبد و تابلو امتیاز رنگی"
+          />
+        </div>
+        <div className={s.pitch}>
+          <nav className={s.crumbs} aria-label="مسیر صفحه">
+            <a href={getUrl(locale, '/')} aria-label="خانه">
+              <House size={16} />
+            </a>
+            <ChevronLeft size={13} />
+            <a href={getUrl(locale, '/products')}>محصولات</a>
+            <ChevronLeft size={13} />
+            بسکتبال شهربازی
+          </nav>
+          <div className={s.wordmark} dir="ltr">
+            <i />
+            FLY BALL <span> / </span> 5 PLAYER ARCADE
+          </div>
+          <h1>
+            دستگاه بسکتبال شهربازی <span>فلای‌بال</span>
+          </h1>
+          <p>
+            پنج نفر کنار هم، هر نفر پشت یک سبد. در دربی بسکتبال فان‌تک، امتیاز هر پنج بازیکن روی یک نمایشگر
+            بالا می‌رود و یک پرتاب می‌تواند برنده را عوض کند.
+          </p>
+          <div className={s.actions}>
+            <a href="#price" className={s.hot}>
+              قیمت و خرید <ArrowDownLeft size={21} />
+            </a>
+            <a href="#gallery" className={s.ghost}>
+              <span className={s.mini}>
+                <img
+                  src="/images/products/fly-ball-icon.webp"
+                  width="40"
+                  height="32"
+                  alt=""
+                  fetchPriority="low"
+                />
+              </span>
+              عکس‌های واقعی
+            </a>
+          </div>
+        </div>
+      </div>
+      <dl id="overview" className={s.facts}>
+        {facts.map(([Icon, value, label, color]) => (
+          <div key={label} style={{ '--lane': color }}>
+            <dt>
+              <Icon aria-hidden="true" size={29} strokeWidth={1.6} />
+              {label}
+            </dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  )
+}
+
+function Pricing({ locale }) {
+  return (
+    <section className={s.price} id="price" data-block="quote">
+      <div className={s.split}>
+        <div>
+          <Kicker>راهنمای خرید</Kicker>
+          <h2>
+            قیمت دستگاه بسکتبال شهربازی <em>شامل چه چیزهایی است؟</em>
+          </h2>
+          <p>
+            برای مقایسه قیمت، اول مشخص کنید پیشنهاد فروشنده برای یک سبد است یا برای یک بازی گروهی کامل.
+            فلای‌بال پنج لاین، پنج سبد و نمایشگر مشترک را روی یک سازه دارد.
+          </p>
+          <p>
+            اگر دو پیشنهاد را کنار هم می‌گذارید، از هر دو فروشنده بخواهید مبلغ نهایی دستگاه را تا محل استفاده
+            در سالن بنویسند.
+          </p>
+          <a className={s.link} href="#compare-models">
+            مقایسه با بسکتبال تک‌سبد <ArrowLeft size={18} />
+          </a>
+        </div>
+        <div className={s.ticket}>
+          <div className={s.ticketTop}>
+            <b>استعلام قیمت روز فلای‌بال</b>
+            <span dir="ltr">
+              FLY BALL <i>05</i>
+            </span>
+          </div>
+          <p>شهر، طبقه و ابعاد محل نصب را بفرستید و این سه مورد را جداگانه استعلام کنید.</p>
+          <ul>
+            {[
+              'قیمت دستگاه و اقلام همراه، از جمله توپ‌ها',
+              'هزینه بارگیری، حمل، تخلیه و نصب در سالن',
+              'اتصال به سیستم پرداخت و شرایط خدمات',
+            ].map((t) => (
+              <li key={t}>
+                <Check size={18} />
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className={s.tear} />
+          <div className={s.ctas}>
+            <a className={s.hot} href={whatsapp} target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={20} />
+              استعلام در واتساپ
+            </a>
+            <Sales locale={locale} />
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function Guide() {
+  return (
+    <>
+      <section id="compare-models" data-block="models-table" className={s.compare}>
+        <img
+          className={s.leather}
+          src="/images/products/fly-ball-leather.webp"
+          loading="lazy"
+          alt=""
+          width="900"
+          height="900"
         />
-        <div className={styles.heroShade} />
-        <div className={styles.laneRail} aria-hidden="true"><i /><i /><i /><i /><i /></div>
-        <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
-            <div className={styles.eyebrow}><span>FLY BALL / 5 LANE</span><b>محصول سفارشی فان تک</b></div>
-            <h1 id="basketball-title"><span>دربی بسکتبال پنج نفره</span><em>فلای بال</em></h1>
-            <p className={styles.heroLead}>
-              پنج بازیکن، پنج لاین مستقل و یک نتیجه مشترک روی مانیتور مرکزی. سازه تمام فلز با چهار سناریوی بازی.
+        <div className={s.split} id="comparison">
+          <div>
+            <Kicker>انتخاب مدل</Kicker>
+            <h2>
+              یک سبد کافی است <em>یا پنج سبد کنار هم؟</em>
+            </h2>
+            <p id="audience">
+              در یک عصر شلوغ، صف بازی‌ها را در سالن خودتان زیر نظر بگیرید. چند نفر تنها بازی می‌کنند و چند
+              گروه منتظر می‌مانند تا دوستشان پرتاب کند؟ اگر مشتری‌ها بیشتر تکی بازی می‌کنند یا فضای سالن
+              پراکنده است، مدل تک‌سبد می‌تواند انتخاب بهتری باشد.
             </p>
-            <div className={styles.heroActions}>
-              <button type="button" className={styles.primaryAction} onClick={() => setShowPhoneModal(true)}>
-                <Phone size={18} /> مشاوره و جانمایی
-              </button>
-              <a href="#scenarios" className={styles.textAction}>چهار سناریوی بازی <ArrowLeft size={18} /></a>
-            </div>
-            <dl className={styles.heroFacts}>
-              <div><dt>PLAYERS</dt><dd>۵ نفر هم زمان</dd></div>
-              <div><dt>STRUCTURE</dt><dd>بیش از ۱ تن فلز</dd></div>
-              <div><dt>SIZE / CM</dt><dd>۲۷۰ × ۳۲۰ × ۲۹۰</dd></div>
-            </dl>
+            <p id="five-player">
+              اگر گروه‌ها می‌خواهند با هم شروع کنند، برای مقایسه با فلای‌بال تعداد دستگاه‌های لازم، عرض کل
+              چیدمان و هزینه اتصال آن‌ها را در نظر بگیرید. بعضی مدل‌های تک‌سبد هم با اتصال چند دستگاه امکان
+              مسابقه دارند.
+            </p>
+            <a href={getUrl('fa', '/news/جدیدترین-بازی-های-گروهی-شهربازی-فان-تک')} className={s.link}>
+              راهنمای انتخاب بازی‌های گروهی شهربازی <ArrowLeft size={17} />
+            </a>
           </div>
-          <a className={styles.heroScroll} href="#overview" aria-label="مشاهده مشخصات محصول"><ChevronDown size={21} /></a>
-        </div>
-      </section>
-
-      <section className={styles.specBand} id="overview" aria-label="مشخصات اصلی فلای بال">
-        <div className={styles.container}>
-          <p className={styles.bandTitle}>مشخصات در یک نگاه</p>
-          <div className={styles.specGrid}>
-            <div><UsersRound size={20} /><span>ظرفیت بازی</span><strong>۵ بازیکن هم زمان</strong></div>
-            <div><Weight size={20} /><span>سازه صنعتی</span><strong>بیش از یک تن فلز</strong></div>
-            <div><Ruler size={20} /><span>ابعاد</span><strong>۲۷۰ × ۳۲۰ × ۲۹۰</strong></div>
-            <div><Monitor size={20} /><span>نمایش بازی</span><strong>مانیتور مرکزی</strong></div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.introSection}>
-        <div className={styles.container}>
-          <div className={styles.introGrid}>
-            <div className={styles.introHeading}>
-              <p className={styles.sectionEyebrow}>۰۱ / منطق محصول</p>
-              <h2>پنج لاین.<br />یک نتیجه مشترک.</h2>
-            </div>
-            <div className={styles.introBody}>
-              <p>فلای بال برای زمانی طراحی شده که بسکتبال باید از یک رکورد انفرادی فراتر برود. پنج لاین کنار هم، پنج بازیکن در یک زمان و یک نمایشگر مرکزی، هر دور بازی را به یک مسابقه قابل دیدن تبدیل می کند.</p>
-              <p>بدنه تمام فلز و ساختار سنگین آن، با مقیاس یک جاذبه تجاری هماهنگ است؛ نه یک دستگاه تک سبد که گروه را پشت صف نگه می دارد.</p>
-              <div className={styles.inlineChecks}>
-                <span><Check size={16} /> رقابت هم زمان</span>
-                <span><Check size={16} /> بدون قفس سقفی بلند</span>
-                <span><Check size={16} /> چهار ریتم بازی</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.visualStatement}>
-        <div className={styles.container}>
-          <div className={styles.statementImage}>
-            <Image src="/bb4.webp" alt="فلای بال در محیط شهربازی و لاین های پنج گانه آن" fill sizes="(max-width: 900px) 100vw, 62vw" className={styles.cover} />
-            <div className={styles.statementOverlay} />
-            <div className={styles.statementCaption}><span>تمام فلز</span><strong>برای دیده شدن، بازی شدن و تکرار شدن</strong></div>
-          </div>
-          <div className={styles.statementAside}>
-            <ShieldCheck size={27} />
-            <p>بیش از یک تن فلز، پنج لاین مستقل و یک میدان باز که توجه را مستقیم به سمت بازیکن و سبد می برد.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.scenarioSection} id="scenarios" aria-labelledby="scenarios-title">
-        <div className={styles.container}>
-          <div className={styles.sectionHeader}>
-              <div><p className={styles.sectionEyebrow}>۰۲ / نرم افزار بازی</p><h2 id="scenarios-title">چهار بازی روی یک سازه.</h2></div>
-            <p>سناریوها به بازیکن دلیل می دهند که فقط یک بار بازی نکند. انتخاب حالت، ریتم و نوع تمرکز لازم را تغییر می دهد.</p>
-          </div>
-          <div className={styles.scenarioLayout}>
-            <div className={styles.scenarioTabs} role="tablist" aria-label="سناریوهای بازی فلای بال">
-              {scenarios.map((scenario) => {
-                const Icon = scenarioIcons[scenario.id]
-                const selected = scenario.id === currentScenario.id
-                return (
-                  <button
-                    type="button"
-                    key={scenario.id}
-                    role="tab"
-                    aria-selected={selected}
-                    className={`${styles.scenarioTab} ${selected ? styles.activeTab : ''} ${styles[scenario.accent]}`}
-                    onClick={() => setActiveScenario(scenario.id)}
-                  >
-                    <span className={styles.tabNumber}>{scenario.number}</span>
-                    <Icon size={21} />
-                    <span>{scenario.shortTitle}</span>
-                    <ChevronLeft size={17} className={styles.tabArrow} />
-                  </button>
-                )
-              })}
-            </div>
-            <div className={`${styles.scenarioFeature} ${styles[currentScenario.accent]}`} role="tabpanel">
-              <div className={styles.scenarioFeatureTop}><span>{currentScenario.number}</span><Trophy size={28} /></div>
-              <h3>{currentScenario.title}</h3>
-              <p>{currentScenario.description}</p>
-              <p className={styles.scenarioDetail}>{currentScenario.detail}</p>
-              <div className={styles.laneMeter} aria-hidden="true"><i /><i /><i /><i /><i /></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.comparisonSection} aria-labelledby="comparison-title">
-        <div className={styles.container}>
-          <div className={styles.comparisonHeading}>
-            <p className={styles.sectionEyebrow}>۰۳ / مقایسه</p>
-            <h2 id="comparison-title">مسئله فقط<br />تعداد سبد نیست.</h2>
-            <p>فلای بال برای رقابت گروهی طراحی شده است؛ نه فقط ثبت یک عدد روی نمایشگر.</p>
-          </div>
-          <div className={styles.comparisonTable}>
-            <div className={`${styles.tableRow} ${styles.tableHeader}`}><span>معیار</span><span>فلای بال فان تک</span><span>مدل های رایج تک سبد بازار</span></div>
-            {comparisonRows.map((row) => (
-              <div className={styles.tableRow} key={row.label}>
-                <strong>{row.label}</strong>
-                <span className={styles.flyCell}><Check size={17} />{row.flyBall}</span>
-                <span>{row.common}</span>
-              </div>
-            ))}
-          </div>
-          <p className={styles.comparisonNote}>مقایسه بر پایه الگوی رایج دستگاه های تک سبد بازار است؛ مشخصات هر محصول باید جداگانه بررسی شود.</p>
-        </div>
-      </section>
-
-      <section className={styles.scoreboardSection} aria-labelledby="scoreboard-title">
-        <div className={styles.container}>
-          <div className={styles.scoreboardHeader}>
-            <div>
-              <p className={styles.sectionEyebrow}>تعامل زنده / پنج لاین</p>
-              <h2 id="scoreboard-title">رقابت را امتحان کن.</h2>
-            </div>
-            <p>روی هر لاین بزن تا یک پرتاب موفق ثبت شود. همان چیزی که مانیتور مرکزی برای پنج بازیکن کنار هم انجام می‌دهد.</p>
-          </div>
-          <div className={styles.scoreboard}>
-            <div className={styles.scoreboardTop}>
-              <div><span>FLY BALL</span><strong>LIVE SCORE</strong></div>
-              <p>{scores.reduce((total, score) => total + score, 0).toLocaleString('fa-IR')} پرتاب ثبت‌شده</p>
-              <button type="button" onClick={() => setScores([0, 0, 0, 0, 0])} title="شروع دوباره"><RotateCcw size={18} /><span>شروع دوباره</span></button>
-            </div>
-            <div className={styles.scoreLanes}>
-              {lanes.map((lane, index) => (
-                <button type="button" key={lane.label} className={`${styles.scoreLane} ${styles[lane.accent]}`} onClick={() => addScore(index)}>
-                  <span>{lane.label}</span>
-                  <strong>{scores[index].toLocaleString('fa-IR')}</strong>
-                  <small>ثبت پرتاب +</small>
-                </button>
+          <table>
+            <caption>مقایسه دستگاه بسکتبال تک‌سبد و پنج‌نفره</caption>
+            <thead>
+              <tr>
+                <th scope="col">معیار</th>
+                <th scope="col">فلای‌بال</th>
+                <th scope="col">تک‌سبد</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map(([key, val, other]) => (
+                <tr key={key}>
+                  <th scope="row">{key}</th>
+                  <td>{val}</td>
+                  <td>{other}</td>
+                </tr>
               ))}
-            </div>
-          </div>
+            </tbody>
+          </table>
         </div>
       </section>
-
-      <section className={styles.dimensionsSection} aria-labelledby="dimensions-title">
-        <div className={styles.container}>
-          <div className={styles.dimensionsGrid}>
-            <div className={styles.dimensionsCopy}>
-              <p className={styles.sectionEyebrow}>۰۴ / پلان نصب</p>
-              <h2 id="dimensions-title">این عددها را<br />روی پلان بگذارید.</h2>
-              <p>اندازه دستگاه ۲۷۰ × ۳۲۰ × ۲۹۰ سانتی متر است. برای جانمایی نهایی، فضای ایستادن پنج بازیکن، مسیر رفت و آمد، ورودی نصب و دسترسی سرویس نیز باید کنار ابعاد محصول دیده شود.</p>
-              <button type="button" className={styles.outlineAction} onClick={() => setShowPhoneModal(true)}>بررسی جانمایی مجموعه <ArrowUpLeft size={17} /></button>
-            </div>
-            <div className={styles.dimensionsCard}>
-              <div className={styles.dimensionTop}><Ruler size={25} /><span>ابعاد اعلام شده محصول</span></div>
-              <div className={styles.unitSwitch} aria-label="واحد اندازه‌گیری">
-                <button type="button" className={dimensionUnit === 'cm' ? styles.unitActive : ''} onClick={() => setDimensionUnit('cm')}>سانتی‌متر</button>
-                <button type="button" className={dimensionUnit === 'm' ? styles.unitActive : ''} onClick={() => setDimensionUnit('m')}>متر</button>
-              </div>
-              <strong>{dimensions[0]} <b>×</b> {dimensions[1]} <b>×</b> {dimensions[2]}</strong>
-              <small>{dimensionUnit === 'cm' ? 'سانتی متر' : 'متر'}</small>
-              <div className={styles.measureLines}><i /><i /><i /></div>
-              <p>پیش از نصب، پلان و مسیر ورود محل بررسی می شود.</p>
-            </div>
+      <section id="dimensions" data-block="floorplan" className={s.install}>
+        <div className={s.split}>
+          <div className={s.diagram}>
+            <Kicker>مشخصات فنی</Kicker>
+            <h2>
+              ابعاد و فضای نصب <em>بسکتبال پنج‌نفره</em>
+            </h2>
+            <Measure />
+            <a className={s.download} href="/guides/fly-ball-site-check.pdf" download>
+              <Download size={21} />
+              <span>دانلود برگه بازدید سالن</span>
+              <small dir="ltr">PDF · A4</small>
+            </a>
           </div>
-        </div>
-      </section>
-
-      <section className={styles.gallerySection} aria-labelledby="gallery-title">
-        <div className={styles.container}>
-          <div className={styles.galleryTitle}><p className={styles.sectionEyebrow}>۰۵ / تصاویر واقعی</p><h2 id="gallery-title">جزئیات سازه و نصب</h2></div>
-          <div className={styles.galleryGrid}>
-            {galleryItems.map((item, index) => (
-              <figure key={item.src} className={`${styles.galleryItem} ${index === 0 ? styles.galleryLarge : ''}`}>
-                <button type="button" onClick={() => setActiveGallery(index)} aria-label={`باز کردن تصویر ${item.label}`}>
-                  <Image src={item.src} alt={item.alt} fill sizes={index === 0 ? '(max-width: 760px) 100vw, 56vw' : '(max-width: 760px) 50vw, 27vw'} className={styles.cover} />
-                  <figcaption>{item.label}<span>{String(index + 1).padStart(2, '0')}</span></figcaption>
-                </button>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.seoSection} aria-labelledby="guide-title">
-        <div className={styles.container}>
-          <div className={styles.seoHeader}>
-            <div><p className={styles.sectionEyebrow}>۰۶ / اطلاعات تکمیلی</p><h2 id="guide-title">مشخصات، مقایسه<br />و راهنمای انتخاب</h2></div>
-            <p>جزئیاتی که پیش از انتخاب یک دستگاه بسکتبال پنج نفره برای شهربازی، مرکز تفریحی یا سالن بازی باید در نظر گرفت.</p>
-          </div>
-          <div className={styles.articleLayout}>
-            <nav className={styles.articleNav} aria-label="فهرست راهنمای فلای بال">
-              <span>فهرست راهنما</span>
-              {seoSections.map((section, index) => <a href={`#${section.id}`} key={section.id}>{String(index + 1).padStart(2, '0')}. {section.title}</a>)}
-            </nav>
-            <article className={styles.article}>
-              {seoSections.map((section) => (
-                <section id={section.id} key={section.id}>
-                  <h3>{section.title}</h3>
-                  {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
-                </section>
-              ))}
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.faqSection} aria-labelledby="faq-title">
-        <div className={styles.container}>
-          <div className={styles.faqHeading}><p className={styles.sectionEyebrow}>۰۷ / سوال های اجرایی</p><h2 id="faq-title">قبل از سفارش</h2></div>
-          <div className={styles.faqList}>
-            {faqs.map((faq, index) => {
-              const isOpen = openFaq === index
-              return (
-                <div className={`${styles.faqItem} ${isOpen ? styles.faqOpen : ''}`} key={faq.question}>
-                  <button type="button" aria-expanded={isOpen} onClick={() => setOpenFaq(isOpen ? null : index)}>
-                    <span>{faq.question}</span><ChevronDown size={20} />
-                  </button>
-                  {isOpen && <p>{faq.answer}</p>}
+          <div id="guide" className={s.steps}>
+            <h3>
+              <Ruler size={23} /> چهار نکته پیش از سفارش
+            </h3>
+            {checklist.map(([id, title, body], i) => (
+              <div id={id} key={id}>
+                <b>۰{'۱۲۳۴'[i]}</b>
+                <div>
+                  <h4>{title}</h4>
+                  <p>{body}</p>
                 </div>
-              )
-            })}
+              </div>
+            ))}
           </div>
         </div>
       </section>
+    </>
+  )
+}
 
-      <section className={styles.finalCta}>
-        <div className={styles.container}>
-          <div className={styles.finalCtaInner}>
-            <div className={styles.finalCtaCopy}>
-              <p className={styles.sectionEyebrow}>بررسی جانمایی</p>
-              <h2>پلان مجموعه را بفرستید.</h2>
-              <p>ابعاد فضا یا عکس محل پیشنهادی را آماده کنید تا درباره جانمایی دربی بسکتبال فلای بال گفت وگو کنیم.</p>
-              <div><button type="button" className={styles.primaryAction} onClick={() => setShowPhoneModal(true)}><Phone size={18} /> تماس با فان تک</button><Link className={styles.ctaLink} href={localizedPath(locale, '/products')}>مشاهده محصولات <ArrowLeft size={17} /></Link></div>
+function Questions() {
+  return (
+    <section id="faq" data-block="buyer-questions" className={s.faq}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(faqSchema) }} />
+      <div className={s.split}>
+        <div>
+          <Kicker>سؤال‌های متداول</Kicker>
+          <h2>
+            پیش از خرید <em>بسکتبال شهربازی</em>
+          </h2>
+          <a href={whatsapp} className={s.link} target="_blank" rel="noopener noreferrer">
+            سؤال دیگری دارم <MoveUpLeft size={17} />
+          </a>
+        </div>
+        <div>
+          {questions.map(([q, a]) => (
+            <details name="fly-ball-faq" key={q}>
+              <summary>
+                {q}
+                <Plus size={20} />
+              </summary>
+              <p>{a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default function BasketballArenaPage({ locale }) {
+  return (
+    <main className={s.arena} dir="rtl" lang="fa">
+      <Hero locale={locale} />
+      <div className={s.sections}>
+        <nav className={s.nav} aria-label="دسترسی سریع">
+          {[
+            ['gallery', 'گالری'],
+            ['scenarios', 'حالت‌های بازی'],
+            ['price', 'قیمت'],
+            ['dimensions', 'ابعاد و نصب'],
+            ['income', 'محاسبه فروش'],
+            ['faq', 'سؤالات متداول'],
+          ].map(([id, text]) => (
+            <a key={id} href={'#' + id}>
+              {text}
+            </a>
+          ))}
+        </nav>
+        <section id="gallery" data-block="photos" className={s.gallery}>
+          <div className={s.block}>
+            <div className={s.sectionHead} id="intro">
+              <div id="what-is-fly-ball">
+                <Kicker>گالری فلای‌بال</Kicker>
+                <h2>
+                  از نزدیک <em>ببینید</em>
+                </h2>
+              </div>
+              <p>
+                تصویر اول صفحه رندر تبلیغاتی فلای‌بال است. برای دیدن جزئیات واقعی دستگاه، از مسیر برگشت توپ تا
+                چراغ‌های بالای سبدها، هرکدام از این چهار عکس را بزرگ کنید.
+              </p>
             </div>
-            <div className={styles.finalCtaImage}><Image src="/bb2.webp" alt="بدنه فلزی دستگاه بسکتبال فلای بال فان تک" fill sizes="(max-width: 900px) 100vw, 42vw" className={styles.cover} /></div>
+            <Gallery items={photos} />
           </div>
-        </div>
-      </section>
-
-      {activeGallery !== null && (
-        <div className={styles.lightbox} role="dialog" aria-modal="true" aria-label="گالری تصاویر فلای بال" onClick={(event) => event.target === event.currentTarget && setActiveGallery(null)}>
-          <button type="button" className={styles.lightboxClose} onClick={() => setActiveGallery(null)} aria-label="بستن گالری"><X size={23} /></button>
-          <button type="button" className={styles.lightboxPrev} onClick={() => setActiveGallery((activeGallery - 1 + galleryItems.length) % galleryItems.length)} aria-label="تصویر قبلی"><ChevronRight size={29} /></button>
-          <div className={styles.lightboxImage}>
-            <Image src={galleryItems[activeGallery].src} alt={galleryItems[activeGallery].alt} fill sizes="94vw" className={styles.lightboxMedia} />
-            <p>{galleryItems[activeGallery].label}<span>{String(activeGallery + 1).padStart(2, '0')} / 04</span></p>
+        </section>
+        <section id="scenarios" data-block="playbook" className={s.play}>
+          <div className={s.block} id="game-scenarios">
+            <div className={s.sectionHead}>
+              <div>
+                <Kicker>بازی بسکتبال شهربازی</Kicker>
+                <h2>
+                  چهار راه برای <em>بردن</em>
+                </h2>
+              </div>
+              <p id="scene">
+                وقتی پنج نفر پشت دستگاه می‌ایستند، فقط تعداد پرتاب‌ها مهم نیست. یکی از حالت‌ها را انتخاب کنید
+                و ببینید در هر دور چه چیزی نتیجه را تغییر می‌دهد.
+              </p>
+            </div>
+            <Playbook />
           </div>
-          <button type="button" className={styles.lightboxNext} onClick={() => setActiveGallery((activeGallery + 1) % galleryItems.length)} aria-label="تصویر بعدی"><ChevronLeft size={29} /></button>
-        </div>
-      )}
-
-      {showPhoneModal && <PhoneModal onClose={() => setShowPhoneModal(false)} locale={locale} themeColor="#ffb11b" />}
+        </section>
+        <Pricing locale={locale} />
+        <Guide />
+        <section id="income" data-block="estimate" className={s.income}>
+          <div className={s.split} id="commercial-value">
+            <div>
+              <Kicker>محاسبه‌گر فروش</Kicker>
+              <h2>
+                بسکتبال شهربازی <em>چقدر فروش دارد؟</em>
+              </h2>
+              <p>
+                برای تخمین فروش ماهانه، تعداد دورهای فروخته‌شده در روزهای شلوغ و خلوت را از گزارش صندوق
+                بردارید و میانگین بگیرید. اگر بلیت را نفری می‌فروشید، مبلغ بلیت را در میانگین تعداد بازیکنان
+                هر دور ضرب کنید.
+              </p>
+              <p>
+                برای مثال، اگر سه نفر هرکدام ۵۰ هزار تومان پرداخت کنند، دریافتی آن دور ۱۵۰ هزار تومان است.
+                ظرفیت پنج‌نفره به معنی فروش پنج بلیت در هر دور نیست.
+              </p>
+            </div>
+            <SalesEstimate />
+          </div>
+        </section>
+        <Questions />
+        <section id="contact" data-block="enquiry" className={s.close}>
+          <div id="final-summary">
+            <img
+              loading="lazy"
+              src="/images/products/fly-ball-basket.webp"
+              width="1472"
+              height="736"
+              alt=""
+            />
+            <div>
+              <Kicker>فروش مستقیم فان‌تک</Kicker>
+              <h2>
+                فلای‌بال در سالن شما <em>جا می‌گیرد؟</em>
+              </h2>
+              <p>
+                عکس محل و اندازه‌های سالن را بفرستید تا درباره جانمایی و قیمت روز دستگاه با تیم فروش صحبت
+                کنید.
+              </p>
+              <div className={s.ctas}>
+                <a className={s.hot} href={whatsapp} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={20} />
+                  ارسال عکس سالن
+                </a>
+                <a className={s.ghost} href="tel:+989194609590">
+                  <Phone size={17} />
+                  <bdi dir="ltr">۰۹۱۹ ۴۶۰ ۹۵۹۰</bdi>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </main>
   )
 }

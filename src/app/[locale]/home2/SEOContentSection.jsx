@@ -145,7 +145,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                                 <li key={i}>{item}</li>
                             ))}
                         </ul>
-                        <Link href={`/${locale}/products`} className="seo-textlink" prefetch={false}>
+                        <Link href={getUrl(locale, `/products`)} className="seo-textlink" prefetch={false}>
                             {t('seoSection.factory.linkBtn')}<span aria-hidden="true"> ←</span>
                         </Link>
                     </div>
@@ -168,7 +168,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         <h3>{t('seoSection.laserTag.title')}</h3>
                         <p dangerouslySetInnerHTML={{ __html: t('seoSection.laserTag.desc1') }} />
                         <p dangerouslySetInnerHTML={{ __html: t('seoSection.laserTag.desc2') }} />
-                        <Link href={`/${locale}/products/لیزر-تگ`} className="seo-textlink" prefetch={false}>
+                        <Link href={getUrl(locale, `/products/لیزر-تگ`)} className="seo-textlink" prefetch={false}>
                             {t('seoSection.laserTag.linkBtn')}<span aria-hidden="true"> ←</span>
                         </Link>
                     </div>
@@ -195,7 +195,7 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                                 <span className="seo-chip" key={i}>{tag}</span>
                             ))}
                         </div>
-                        <Link href={`/${locale}/products/اتاق-فرار`} className="seo-textlink" prefetch={false}>
+                        <Link href={getUrl(locale, `/products/اتاق-فرار`)} className="seo-textlink" prefetch={false}>
                             {t('seoSection.escapeRoom.linkBtn')}<span aria-hidden="true"> ←</span>
                         </Link>
                     </div>
@@ -337,10 +337,10 @@ const SEOContentSection = async ({ locale = 'fa' }) => {
                         <p className="seo-cta-sub">{t('seoSection.cta.sub')}</p>
                     </div>
                     <div className="seo-cta-actions">
-                        <Link href={`/${locale}/contact`} className="seo-btn-primary" prefetch={false}>
+                        <Link href={getUrl(locale, `/contact`)} className="seo-btn-primary" prefetch={false}>
                             {t('seoSection.cta.primaryBtn')}
                         </Link>
-                        <Link href={`/${locale}/products`} className="seo-btn-secondary" prefetch={false}>
+                        <Link href={getUrl(locale, `/products`)} className="seo-btn-secondary" prefetch={false}>
                             {t('seoSection.cta.secondaryBtn')}
                         </Link>
                     </div>

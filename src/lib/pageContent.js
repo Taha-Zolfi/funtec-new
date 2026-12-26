@@ -90,7 +90,19 @@ export async function getMergedHardcodedNews(locale) {
         locale
     );
     const { getCustomNewsSync } = await import('./staticContent');
-    return getCustomNewsSync(locale, overrides);
+    // PageContent.data is JSON text. A partial edit (for example just a new
+    // image) leaves blank fields in the saved form, so retain their defaults.
+    const edits = new Map();
+    for (const { entitySlug, data } of overrides) {
+        try {
+            const values = JSON.parse(data);
+            const fields = Object.entries(values).filter(([, value]) => value != null && value !== '');
+            edits.set(entitySlug, Object.fromEntries(fields));
+        } catch {
+            // Ignore an invalid row without dropping the remaining guides.
+        }
+    }
+    return getCustomNewsSync(locale, edits);
 }
 
 export async function getMergedHardcodedNewsDB() {

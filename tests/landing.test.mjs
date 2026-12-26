@@ -18,19 +18,16 @@ const paths = { fa: '/', en: '/en', ar: '/ar' }
 const built = (name) => readFile(new URL('../.next/server/app/' + name, import.meta.url), 'utf8')
 
 for (const [locale, path] of Object.entries(paths)) {
-  test(`${locale} publishes a localized, indexable landing page`, async () => {
+  test(`${locale} publishes a localized landing page with the correct index policy`, async () => {
     const html = await built(locale + '.html')
     const canonical = new URL(path, origin).href
     assert.ok(html.includes(`<html lang="${locale}" dir="${locale === 'en' ? 'ltr' : 'rtl'}"`))
     assert.equal(html.match(/<h1\b/g)?.length, 1)
-    assert.match(html, /<meta name="robots" content="index, follow"/)
+    assert.ok(html.includes(`<meta name="robots" content="${locale === 'fa' ? 'index' : 'noindex'}, follow"`))
     assert.doesNotMatch(html, /YOUR_GOOGLE_VERIFICATION_CODE|search_term_string/)
     assert.equal(new URL(html.match(/<link rel="canonical" href="([^"]+)"/)[1]).href, canonical)
     const alternates = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)]
-    assert.deepEqual(Object.fromEntries(alternates.map(([, code, href]) => [code, new URL(href).pathname])), {
-      ...paths,
-      'x-default': '/',
-    })
+    assert.equal(alternates.length, 0)
 
     const json = html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)
     const graph = JSON.parse(json[1])['@graph']
@@ -46,9 +43,18 @@ for (const [locale, path] of Object.entries(paths)) {
     for (const product of products) {
       assert.ok(html.includes(`href="${product.url.slice(origin.length)}"`), product.name)
     }
+    const header = html.match(/<header\b.*?<\/header>/s)[0]
+    const menu = header.match(/<nav\b.*?<\/nav>/s)[0]
+    assert.equal(menu.match(/data-art=/g).length, 4)
+    for (const slug of ['لیزر-تگ', 'لیزر-ماز', 'بسکتبال-شهربازی', 'حریم-وحشت']) {
+      const prefix = locale === 'fa' ? '' : path
+      assert.ok(menu.includes('href="' + prefix + '/products/' + slug + '"'), slug)
+    }
+    assert.ok(menu.includes('href="/funtec-products.pdf"'))
+    assert.equal(header.match(/hrefLang=/gi).length, 3)
     const faq = graph.find((node) => node['@type'] === 'FAQPage')
     const home = await translations(locale, 'home')
-    assert.equal(faq.mainEntity.length, home.faqs.length + 5 + 3)
+    assert.equal(faq.mainEntity.length, home.faqs.length + 5)
     const film = graph.find((node) => node['@type'] === 'VideoObject')
     assert.equal(film.contentUrl, origin + '/lazertagvid.mp4')
     assert.equal(graph.find((node) => node['@type'] === 'HowTo').step.length, 4)
@@ -56,6 +62,22 @@ for (const [locale, path] of Object.entries(paths)) {
       assert.ok(html.includes('<summary>' + escape(question.name)))
       assert.ok(html.includes('<p>' + escape(question.acceptedAnswer.text) + '</p>'))
     }
+  })
+
+  test(`${locale} prioritizes the first scene and keeps responsive photos in the HTML`, async () => {
+    const html = await built(locale + '.html')
+    const [hero] = html.split('<main id="main">')[1].split('<section id="news"')
+    const artwork = [...hero.matchAll(/<img [^>]*src="(\/images\/landing\/general-[^"]+)"[^>]*>/g)]
+    assert.equal(artwork.length, 4)
+    for (const [img, src] of artwork) {
+      assert.match(img, /fetchpriority="high"/i)
+      assert.doesNotMatch(img, /loading="lazy"/)
+      assert.ok(html.includes('rel="preload" as="image" href="' + src + '"'))
+    }
+    const products = html.split('<section id="products"')[1].split('</section>')[0]
+    assert.match(products, /srcset="\/_next\/image/i)
+    assert.ok(products.includes('data:image/svg+xml'))
+    assert.ok(products.includes('data:image/webp'))
   })
 
   test(`${locale} retains the complete FunTec homepage in the server HTML`, async () => {
@@ -90,7 +112,17 @@ for (const [locale, path] of Object.entries(paths)) {
       if (typeof value === 'string') assert.ok(guide.includes(escape(value)), value)
       else Object.values(value).forEach(checkGuide)
     }
-    checkGuide(home.seoSection)
+    const { faq: investorQuestions, ...investmentGuide } = home.seoSection
+    checkGuide(investmentGuide)
+    assert.ok(!guide.includes(escape(investorQuestions.title)))
+    assert.equal(guide.match(/<details\b/g)?.length ?? 0, 0)
+    assert.equal(faq.match(/<details\b/g).length, home.faqs.length + 5)
+    assert.ok(faq.includes('aria-controls="qa-list"'))
+    assert.equal(guide.match(/<option /g).length, home.seoSection.roiTable.rows.length)
+    assert.equal(guide.match(/type="range"/g).length, 2)
+    assert.ok(guide.includes('<bdi>' + new Intl.NumberFormat(locale).format(150000 * 60 * 30) + '</bdi>'))
+    assert.equal(guide.match(/aria-pressed=/g).length, 8)
+    assert.equal(guide.match(/aria-pressed="true"/g).length, 1)
     assert.equal(guide.match(/<tbody>.*?<\/tbody>/s)[0].match(/<tr>/g).length, 4)
     for (const department of contact.departments) {
       for (const number of department.phones) {

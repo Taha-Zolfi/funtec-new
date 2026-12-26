@@ -1,5 +1,6 @@
 'use client';
 
+import { getUrl } from '@/lib/utils'
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ArrowLeft, X, Share2 } from 'lucide-react';
 import Link from 'next/link';
@@ -129,7 +130,7 @@ export default function CatalogueClient({ products = [], locale }) {
                     <div className="flex items-center justify-between gap-3 pointer-events-auto">
                         {/* BRANDING SECTION */}
                         {/* BRANDING SECTION */}
-                        <Link href={`/${locale}`} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
+                        <Link href={getUrl(locale, '/')} className="flex items-center gap-4 hover:opacity-80 transition-opacity">
                             {/* Dynamic Logo Container */}
                             <div
                                 className="w-12 h-12 relative flex items-center justify-center transition-transform hover:scale-105"
@@ -243,7 +244,7 @@ export default function CatalogueClient({ products = [], locale }) {
 
                                 {/* Buttons */}
                                 <div className="reveal mt-7 flex flex-row gap-3 max-w-2xl transition-delay-[220ms]">
-                                    <Link href={`/${locale}/products/${p.slug || p.id}`} className="flex-1">
+                                    <Link href={getUrl(locale, `/products/${p.slug || p.id}`)} className="flex-1">
                                         <button
                                             className="w-full rounded-2xl px-4 sm:px-5 py-3 font-bold text-black transition active:scale-[.99] hover:brightness-110"
                                             style={{ background: p.extra?.color, boxShadow: `0 18px 55px -25px ${p.extra?.color}` }}
@@ -254,7 +255,7 @@ export default function CatalogueClient({ products = [], locale }) {
                                     </Link>
                                     <button
                                         onClick={() => {
-                                            window.location.href = '/contact';
+                                            window.location.href = getUrl(locale, '/contact');
                                         }}
                                         className="flex-1 rounded-2xl px-4 sm:px-5 py-3 font-semibold bg-white/5 border border-white/10 hover:bg-white/10 transition text-white"
                                     >
@@ -268,7 +269,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 </div>
 
                 {/* Desktop Nav Buttons */}
-                <div className="hidden md:block fixed inset-x-0 bottom-8 z-40 pointer-events-none">
+                <div className="hidden md:block absolute inset-x-0 bottom-8 z-40 pointer-events-none">
                     <div className="px-5 md:px-14 lg:px-20">
                         <div className="flex items-center justify-end gap-3 pointer-events-auto" style={{ direction: 'ltr' }}>
                             <button
@@ -290,7 +291,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 </div>
 
                 {/* Desktop Dots */}
-                <div className="hidden md:flex fixed top-1/2 right-5 -translate-y-1/2 z-40 pointer-events-auto">
+                <div className="hidden md:flex absolute top-1/2 right-5 -translate-y-1/2 z-40 pointer-events-auto">
                     <div className="flex flex-col items-center gap-2">
                         {products.map((_, i) => (
                             <button
@@ -309,7 +310,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 </div>
 
                 {/* Mobile Dots */}
-                <div className="md:hidden fixed bottom-3 inset-x-0 z-30 pb-[env(safe-area-inset-bottom)] pointer-events-none">
+                <div className="md:hidden absolute bottom-3 inset-x-0 z-30 pb-[env(safe-area-inset-bottom)] pointer-events-none">
                     <div className="mx-auto max-w-md px-4 pointer-events-auto flex items-center justify-center gap-2.5">
                         {products.map((_, i) => (
                             <button

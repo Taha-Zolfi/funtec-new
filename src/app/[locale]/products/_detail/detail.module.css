@@ -1,0 +1,1392 @@
+.detail {
+  --surface: color-mix(in srgb, var(--ink) 7%, #05050e);
+  --edge: color-mix(in srgb, var(--tone) 12%, #ffffff14);
+  --glass: linear-gradient(125deg, #ffffff0b, #ffffff02 65%), color-mix(in srgb, var(--ink) 6%, #0b0b17c4);
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 75% 31% at 9% 34%, color-mix(in srgb, var(--ink) 24%, transparent), transparent)
+      center 0 / 100% 2000px repeat-y,
+    radial-gradient(ellipse 65% 30% at 98% 66%, color-mix(in srgb, var(--glow) 11%, transparent), transparent)
+      center 0 / 100% 2000px repeat-y,
+    var(--surface);
+}
+/* Soft side light that repeats independently of content height. */
+.detail::before,
+.detail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+.detail::before {
+  background:
+    url('/images/products/veil.webp') center top / 100% 1900px repeat-y,
+    linear-gradient(114deg, var(--ink), var(--glow) 45%, var(--ink) 78%, var(--glow)) center top / 100% 1900px
+      repeat-y;
+  background-blend-mode: multiply;
+  mix-blend-mode: screen;
+  opacity: 0.38;
+}
+.detail::after {
+  background: url('/images/products/dust.webp') center top / 890px auto repeat;
+  mask-image: linear-gradient(to right, #000a, #0002 32% 68%, #000a);
+  opacity: 0.45;
+}
+.detail > header {
+  z-index: 90;
+}
+.story > div:has(> .cover),
+.story > main:has(> .cover) {
+  font-family: inherit;
+  background: transparent;
+  color: #f5f7ff;
+  padding: 0;
+  max-width: none;
+  --ft-accent: var(--tone);
+  --ft-accent-soft: var(--tone);
+}
+.detail .cover {
+  position: relative;
+  isolation: isolate;
+  color: #f8faff;
+  background:
+    radial-gradient(ellipse at 29% 42%, color-mix(in srgb, var(--ink) 33%, transparent), transparent 52%),
+    radial-gradient(ellipse at 88% 0%, color-mix(in srgb, var(--ink) 24%, transparent), transparent 54%),
+    linear-gradient(180deg, var(--surface), transparent 85%);
+  overflow: clip;
+  font-family: 'Yekan Bakh', sans-serif;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/products/dust.webp') center / 800px;
+  opacity: 0.84;
+  mask-image: radial-gradient(ellipse 72% 70% at 26% 43%, black 16%, transparent);
+}
+.hero {
+  width: min(89%, 1320px);
+  margin: auto;
+  min-height: clamp(650px, 49vw, 830px);
+  display: flex;
+  align-items: center;
+  padding: 143px 0 64px;
+  position: relative;
+}
+.copy {
+  position: relative;
+  width: 50%;
+  text-align: start;
+}
+.copy :is(nav, .actions) {
+  pointer-events: auto;
+}
+.copy nav,
+.copy nav a,
+.actions,
+.actions > a,
+.shortcuts,
+.shortcuts a,
+.label,
+.related span,
+.faq summary {
+  display: flex;
+  align-items: center;
+}
+.copy nav {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c0cce6;
+}
+.copy nav a:hover,
+.copy nav span {
+  color: white;
+}
+.label {
+  width: fit-content;
+  margin: 36px 0 15px;
+  gap: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font:
+    700 12px Arial,
+    sans-serif;
+  color: var(--tone);
+}
+.label:before {
+  content: '';
+  width: 38px;
+  height: 2px;
+  background: var(--tone);
+  box-shadow: 0 0 14px var(--tone);
+}
+.detail .copy h1 {
+  font-size: clamp(42px, 4.35vw, 73px);
+  text-shadow: 0 3px 20px #0002;
+  font-weight: 950;
+  line-height: 1.28;
+  margin: 0;
+  text-wrap: balance;
+  color: white;
+  letter-spacing: -0.03em;
+}
+.detail .copy h1:after {
+  content: none;
+}
+.copy h1 strong:last-child {
+  color: var(--tone);
+  font-weight: inherit;
+}
+.copy h1 br + strong {
+  display: inline-block;
+  font-size: 0.73em;
+  letter-spacing: -0.02em;
+}
+.detail .copy > p {
+  margin: 18px 0 0;
+  color: #d4dcef;
+  font-size: clamp(16px, 1.19vw, 19px);
+  line-height: 1.95;
+  max-width: 560px;
+  text-wrap: pretty;
+}
+.actions {
+  gap: 12px;
+  margin-top: 27px;
+  flex-wrap: wrap;
+}
+.detail .actions > :is(button, a) {
+  gap: 10px;
+  padding: 0 24px;
+  min-height: 52px;
+  border-radius: 32px;
+  font-size: 16px;
+  font-weight: 800;
+  justify-content: center;
+  text-decoration: none;
+}
+.detail .actions > button {
+  color: #090c19;
+  background: var(--tone);
+  box-shadow:
+    inset 0 2px 1px #fff8,
+    inset 0 -3px 4px #12032921,
+    0 8px 36px color-mix(in srgb, var(--tone) 23%, transparent);
+}
+.detail .actions > a {
+  background: #ffffff0b;
+  border: 1px solid #dfe6ff55;
+  color: white;
+}
+.actions > a svg {
+  width: 20px;
+  height: 20px;
+}
+.actions > :is(button, a):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.09);
+}
+.scene {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 76px;
+  bottom: 0;
+  width: 50%;
+  display: grid;
+  place-items: center;
+}
+.orbit {
+  position: absolute;
+  width: 133%;
+  height: 116%;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.orbit::before,
+.orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.orbit::before {
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--glow) 36%, transparent),
+    transparent 85%
+  );
+}
+.orbit::after {
+  background: linear-gradient(
+    35deg,
+    var(--ink) 14%,
+    var(--tone) 30%,
+    var(--glow) 45%,
+    var(--ink) 55%,
+    var(--tone) 72%,
+    var(--glow) 84%
+  );
+  mask: url('/images/products/orbit.webp') center / 100% 100% no-repeat;
+  mask-mode: luminance;
+}
+.prop,
+.charm {
+  position: absolute;
+  height: 55%;
+  width: 56%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 18px #04041799);
+}
+.charm {
+  width: 29%;
+  height: 29%;
+  inset-inline-end: 51%;
+  top: 51%;
+}
+.story[data-game='لیزر-تگ'] .charm {
+  inset-inline-end: 45%;
+  top: 52%;
+  height: 31%;
+  width: 34%;
+}
+.story[data-game='خانه-کودک'] .charm {
+  inset-inline-end: 48%;
+  top: 52%;
+}
+.story[data-game='سینما-وحشت'] .charm {
+  inset-inline-end: 18%;
+  top: 26%;
+  z-index: -1;
+}
+.story[data-game='اتاق-فرار'] .prop,
+.story[data-game='سینما-وحشت'] .prop {
+  height: 54%;
+}
+.orbit i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  width: 3.3%;
+  left: 24%;
+  top: 27%;
+  background: radial-gradient(
+    at 34% 20%,
+    white,
+    var(--tone) 10%,
+    var(--glow) 18%,
+    #16132e 52%,
+    var(--ink) 74%,
+    var(--tone) 83%
+  );
+  box-shadow:
+    inset 0 0 2px #fff,
+    0 6px 16px #02011177;
+}
+.orbit i:nth-of-type(2) {
+  left: 78%;
+  top: 63%;
+  width: 4.7%;
+}
+.orbit i:nth-of-type(3) {
+  left: 75%;
+  top: 69%;
+  width: 1.75%;
+}
+.scene .preview {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  bottom: 6%;
+  gap: 10px;
+  background: color-mix(in srgb, var(--ink) 14%, #080815dd);
+  border: 1px solid #ffffff47;
+  box-shadow:
+    inset 0 1px 0 #ffffff17,
+    0 8px 24px #0003;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  border-radius: 50px;
+  padding: 5px;
+  padding-inline-end: 15px;
+}
+.preview img {
+  object-fit: cover;
+  width: 52px;
+  height: 35px;
+  border-radius: 30px;
+}
+.scene .preview:hover {
+  border-color: var(--tone);
+  transform: translateY(-3px);
+}
+.zoom > button {
+  position: absolute;
+  z-index: 1;
+  inset: 12px 12px auto auto;
+}
+.zoom button {
+  color: white;
+  border: 1px solid #ffffff42;
+  background: #08091adc;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.zoom .pager {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  padding: 10px 0;
+  color: white;
+}
+.zoom .pager button:hover {
+  color: var(--tone);
+}
+.zoom {
+  margin: auto;
+  border-radius: 22px;
+  border: 1px solid var(--edge);
+  background: #080c1c;
+  max-width: 92vw;
+  max-height: 90dvh;
+}
+.zoom::backdrop {
+  background: #030611ed;
+}
+.zoom img {
+  max-height: 79dvh;
+  max-width: 90vw;
+  object-fit: contain;
+}
+.shortcuts,
+.facts,
+.related,
+.faq,
+.story :global(.product-insights) {
+  width: min(89%, 1320px);
+  margin-inline: auto;
+}
+.shortcuts {
+  background:
+    linear-gradient(120deg, #ffffff14, #ffffff05 48%, #ffffff0d),
+    color-mix(in srgb, var(--ink) 12%, #0a0a15ca);
+  border: 1px solid #ffffff36;
+  border-radius: 38px;
+  padding: 10px 0;
+  box-shadow:
+    inset 0 1px #ffffff0f,
+    0 16px 35px #03051044;
+  position: relative;
+}
+.detail .shortcuts a {
+  flex: 1;
+  justify-content: center;
+  gap: 12px;
+  min-height: 56px;
+  color: white;
+  font-size: 17px;
+  font-weight: 750;
+}
+.detail .shortcuts a + a {
+  border-inline-start: 1px solid var(--edge);
+}
+.detail .shortcuts a:hover,
+.shortcuts svg {
+  color: var(--tone);
+}
+.facts {
+  padding-top: 27px;
+}
+.detail .facts > div,
+.detail .facts > dl {
+  margin: 0 auto;
+  justify-content: center;
+  max-width: 100%;
+  text-align: center;
+  align-items: center;
+  border: 0;
+}
+.detail .facts > div:not([class]),
+.facts :global(.hero-stats),
+.facts :global(.hero-chips) {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.detail .facts > div > span {
+  font-size: 14px;
+  line-height: 1.7;
+  border: none;
+  background: none;
+  color: #d8e1f3;
+}
+.detail .facts > div > span svg,
+.facts strong,
+.facts dt {
+  color: var(--tone);
+}
+.detail .facts > div > div {
+  padding-block: 12px;
+}
+.detail .facts > dl {
+  display: flex;
+  gap: 5vw;
+  flex-wrap: wrap;
+  color: white;
+}
+.detail .facts > dl div {
+  border: 0;
+}
+.story > :is(div, main) > section:not(.faq) {
+  background: transparent;
+  padding-block: clamp(48px, 5.6vw, 88px);
+  border-block: 0;
+  color: #f7f8ff;
+}
+.detail .story > :is(div, main) > section[data-block] {
+  background: transparent;
+  border-block: 0;
+}
+.detail .story > :is(div, main) > section[data-block] + section[data-block] {
+  background: linear-gradient(90deg, transparent, var(--edge), transparent) top center / 86% 1px no-repeat;
+}
+.detail .story :is(h2, h3) {
+  font-family: 'Yekan Bakh', sans-serif;
+  letter-spacing: normal;
+  text-wrap: balance;
+}
+.detail .story h2,
+.related h2 {
+  font-size: clamp(30px, 3vw, 48px);
+  font-weight: 900;
+  line-height: 1.45;
+  color: #f6f8ff;
+}
+.detail .story h2 :is(span, em) {
+  color: var(--tone);
+  font-style: normal;
+}
+.detail .story h2 :global(.text-transparent) {
+  -webkit-text-fill-color: var(--tone);
+}
+.story > :is(div, main) > section:not(.faq) :is(p, li) {
+  line-height: 1.95;
+}
+.story :global(.product-insights) {
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  background: var(--glass);
+  overflow: hidden;
+}
+.story :global(.product-insights) summary {
+  padding: 24px;
+  color: var(--tone);
+  font-size: 18px;
+  font-weight: 800;
+}
+.story :global(.product-insights) summary:after {
+  content: '＋';
+  float: left;
+}
+.story :global(.product-insights[open]) summary:after {
+  content: '−';
+}
+.faq {
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: 8%;
+  padding-block: 78px;
+  border-top: 1px solid var(--edge);
+}
+.faq summary {
+  font-weight: 750;
+  justify-content: space-between;
+  font-size: clamp(17px, 1.42vw, 21px);
+  line-height: 1.75;
+  gap: 20px;
+  padding: 21px 0;
+  color: white;
+}
+.faq details {
+  border-bottom: 1px solid var(--edge);
+}
+.faq summary:hover,
+.faq details[open] summary {
+  color: var(--tone);
+}
+.faq details[open] svg {
+  transform: rotate(45deg);
+}
+.detail .faq p {
+  color: #c3cee4;
+  line-height: 2;
+  font-size: 16px;
+  margin: 6px 0 24px;
+}
+.related {
+  padding: 60px 0 110px;
+}
+.related > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 28px;
+}
+.related a {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 24px;
+  min-height: 235px;
+  display: flex;
+  align-items: end;
+  background: #11162a;
+}
+.related img {
+  object-fit: cover;
+  z-index: -1;
+  transition: transform 0.5s;
+}
+.related span {
+  justify-content: space-between;
+  background: linear-gradient(transparent, #070a19 96%);
+  padding: 78px 24px 24px;
+  width: 100%;
+  font-size: 24px;
+  font-weight: 850;
+}
+.related a:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff38;
+  border-radius: inherit;
+}
+.related a:hover:after {
+  border-color: var(--tone);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .related a:hover img {
+    transform: scale(1.055);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .copy {
+    animation: enter 0.6s ease-out;
+  }
+  .prop {
+    animation: drift 5s ease-in-out infinite alternate;
+  }
+  .charm,
+  .orbit i {
+    animation: drift 4s ease-in-out infinite alternate-reverse;
+  }
+  @supports (animation-timeline: view()) {
+    .scene {
+      animation: glide linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+@keyframes enter {
+  from {
+    transform: translateY(12px);
+    opacity: 0.65;
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(6px) rotate(2deg);
+  }
+}
+@keyframes glide {
+  to {
+    transform: translateY(6%);
+  }
+}
+@media (max-width: 1000px) {
+  .hero,
+  .shortcuts,
+  .facts,
+  .related,
+  .faq {
+    width: 92%;
+  }
+  .copy {
+    width: 55%;
+  }
+  .detail .shortcuts a {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .detail .actions > :is(button, a) {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .hero {
+    display: block;
+    padding: 0 0 25px;
+    min-height: 0;
+  }
+  .detail::before {
+    background-size: 100% 890px;
+    opacity: 0.29;
+  }
+  .detail .cover {
+    background:
+      radial-gradient(
+        ellipse 78% 45% at 50% 24%,
+        color-mix(in srgb, var(--ink) 49%, transparent),
+        transparent
+      ),
+      linear-gradient(180deg, var(--surface), transparent 82%);
+  }
+  .cover::before {
+    mask-image: linear-gradient(black 15%, transparent 55%);
+  }
+  .cover .scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(310px, 85vw, 430px);
+    animation: none;
+    margin-top: 42px;
+  }
+  .scene .orbit {
+    width: min(132%, 660px);
+    height: 113%;
+    top: -8%;
+  }
+  .scene .preview {
+    bottom: 0;
+    font-size: 12px;
+    padding: 4px;
+    padding-inline-end: 12px;
+    gap: 7px;
+    min-height: 42px;
+  }
+  .preview img {
+    width: 44px;
+    height: 30px;
+  }
+  .copy {
+    width: 100%;
+    margin-top: 14px;
+    text-align: center;
+  }
+  .copy nav {
+    justify-content: center;
+    font-size: 13px;
+  }
+  .label {
+    margin: 17px auto 10px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+  .label:after {
+    content: '';
+    width: 34px;
+    height: 2px;
+    background: var(--tone);
+  }
+  .detail .copy h1 {
+    font-size: clamp(33px, 8.5vw, 47px);
+  }
+  .detail .copy > p {
+    font-size: 15px;
+    margin: 11px auto 0;
+    line-height: 1.85;
+  }
+  .actions {
+    justify-content: center;
+    margin-top: 20px;
+    gap: 9px;
+  }
+  .detail .actions > :is(button, a) {
+    min-height: 47px;
+    font-size: 13px;
+    padding: 0 13px;
+    gap: 6px;
+  }
+  .shortcuts {
+    border-radius: 19px;
+    padding: 9px 0;
+  }
+  .detail .shortcuts a {
+    flex-direction: column;
+    gap: 6px;
+    font-size: clamp(11px, 3.2vw, 14px);
+  }
+  .facts {
+    padding-top: 18px;
+  }
+  .detail .facts > div > span {
+    padding: 1px;
+    font-size: 12px;
+  }
+  .detail .facts > div:has(> span) {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0 auto;
+    width: fit-content;
+    column-gap: 20px;
+  }
+  .detail .facts > dl {
+    gap: 10px;
+    justify-content: space-around;
+  }
+  .detail .facts > dl dd {
+    font-size: 12px;
+  }
+  .detail .facts > dl dt {
+    font-size: 10px;
+  }
+  .detail .shortcuts a {
+    white-space: nowrap;
+  }
+  .faq {
+    display: block;
+    padding-block: 44px;
+  }
+  .detail .faq h2 {
+    margin-bottom: 20px;
+  }
+  .detail .story h2,
+  .related h2 {
+    font-size: clamp(26px, 6.6vw, 36px);
+  }
+  .detail .story > :is(div, main) > section:not(.faq) {
+    padding-block: 40px;
+  }
+  .related {
+    padding: 42px 0 100px;
+  }
+  .related > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .related a {
+    min-height: 165px;
+  }
+  .related span {
+    font-size: 21px;
+    padding: 60px 18px 17px;
+  }
+}
+
+.detail .story :is(:global(.escape-room-page), :global(.horror-cinema-page)) > section {
+  opacity: 1;
+  transform: none;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) p {
+  text-align: start;
+  line-height: 2;
+  font-size: 17px;
+}
+.story :global(.hero-chips) span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.story :global(.hero-stats) strong {
+  display: block;
+}
+.detail .story > div:has(> .cover) {
+  overflow: clip;
+}
+.detail .story :is(:global(.er-highlight), :global(.hc-highlight)) {
+  color: var(--tone);
+}
+.detail .story :is(:global(.er-section-title), :global(.hc-section-title)) {
+  margin-bottom: 26px;
+}
+.detail
+  .story
+  > main
+  > section:not(.faq)
+  :is(h2, h3)
+  :is(:global(.text-amber-300), :global(.text-purple-300), :global(.text-pink-400)) {
+  color: var(--tone);
+}
+@media (scripting: none) {
+  .story [style*='opacity:0'] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .scene .preview {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .detail .story :is(:global(.escape-room-page), :global(.horror-cinema-page)) :global(.container) {
+    padding-inline: 19px;
+  }
+  .detail .hero .actions > a {
+    padding-inline: 10px;
+  }
+  .detail .story .cover .actions {
+    gap: 7px;
+  }
+}
+
+.slides {
+  display: flex;
+  width: min(89%, 1320px);
+  margin: 28px auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+}
+.slides article {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  border-radius: 22px;
+  background: var(--glass);
+}
+.slides picture {
+  width: 44%;
+  flex: none;
+}
+.slides img {
+  width: 100%;
+  border-radius: 18px;
+}
+.slides a {
+  display: inline-block;
+  margin: 12px 0;
+  margin-inline-end: 18px;
+  color: var(--tone);
+}
+@media (max-width: 680px) {
+  .slides article {
+    flex-direction: column;
+  }
+  .slides picture {
+    width: 100%;
+  }
+}
+.cover[data-offscreen] :is(.prop, .charm, .orbit i) {
+  animation-play-state: paused;
+}
+.mobileSales {
+  display: none;
+}
+.detail .story :global(.highlight-keyword) {
+  color: var(--tone);
+  background: transparent;
+  padding: 0;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) {
+  white-space: normal;
+  text-align: start;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) p {
+  margin-block: 14px;
+}
+.detail .story :is(:global(.er-about-text), :global(.hc-about-text)) h3 {
+  margin-top: 24px;
+  font-weight: 800;
+  font-size: 21px;
+}
+.detail .story :is(:global(.er-about-grid), :global(.hc-about-grid)) {
+  opacity: 1;
+  transform: none;
+}
+.detail .story :global(.hero-chips) {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .mobileSales:not([hidden]) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    position: sticky;
+    bottom: 0;
+    z-index: 35;
+    padding: 12px 4% max(12px, env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--ink) 12%, #060613fa);
+    border-top: 1px solid var(--edge);
+  }
+  .mobileSales > :is(a, button) {
+    min-height: 47px;
+    flex: 1;
+    max-width: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
+    gap: 8px;
+    padding: 0;
+    border-radius: 32px;
+  }
+  .mobileSales > button {
+    color: #090c19;
+    background: var(--tone);
+  }
+  .mobileSales > a {
+    border: 1px solid #65ecc277;
+    color: #9cf4d7;
+    background: #0a282d;
+  }
+  .detail .facts :global(.hero-stats) {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    padding-block: 12px;
+  }
+  .detail .facts :global(.hstat) {
+    padding: 0;
+    border: 0;
+  }
+  .detail .facts :global(.hero-chips) {
+    gap: 5px;
+  }
+  .detail .facts :global(.hero-chips) span {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .detail .facts > div:not([class]) {
+    gap: 4px;
+  }
+  .detail .facts > div > div:has(> svg) {
+    padding: 10px;
+  }
+  .detail .facts > div > div > svg {
+    margin-bottom: 5px;
+  }
+  .detail .facts > div > div > svg + div {
+    font-size: 24px;
+  }
+}
+.detail .story :global(.text-slate-500) {
+  color: #a7b5cf;
+}
+
+.detail .story .chapters {
+  min-width: 0;
+  width: 100%;
+  max-width: 780px;
+}
+.chapters details,
+.faq details {
+  background: var(--glass);
+  border-radius: 18px;
+  margin-bottom: 10px;
+  border: 1px solid var(--edge);
+  scroll-margin-top: 94px;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.chapters details[open],
+.faq details[open] {
+  border-color: color-mix(in srgb, var(--tone) 42%, transparent);
+  background: linear-gradient(125deg, #10182c 40%, color-mix(in srgb, var(--tone) 9%, #10182c));
+}
+.detail .chapters summary,
+.detail .faq summary {
+  padding: 18px 20px;
+  cursor: pointer;
+  list-style: none;
+  gap: 12px;
+}
+.chapters summary::-webkit-details-marker,
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.detail .story .chapters summary h3 {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #fafbff;
+  font-size: clamp(16px, 1.34vw, 20px);
+  font-weight: 800;
+  line-height: 1.75;
+  margin: 0;
+  text-wrap: pretty;
+}
+.detail .chapters h3 span {
+  color: var(--tone);
+  font: 700 13px/1.5 system-ui;
+  direction: ltr;
+}
+.chapters summary svg,
+.faq summary svg {
+  color: var(--tone);
+  flex: none;
+  margin-inline-start: auto;
+  transition: transform 0.24s;
+}
+.chapters summary svg {
+  margin-inline-end: 4px;
+}
+.chapters [open] summary svg {
+  transform: rotate(45deg);
+}
+.detail .story :is(.chapters, .faq) details p {
+  margin: 0;
+  padding: 0 20px 20px;
+  font-size: 16px;
+  color: #cfdaee;
+  line-height: 2.05;
+  text-align: start;
+}
+.detail .mobileSales .indexButton {
+  background: #ffffff10;
+  color: white;
+  border: 1px solid var(--edge);
+  flex: 0 0 46px;
+}
+.indexSheet {
+  color: white;
+  background: color-mix(in srgb, var(--ink) 12%, #0b0b16);
+  margin: auto auto 0;
+  border-radius: 24px 24px 0 0;
+  border: 1px solid var(--edge);
+  width: 100%;
+  max-width: 620px;
+  max-height: 78dvh;
+  overscroll-behavior: contain;
+  padding: 0 18px max(16px, env(safe-area-inset-bottom));
+}
+.indexSheet::backdrop {
+  background: #020516c9;
+}
+.indexSheet > div,
+.indexSheet a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--edge);
+  padding-block: 14px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+.indexSheet > div {
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--ink) 12%, #0b0b16);
+  font-size: 19px;
+  padding-block: 10px;
+}
+.indexSheet button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.indexSheet svg,
+.indexSheet a[aria-current] {
+  color: var(--tone);
+  flex: none;
+}
+.related small {
+  display: block;
+  color: #e4e9fa;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  margin-top: 5px;
+}
+.related span {
+  gap: 12px;
+  background: linear-gradient(transparent, #070a19e8 62%, #070a19);
+}
+.related svg {
+  flex: none;
+  box-sizing: content-box;
+  padding: 10px;
+  border: 1px solid #fff5;
+  border-radius: 50%;
+}
+@media (max-width: 760px) {
+  .detail .chapters summary,
+  .detail .faq summary {
+    padding: 15px;
+    font-size: 16px;
+  }
+  .detail .story .chapters summary h3 {
+    gap: 10px;
+  }
+  .detail .story :is(.chapters, .faq) details p {
+    padding: 0 15px 16px;
+    font-size: 15px;
+  }
+  .detail .mobileSales {
+    gap: 7px;
+    padding-inline: 12px;
+  }
+  .mobileSales > :is(a, button) {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .detail .facts > div:has(> div > svg) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .detail .facts > div > div:has(> svg) {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0 8px;
+    text-align: start;
+  }
+  .detail .facts > div > div > svg {
+    grid-row: span 2;
+    width: 22px;
+    color: var(--tone);
+  }
+  .detail .facts > div > div > svg + div {
+    font-size: 19px;
+  }
+  .detail .facts > div > div:has(> svg) > div:last-child {
+    font-size: 12px;
+  }
+}
+
+.detail .story .panorama {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 30px;
+  background: var(--surface);
+  margin-bottom: 30px;
+  border: 1px solid var(--edge);
+}
+.detail .panorama > img {
+  object-fit: cover;
+  width: 66% !important;
+  right: auto !important;
+  mask-image: linear-gradient(to right, black 25%, transparent 100%);
+  z-index: -1;
+}
+.detail[dir='ltr'] .panorama > img {
+  left: auto !important;
+  right: 0 !important;
+  mask-image: linear-gradient(to left, black 25%, transparent 100%);
+}
+.detail .panorama > div {
+  padding: clamp(26px, 4vw, 64px);
+  min-height: clamp(225px, 21vw, 338px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 60%;
+  background: radial-gradient(
+    ellipse at 90% 100%,
+    color-mix(in srgb, var(--tone) 12%, transparent),
+    transparent 74%
+  );
+}
+.detail .story .panorama h2 {
+  text-align: start;
+  margin: 0;
+  color: white;
+}
+.detail .story .panorama > div:before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 3px;
+  background: var(--tone);
+  margin-bottom: 16px;
+  border-radius: 3px;
+}
+@media (max-width: 760px) {
+  .detail .panorama > img {
+    width: 100% !important;
+    mask-image: linear-gradient(black, transparent 85%) !important;
+  }
+  .detail .panorama > div {
+    width: 100%;
+    padding: 158px 20px 22px;
+  }
+  .detail .story .panorama h2 {
+    font-size: 24px;
+  }
+}
+
+.detail .faqHeading img {
+  object-fit: contain;
+  width: min(180px, 55%);
+  height: auto;
+  margin-bottom: 26px;
+}
+.detail .related a {
+  background:
+    radial-gradient(ellipse at 57% 33%, color-mix(in srgb, var(--glow) 45%, transparent), transparent 55%),
+    linear-gradient(135deg, color-mix(in srgb, var(--ink) 70%, #060715), #080810);
+  min-height: 320px;
+}
+.related a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/products/dust.webp') center / 630px auto;
+}
+.detail .related .relatedArt {
+  position: absolute;
+  width: 100%;
+  height: 55%;
+  object-fit: contain;
+  top: 7%;
+}
+.detail .related span {
+  position: relative;
+  background: linear-gradient(transparent, #070716ee 70%);
+}
+@media (max-width: 760px) {
+  .detail .faqHeading img {
+    width: 96px;
+    margin-bottom: 16px;
+  }
+  .detail .related a {
+    min-height: 145px;
+  }
+  .detail .related .relatedArt {
+    width: 35%;
+    height: 86%;
+    inset-inline-end: 2%;
+  }
+  .detail .related span {
+    background: none;
+    padding: 20px;
+    padding-inline-end: 36%;
+    display: block;
+  }
+  .related span svg {
+    display: none;
+  }
+}
+
+.detail > header > div {
+  background:
+    linear-gradient(112deg, #ffffff0b, transparent 58%, #ffffff08),
+    color-mix(in srgb, var(--ink) 10%, #060613de);
+  border-color: #ffffff30;
+}
+.detail .preview {
+  z-index: 1;
+}
+.detail .shortcuts svg {
+  transition: transform 0.28s;
+}
+@media (hover: hover) {
+  .detail .shortcuts a:hover svg {
+    transform: translateY(-3px) scale(1.09);
+  }
+}
+@media (min-width: 761px) {
+  .detail .faqHeading {
+    align-self: start;
+    position: sticky;
+    top: 118px;
+  }
+  .detail .faqHeading img {
+    transform: rotate(-9deg);
+  }
+  .detail .faq > div:last-child {
+    width: 100%;
+    max-width: none;
+  }
+  .detail .faq {
+    align-items: start;
+  }
+  .detail .related a {
+    min-height: clamp(335px, 26vw, 390px);
+  }
+}
+@media (min-width: 761px) and (max-width: 1000px) {
+  .detail .related > div {
+    gap: 12px;
+  }
+  .detail .related span {
+    font-size: 20px;
+    padding: 70px 16px 16px;
+  }
+  .detail .related span svg {
+    display: none;
+  }
+  .detail .related .relatedArt {
+    height: 47%;
+  }
+}
+@media (max-width: 760px) {
+  .detail .faqHeading {
+    display: grid;
+    grid-template-columns: 74px 1fr;
+    gap: 14px;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .detail .faqHeading img {
+    width: 74px;
+    margin: 0;
+  }
+  .detail .faqHeading h2 {
+    margin: 0;
+    font-size: 24px;
+  }
+  .detail .faqHeading > p {
+    grid-column: 1/-1;
+    margin: 0;
+  }
+  .detail .mobileSales:not([hidden]) {
+    width: min(calc(100% - 18px), 564px);
+    margin-inline: auto;
+    padding: 7px;
+    background: color-mix(in srgb, var(--ink) 12%, #080919);
+    border: 1px solid #ffffff36;
+    border-radius: 42px;
+    box-shadow:
+      0 10px 24px #03010f88,
+      inset 0 1px 0 #ffffff0f;
+    bottom: max(10px, env(safe-area-inset-bottom));
+  }
+  .detail .mobileSales > :is(button, a) {
+    font-size: clamp(12px, 3.55vw, 15px);
+  }
+  .detail .mobileSales .indexButton {
+    flex-basis: 44px;
+  }
+  .detail .mobileSales .indexSheet {
+    background: color-mix(in srgb, var(--ink) 12%, #0b0b16);
+  }
+  .detail .shortcuts {
+    border-radius: 24px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .zoom[open],
+  .indexSheet[open] {
+    animation: enter 0.25s ease-out;
+  }
+  .detail .story details[open] > p {
+    animation: enter 0.24s ease-out;
+  }
+}

@@ -1,3 +1,4 @@
+import { getUrl, canonicalUrl } from '@/lib/utils'
 import './UnifiedSection.css'
 import HeroSlider from './HeroSlider'
 import NewsGrid from './NewsGrid'
@@ -33,18 +34,13 @@ export async function generateMetadata({ params }) {
   }
 
   const siteUrl = 'https://funtec.ir'
-  const canonical = `${siteUrl}/${locale}/home2`
+  const canonical = siteUrl + getUrl(locale, '/home2')
 
   return {
     title: titles[locale] || titles.fa,
     description: descriptions[locale] || descriptions.fa,
     alternates: {
       canonical: canonical,
-      languages: {
-        'fa-IR': `${siteUrl}/fa/home2`,
-        'en-US': `${siteUrl}/en/home2`,
-        'ar-SA': `${siteUrl}/ar/home2`,
-      },
     },
     keywords: locale === 'fa'
       ? 'خرید تجهیزات لیزر تگ، سیستم لیزر تگ، قیمت لیزر تگ، فروش لیزر تگ، طراحی اتاق فرار، ساخت اتاق فرار، تجهیزات شهربازی، لیست قیمت ۱۴۰۵، لیزرماز، حاکمیت وحشت، راه‌اندازی شهربازی سرپوشیده، مرکز تفریحی مدرن، فان تک، FunTec'
@@ -165,7 +161,7 @@ export default async function Home2({ params }) {
     "url": "https://funtec.ir",
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://funtec.ir/fa/news?q={search_term_string}",
+      "target": "https://funtec.ir/blog?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };
@@ -178,13 +174,13 @@ export default async function Home2({ params }) {
         "@type": "ListItem",
         "position": 1,
         "name": "خانه",
-        "item": "https://funtec.ir/fa"
+        "item": canonicalUrl(locale, '/')
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "نسخه جدید - Home 2",
-        "item": "https://funtec.ir/fa/home2"
+        "item": canonicalUrl(locale, '/home2')
       }
     ]
   };

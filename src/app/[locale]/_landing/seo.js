@@ -13,13 +13,12 @@ export function homeMetadata(locale) {
     description,
     alternates: {
       canonical,
-      languages: { fa: '/', en: '/en', ar: '/ar', 'x-default': '/' },
     },
     robots: {
-      index: true,
+      index: locale === 'fa',
       follow: true,
       googleBot: {
-        index: true,
+        index: locale === 'fa',
         follow: true,
         'max-image-preview': 'large',
         'max-snippet': -1,
@@ -33,7 +32,6 @@ export function homeMetadata(locale) {
       type: 'website',
       siteName: 'FunTec',
       locale: locales[locale],
-      alternateLocale: Object.values(locales).filter((value) => value !== locales[locale]),
       images: [{ url: shareImage, width: 1200, height: 630, alt: title }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [shareImage] },

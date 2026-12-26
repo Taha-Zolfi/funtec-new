@@ -2,13 +2,17 @@
 import ExcavatorPage from './ExcavatorPage'
 import initTranslations from '../../../i18n'
 import TranslationsProvider from '../../../components/TranslationsProvider'
-import Navbar2 from '../../home2/Navbar2'
+import Detail, { detailMetadata } from '../_detail/Detail'
 import { siteUrl, getUrl } from '@/lib/utils'
-import ProductPageShell from '@/app/admin/components/ProductPageShell'
 
 const i18nNamespaces = ['common', 'home', 'products']
 
 export async function generateMetadata({ params }) {
+  const { locale } = await params
+  return detailMetadata(locale, 'بیل-مکانیکی', await originalMetadata({ params }))
+}
+
+async function originalMetadata({ params }) {
     const { locale } = await params
 
     const titles = {
@@ -37,11 +41,6 @@ export async function generateMetadata({ params }) {
         keywords: keywords[locale] || keywords.fa,
         alternates: {
             canonical: getUrl(locale, `/products/${slug}`),
-            languages: {
-                'fa-IR': `/products/${slug}`,
-                'en-US': `/en/products/${slug}`,
-                'ar-AE': `/ar/products/${slug}`,
-            },
         },
         openGraph: {
             title: titles[locale] || titles.fa,
@@ -66,7 +65,7 @@ export async function generateMetadata({ params }) {
             images: ['/uploads/products/excavator-main.webp'],
         },
         robots: {
-            index: true,
+            index: locale === 'fa',
             follow: true,
         },
     }
@@ -82,10 +81,9 @@ export default async function ExcavatorProductPage({ params }) {
             locale={locale}
             resources={resources}
         >
-            <Navbar2 locale={locale} />
-            <ProductPageShell slug="بیل-مکانیکی" locale={locale}>
+            <Detail slug="بیل-مکانیکی" locale={locale}>
               <ExcavatorPage locale={locale} />
-            </ProductPageShell>
+            </Detail>
         </TranslationsProvider>
     )
 }

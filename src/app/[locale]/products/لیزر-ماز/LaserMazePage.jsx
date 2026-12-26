@@ -1,22 +1,14 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import { getUrl } from '@/lib/utils'
+import { Panorama, Spotlight, ProductHero, ProductFAQ } from '../_detail/Sections'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useScroll, useTransform, useInView } from 'framer-motion';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import {
-  Phone, X, CheckCircle, ChevronDown, ChevronLeft, ArrowDown, Shield, TrendingUp,
-  Timer, Users, Cpu, Radio, Monitor, Eye, Volume2, Wifi, Zap, Factory,
-  Wrench, BadgeCheck, BarChart3, Banknote, Sparkles, Package, Crown, Calculator,
-  MessageCircle, Trophy, MapPin, FileText, Truck, GraduationCap, CreditCard,
-  Target, Award, Star, Quote, Building2, Gamepad2, Clock, ThumbsUp,
-  Layers, Lock, Settings, Lightbulb, Wind, Gauge, Activity, Footprints,
-  Brain, Heart, Flame, Gem, Rocket, Gift, AlertTriangle, CircleDot,
-  ScanLine, Boxes, Grid3X3, Move3D, Maximize2, RefreshCw, Play
-} from 'lucide-react';
+import { Phone, CheckCircle, ChevronLeft, Shield, TrendingUp, Timer, Users, Cpu, Monitor, Eye, Volume2, Zap, Factory, Wrench, BadgeCheck, Banknote, Sparkles, Package, Crown, MessageCircle, Trophy, MapPin, FileText, Truck, GraduationCap, CreditCard, Target, Star, Quote, Building2, Gamepad2, Clock, Layers, Settings, Lightbulb, Wind, Activity, Heart, Rocket, ScanLine, Boxes, Move3D, Maximize2, RefreshCw, Play } from 'lucide-react'
 import PhoneModal from '@/app/components/PhoneModal/PhoneModal';
-import HeroSlider from '../../home2/HeroSlider';
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ANIMATED COUNTER
@@ -45,28 +37,17 @@ const AnimatedCounter = ({ end, suffix = '', duration = 1400 }) => {
   );
 };
 
-
-
 /* ═══════════════════════════════════════════════════════════════════════════
    MAIN COMPONENT
 ═══════════════════════════════════════════════════════════════════════════ */
 const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
   const { t: tProducts } = useTranslation('products');
   const [showPhoneModal, setShowPhoneModal] = useState(false);
-  const [openFaq, setOpenFaq] = useState(null);
-  const [showMobileCTA, setShowMobileCTA] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
-  const heroRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
     setIsMounted(true);
-    const onScroll = () => setShowMobileCTA(window.scrollY > 650);
-    window.addEventListener('scroll', onScroll);
-    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   const contactNumbers = [
@@ -319,221 +300,52 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
      SCHEMA MARKUP (SEO)
   ═══════════════════════════════════════════════════════════════════════════ */
 
-  const productSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: 'سیستم لیزر ماز حرفه‌ای فان‌تک',
-    description: 'خرید و راه‌اندازی سیستم لیزر ماز (Laser Maze) برای شهربازی، مراکز تفریحی و اتاق‌های فرار. تجربه هیجان‌انگیز عبور از تله‌های لیزری با طراحی تم سینمایی و سیستم امتیازدهی هوشمند.',
-    image: ['/lasermaze.webp'],
-    brand: { '@type': 'Brand', name: 'فان‌تک' },
-    manufacturer: { '@type': 'Organization', name: 'گروه صنعتی فان‌تک' },
-    offers: {
-      '@type': 'AggregateOffer',
-      lowPrice: '350000000',
-      highPrice: '850000000',
-      priceCurrency: 'IRR',
-      availability: 'https://schema.org/InStock',
-      seller: { '@type': 'Organization', name: 'فان‌تک' }
-    },
-    aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', reviewCount: '156', bestRating: '5' }
-  };
-
-  const faqSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
-
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    name: 'فان‌تک - تولیدکننده سیستم لیزر ماز',
-    description: 'طراحی، تولید و نصب سیستم‌های لیزر ماز حرفه‌ای برای مراکز تفریحی در ایران.',
-    image: '/lasermaze.webp',
-    telephone: '+989194609590',
-    url: 'https://funtech.ir',
-    address: { '@type': 'PostalAddress', addressCountry: 'IR', addressLocality: 'تهران' },
-    priceRange: '$$$',
-    openingHours: 'Sa-Th 09:00-21:00'
-  };
-
-  const breadcrumbSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: locale === 'fa' ? 'صفحه اصلی' : 'Home', item: `https://funtech.ir/${locale}` },
-      { '@type': 'ListItem', position: 2, name: locale === 'fa' ? 'محصولات' : 'Products', item: `https://funtech.ir/${locale}/products` },
-      { '@type': 'ListItem', position: 3, name: locale === 'fa' ? 'لیزر ماز' : 'Laser Maze', item: `https://funtech.ir/${locale}/products/لیزر-ماز` }
-    ]
-  };
-
   return (
     <>
       {/* Schema Markup */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
 
       <main dir="rtl" className="min-h-screen bg-slate-950 text-white">
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 1: HERO
         ═══════════════════════════════════════════════════════════════════ */}
-        {slides && slides.length > 0 ? (
-          <HeroSlider slides={slides} locale={locale} />
-        ) : (
-          <header ref={heroRef} className="relative min-h-[100svh] overflow-hidden">
-          <motion.div style={{ y: bgY, scale: bgScale }} className="absolute inset-0">
-            <Image
-              src="/lasermaze.webp"
-              alt="خرید سیستم لیزر ماز و تله لیزری هوشمند برای شهربازی و اتاق فرار - فان‌تک"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover opacity-55"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-slate-950/30 to-slate-950" />
-            <div className="absolute inset-0 bg-[radial-gradient(1200px_circle_at_70%_20%,rgba(147,51,234,0.25),transparent_55%)]" />
-            <div className="absolute inset-0 bg-[radial-gradient(800px_circle_at_20%_80%,rgba(236,72,153,0.15),transparent_55%)]" />
-          </motion.div>
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24 pb-16">
-            <div className="grid items-center gap-10 lg:grid-cols-12">
-
-              {/* Hero Content */}
-              <motion.div
-                initial={{ opacity: 1, y: 0 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5 }}
-                className="lg:col-span-7"
-              >
-                <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/25 bg-purple-500/10 px-4 py-2">
-                  <span className="h-2 w-2 rounded-full bg-purple-400 animate-pulse" />
-                  <span className="text-xs font-bold text-purple-300 tracking-wide">
-                    LASER MAZE SYSTEM • MISSION IMPOSSIBLE
-                  </span>
-                </div>
-
-                <h1 className="mt-6 text-4xl font-black leading-tight sm:text-5xl md:text-6xl">
-                  خرید لیزر ماز
-                  <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-l from-purple-300 via-fuchsia-400 to-pink-500 animate-gradient-x">
-                    و استعلام قیمت تجهیزات لیزر ماز
-                  </span>
-                </h1>
-
-                <p className="mt-6 text-lg leading-relaxed text-slate-300 max-w-2xl">
-                  <strong className="text-white">فان‌تک</strong> برترین تولید کننده لیزر ماز و تجهیزات لیزر ماز شهربازی در ایران.
-                  راه اندازی لیزر ماز با <strong className="text-purple-300">هزینه ساخت بصرفه</strong> و بازگشت سرمایه سریع.
-                  ما در تمام مراحل طراحی و اجرا در کنار شما هستیم.
-                </p>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <button
-                    onClick={() => setShowPhoneModal(true)}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-l from-purple-500 to-fuchsia-500 px-6 py-4 font-black text-white shadow-lg shadow-purple-500/25 hover:brightness-110 transition"
-                  >
-                    <Phone className="h-5 w-5" />
-                    تماس با واحد فروش
-                    <ChevronLeft className="h-5 w-5" />
-                  </button>
-
-                  <Link
-                    href={`/${locale}/catalogue`}
-                    className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-6 py-4 font-bold hover:bg-white/10 transition"
-                  >
-                    <Package className="h-5 w-5" />
-                    مشاهده کاتالوگ
-                  </Link>
-                </div>
-
+        <ProductHero slides={slides}
+              locale={locale}
+              slug="لیزر-ماز"
+              intro="intro"
+              features="highlights"
+              title={
+                <>
+                  {' '}
+                  خرید لیزر ماز <br /> <strong> و استعلام قیمت تجهیزات لیزر ماز </strong>{' '}
+                </>
+              }
+              lead={
+                <>
+                  <strong>فان‌تک</strong> برترین تولید کننده لیزر ماز و تجهیزات لیزر ماز شهربازی در ایران. راه اندازی
+                  لیزر ماز با <strong>هزینه ساخت بصرفه</strong> و بازگشت سرمایه سریع. ما در تمام مراحل طراحی و اجرا در
+                  کنار شما هستیم.
+                </>
+              }
+              facts={
                 <div className="mt-6 flex flex-wrap gap-2 text-xs text-slate-400">
                   {['گارانتی ۱۲ ماهه', 'نصب رایگان', 'طراحی تم اختصاصی', 'بدون اپراتور'].map((badge) => (
-                    <span key={badge} className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5">
+                    <span
+                      key={badge}
+                      className="flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-3 py-1.5"
+                    >
                       <CheckCircle className="h-3 w-3 text-purple-400" />
                       {badge}
                     </span>
                   ))}
                 </div>
-              </motion.div>
+              }
+            />
 
-              {/* Hero Dashboard */}
-              <motion.aside
-                initial={{ opacity: 1, y: 0 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.1 }}
-                className="lg:col-span-5"
-              >
-                <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-[1px]">
-                  <div className="rounded-3xl bg-slate-950/70 backdrop-blur-xl p-6">
-                    <div className="flex items-start justify-between gap-4">
-                      <div>
-                        <div className="text-sm text-slate-400">نمای کلی سرمایه‌گذاری</div>
-                        <div className="mt-1 text-xl font-black">پکیج ۳۲ پرتو (پیشنهادی)</div>
-                      </div>
-                      <div className="rounded-2xl bg-purple-500/10 border border-purple-500/20 p-3">
-                        <ScanLine className="h-6 w-6 text-purple-400" />
-                      </div>
-                    </div>
-
-                    <div className="mt-6 grid grid-cols-3 gap-3">
-                      {[
-                        { icon: Trophy, v: 150, s: '+', t: 'پروژه نصب' },
-                        { icon: Timer, v: 6, s: '', t: 'ماه ROI' },
-                        { icon: Maximize2, v: 12, s: '', t: 'متر حداقل' },
-                      ].map((it, idx) => (
-                        <div key={idx} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
-                          <it.icon className="mx-auto h-5 w-5 text-purple-400 mb-2" />
-                          <div className="text-2xl font-black text-white">
-                            <AnimatedCounter end={it.v} suffix={it.s} />
-                          </div>
-                          <div className="text-[11px] text-slate-400">{it.t}</div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <div className="flex items-center justify-between text-sm">
-                        <span className="text-slate-400">ظرفیت ساعتی</span>
-                        <span className="font-bold text-purple-300">۲۰-۳۰ بازیکن</span>
-                      </div>
-                      <div className="mt-3 text-xs text-slate-500">
-                        هر بازی فقط ۲-۳ دقیقه = چرخش سریع مشتری = درآمد بالا
-                      </div>
-                    </div>
-
-                    <div className="mt-4 p-4 rounded-2xl bg-gradient-to-r from-purple-500/10 to-fuchsia-500/10 border border-purple-500/20">
-                      <div className="flex items-center gap-3">
-                        <Play className="h-5 w-5 text-purple-400" />
-                        <div>
-                          <div className="font-bold text-purple-300">سیستم کاملاً اتوماتیک</div>
-                          <div className="text-xs text-slate-400">بدون نیاز به اپراتور دائمی</div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.aside>
-            </div>
-
-            <div className="mt-10 flex justify-center">
-              <a href="#intro" className="inline-flex flex-col items-center gap-2 text-slate-400 hover:text-purple-300 transition">
-                <span className="text-xs">بیشتر بخوانید</span>
-                <ArrowDown className="h-5 w-5 animate-bounce" />
-              </a>
-            </div>
-                      </div>
-                    </header>
-                  )}
                   {/* ═══════════════════════════════════════════════════════════════════
             SECTION 2: INTRODUCTION (SEO-RICH)
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="intro" className="relative py-24">
-          <div className="absolute inset-0 bg-[radial-gradient(900px_circle_at_20%_20%,rgba(147,51,234,0.1),transparent_55%)]" />
+        <section data-block="laser-intro" id="intro" className="relative py-24">
           <div className="mx-auto max-w-7xl px-4">
             <div className="grid gap-12 lg:grid-cols-12 items-start">
 
@@ -672,15 +484,15 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                     دانستنی‌های لیزر ماز
                   </h3>
                   <div className="space-y-3">
-                    <Link href={`/${locale}/news/تجهیزات-مدرن-شهربازی`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={getUrl('fa', `/news/تجهیزات-مدرن-شهربازی`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-indigo-300">آینده لیزر ماز در شهربازی‌ها</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={`/${locale}/news/تجهیزات-شهربازی-سرپوشیده-مدرن`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={getUrl('fa', `/news/تجهیزات-شهربازی-سرپوشیده-مدرن`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-indigo-300">راهنمای جامع تجهیزات لیزر ماز</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
-                    <Link href={`/${locale}/news/درآمد-شهربازی-سرمایه-گذاری`} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
+                    <Link href={getUrl('fa', `/news/درآمد-شهربازی-سرمایه-گذاری`)} className="group flex items-center justify-between p-3 rounded-xl bg-white/5 hover:bg-white/10 transition">
                       <span className="text-sm font-bold text-slate-300 group-hover:text-indigo-300">سودآوری لیزر ماز تجاری</span>
                       <ChevronLeft className="h-4 w-4 text-slate-500" />
                     </Link>
@@ -703,16 +515,72 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             </div>
           </div>
         </section>
+<details className="product-insights"><summary>اطلاعات سرمایه‌گذاری و راه‌اندازی لیزر ماز</summary><motion.aside
+                initial={{ opacity: 1, y: 0 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="lg:col-span-5"
+              >
+                <div className="rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-[1px]">
+                  <div className="rounded-3xl bg-slate-950/70 backdrop-blur-xl p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <div className="text-sm text-slate-400">نمای کلی سرمایه‌گذاری</div>
+                        <div className="mt-1 text-xl font-black">پکیج ۳۲ پرتو (پیشنهادی)</div>
+                      </div>
+                      <div className="rounded-2xl bg-purple-500/10 border border-purple-500/20 p-3">
+                        <ScanLine className="h-6 w-6 text-purple-400" />
+                      </div>
+                    </div>
+
+                    <div className="mt-6 grid grid-cols-3 gap-3">
+                      {[
+                        { icon: Trophy, v: 150, s: '+', t: 'پروژه نصب' },
+                        { icon: Timer, v: 6, s: '', t: 'ماه ROI' },
+                        { icon: Maximize2, v: 12, s: '', t: 'متر حداقل' },
+                      ].map((it, idx) => (
+                        <div key={idx} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center">
+                          <it.icon className="mx-auto h-5 w-5 text-purple-400 mb-2" />
+                          <div className="text-2xl font-black text-white">
+                            <AnimatedCounter end={it.v} suffix={it.s} />
+                          </div>
+                          <div className="text-[11px] text-slate-400">{it.t}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="mt-5 rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <div className="flex items-center justify-between text-sm">
+                        <span className="text-slate-400">ظرفیت ساعتی</span>
+                        <span className="font-bold text-purple-300">۲۰-۳۰ بازیکن</span>
+                      </div>
+                      <div className="mt-3 text-xs text-slate-500">
+                        هر بازی فقط ۲-۳ دقیقه = چرخش سریع مشتری = درآمد بالا
+                      </div>
+                    </div>
+
+                    <div className="mt-4 p-4 rounded-2xl bg-gradient-to-r from-purple-500/10 to-fuchsia-500/10 border border-purple-500/20">
+                      <div className="flex items-center gap-3">
+                        <Play className="h-5 w-5 text-purple-400" />
+                        <div>
+                          <div className="font-bold text-purple-300">سیستم کاملاً اتوماتیک</div>
+                          <div className="text-xs text-slate-400">بدون نیاز به اپراتور دائمی</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </motion.aside></details>
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 3: USAGE LOCATIONS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-20">
+        <section data-block="venues" id="venues" className="py-20">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
+              <Panorama image="modern-park-guide"><h2 className="text-3xl sm:text-4xl font-black">
                 مکان‌های مناسب برای <span className="text-purple-300">نصب لیزر ماز</span>
-              </h2>
+              </h2></Panorama>
               <p className="mt-3 text-slate-400 max-w-2xl mx-auto">
                 لیزر ماز در هر فضای تفریحی جا می‌شود و همیشه پرمشتری است
               </p>
@@ -741,7 +609,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 4: COMPARISON TABLE
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="comparison" className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent scroll-mt-10">
+        <section data-block="comparison" id="comparison" className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent scroll-mt-10">
           <div className="mx-auto max-w-5xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -755,7 +623,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             <motion.div
               initial={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="rounded-3xl border border-white/10 overflow-hidden"
+              data-compare="" className="rounded-3xl border border-white/10 overflow-hidden"
             >
               {/* Header */}
               <div className="grid grid-cols-3 bg-white/5">
@@ -792,16 +660,18 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 5: FEATURES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="equipment" className="py-24" id="highlights">
           <div className="mx-auto max-w-7xl px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
-                ویژگی‌های منحصربه‌فرد <span className="text-purple-300">لیزر ماز فان‌تک</span>
-              </h2>
-              <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
-                تکنولوژی و طراحی که در نمونه‌های دیگر پیدا نمی‌کنید
-              </p>
-            </div>
+            <Spotlight art="lasermaze-node">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl sm:text-4xl font-black">
+                    ویژگی‌های منحصربه‌فرد <span className="text-purple-300">لیزر ماز فان‌تک</span>
+                  </h2>
+                  <p className="text-slate-400 mt-3 max-w-2xl mx-auto">
+                    تکنولوژی و طراحی که در نمونه‌های دیگر پیدا نمی‌کنید
+                  </p>
+                </div>
+            </Spotlight>
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {features.map((f, i) => (
@@ -826,7 +696,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 6: BENEFITS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-20 bg-gradient-to-b from-slate-900/50 to-transparent">
+        <section data-block="returns" id="returns" className="py-20 bg-gradient-to-b from-slate-900/50 to-transparent">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -856,7 +726,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 7: PACKAGES
         ═══════════════════════════════════════════════════════════════════ */}
-        <section id="packages" className="py-24 scroll-mt-10">
+        <section data-block="packages" id="packages" className="py-24 scroll-mt-10">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -934,7 +804,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 8: WHY FUNTECH
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent">
+        <section data-block="trust" id="trust" className="py-24 bg-gradient-to-b from-purple-950/10 to-transparent">
           <div className="mx-auto max-w-7xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -970,7 +840,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 9: SETUP STEPS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="roadmap" id="roadmap" className="py-24">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -1009,7 +879,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 10: TESTIMONIALS
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent">
+        <section data-block="stories" id="stories" className="py-24 bg-gradient-to-b from-slate-900/50 to-transparent">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl sm:text-4xl font-black">
@@ -1051,53 +921,12 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 11: FAQ
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
-          <div className="mx-auto max-w-4xl px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl sm:text-4xl font-black">
-                سوالات متداول <span className="text-purple-300">لیزر ماز</span>
-              </h2>
-              <p className="text-slate-400 mt-3">پاسخ به پرتکرارترین سوالات خریداران</p>
-            </div>
-
-            <div className="space-y-3">
-              {faqs.map((faq, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.03 }}
-                  className="rounded-2xl border border-white/10 bg-white/[0.03] overflow-hidden"
-                >
-                  <button
-                    className="w-full flex items-center justify-between p-5 text-right"
-                    onClick={() => setOpenFaq(openFaq === i ? null : i)}
-                  >
-                    <h3 className="font-bold text-slate-200 pl-4 text-sm sm:text-base">{faq.q}</h3>
-                    <ChevronDown className={`h-5 w-5 text-purple-300 flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-180' : ''}`} />
-                  </button>
-                  <AnimatePresence>
-                    {openFaq === i && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                      >
-                        <p className="px-5 pb-5 text-slate-400 leading-relaxed text-sm">{faq.a}</p>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <ProductFAQ items={faqs} title="سوالات متداول لیزر ماز" intro="پاسخ به پرتکرارترین سوالات خریداران" />
 
         {/* ═══════════════════════════════════════════════════════════════════
             SECTION 12: FINAL CTA
         ═══════════════════════════════════════════════════════════════════ */}
-        <section className="py-24">
+        <section data-block="contact" id="contact" className="py-24">
           <div className="mx-auto max-w-5xl px-4">
             <motion.div
               initial={{ opacity: 1, y: 0 }}
@@ -1146,7 +975,7 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
                     تماس با واحد فروش
                   </button>
                   <Link
-                    href={`/${locale}/catalogue`}
+                    href={getUrl(locale, `/catalogue`)}
                     className="inline-flex items-center justify-center gap-3 px-8 py-5 bg-green-500 hover:bg-green-400 rounded-2xl font-bold text-xl transition"
                   >
                     <Package className="w-6 h-6 text-white" />
@@ -1157,39 +986,6 @@ const LaserMazePage = ({ locale = 'fa', slides = [] }) => {
             </motion.div>
           </div>
         </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════
-            STICKY MOBILE CTA
-        ═══════════════════════════════════════════════════════════════════ */}
-        <AnimatePresence>
-          {showMobileCTA && (
-            <motion.div
-              initial={{ y: 100, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 100, opacity: 0 }}
-              className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-slate-950/95 backdrop-blur-xl p-4 lg:hidden"
-            >
-              <div className="mx-auto flex max-w-lg gap-3">
-                <button
-                  onClick={() => setShowPhoneModal(true)}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-purple-500 px-4 py-3.5 font-black text-white"
-                >
-                  <Phone className="h-5 w-5" />
-                  تماس
-                </button>
-                <a
-                  href="https://wa.me/989194609590"
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3.5 font-black"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  واتس‌اپ
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <div className="h-20 lg:hidden" />
       </main>
 
       {/* Phone Modal */}
