@@ -1,101 +1,145 @@
 .pp-dev-bottom-signature {
-    width: 100%;
-    padding: 10px 0;
-    background: #020202;
-    border-top: 1px solid rgba(255, 255, 255, 0.04);
-    position: relative;
-    z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px 14px;
+  background:
+    linear-gradient(90deg, transparent, #86aeff50, transparent) center top / min(100%, 840px) 1px no-repeat,
+    radial-gradient(ellipse 380px 92px at 50% 0%, #14223c85, transparent),
+    #050610;
+  color: #b4bfd2;
+  line-height: 1.5;
 }
 
-.pp-dev-container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 24px;
+.pp-dev-portfolio,
+.pp-dev-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border-radius: 8px;
+  text-decoration: none;
 }
 
-.pp-dev-wrapper {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    font-size: 0.72rem;
-    color: #9097a9;
-    transition: color 0.3s ease;
+.pp-dev-portfolio {
+  gap: 14px;
+  color: inherit;
+  font-size: 0.875rem;
 }
 
-/* RTL handling for wrapper order */
-.pp-dev-bottom-signature.is-rtl .pp-dev-wrapper {
-    flex-direction: row;
+.pp-dev-mark {
+  flex: none;
+  color: #f3f7ff;
 }
 
-.pp-dev-bottom-signature.is-ltr .pp-dev-wrapper {
-    flex-direction: row;
+.pp-dev-credit,
+.pp-dev-credit strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.pp-dev-wrapper:hover {
-    color: #bbb;
-}
-
-.pp-dev-signature-text {
-    margin: 0;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-}
-
-.pp-dev-name-link {
-    color: #a4acbe;
-    text-decoration: none;
-    font-weight: 700;
-    transition: all 0.3s ease;
-}
-
-.is-ltr .pp-dev-name-link {
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.pp-dev-name-link:hover {
-    color: #fff;
-    text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
-}
-
-.pp-dev-dot {
-    width: 3px;
-    height: 3px;
-    background: #333;
-    border-radius: 50%;
+.pp-dev-credit strong {
+  gap: 3px;
+  color: #ffcd61;
+  font-size: 1rem;
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 .pp-dev-contact-link {
-    color: #a4acbe;
-    text-decoration: none;
-    font-family: inherit;
-    font-weight: 500;
-    transition: all 0.3s ease;
-    padding: 2px 8px;
-    border-radius: 4px;
-    direction: ltr;
-    /* Phone number always LTR */
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #90baff38;
+  border-radius: 999px;
+  background: #75aaff0c;
+  color: #e4edff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pp-dev-contact-link svg {
+  color: #92beff;
+}
+
+.pp-dev-portfolio:hover strong {
+  color: #ffe4a5;
 }
 
 .pp-dev-contact-link:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.05);
+  border-color: #90baff80;
+  background: #75aaff20;
+}
+
+.pp-dev-bottom-signature a:focus-visible {
+  outline: 2px solid #a1c9ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pp-dev-credit strong,
+  .pp-dev-credit svg,
+  .pp-dev-contact-link {
+    transition:
+      color 180ms,
+      transform 180ms,
+      background-color 180ms,
+      border-color 180ms;
+  }
+
+  .pp-dev-portfolio:hover .pp-dev-credit svg {
+    transform: translate(-2px, -2px);
+  }
+
+  .pp-dev-portfolio:dir(ltr):hover .pp-dev-credit svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 @media (max-width: 580px) {
-    .pp-dev-wrapper {
-        flex-direction: column !important;
-        gap: 6px;
-        text-align: center;
-    }
+  .pp-dev-bottom-signature {
+    gap: 18px;
+  }
 
-    .pp-dev-dot {
-        display: none;
-    }
+  .pp-dev-portfolio {
+    gap: 10px;
+  }
 
-    .pp-dev-bottom-signature {
-        padding: 14px 0;
-    }
+  .pp-dev-credit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    font-size: 0.75rem;
+  }
+
+  .pp-dev-contact-link {
+    padding: 0 11px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .pp-dev-bottom-signature {
+    gap: 12px;
+    padding-inline: 10px;
+  }
+
+  .pp-dev-mark {
+    width: 30px;
+  }
+
+  .pp-dev-contact-link {
+    gap: 6px;
+    padding-inline: 8px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 339px) {
+  .pp-dev-mark {
+    display: none;
+  }
 }
