@@ -269,7 +269,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 </div>
 
                 {/* Desktop Nav Buttons */}
-                <div className="hidden md:block fixed inset-x-0 bottom-8 z-40 pointer-events-none">
+                <div className="hidden md:block absolute inset-x-0 bottom-8 z-40 pointer-events-none">
                     <div className="px-5 md:px-14 lg:px-20">
                         <div className="flex items-center justify-end gap-3 pointer-events-auto" style={{ direction: 'ltr' }}>
                             <button
@@ -291,7 +291,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 </div>
 
                 {/* Desktop Dots */}
-                <div className="hidden md:flex fixed top-1/2 right-5 -translate-y-1/2 z-40 pointer-events-auto">
+                <div className="hidden md:flex absolute top-1/2 right-5 -translate-y-1/2 z-40 pointer-events-auto">
                     <div className="flex flex-col items-center gap-2">
                         {products.map((_, i) => (
                             <button
@@ -310,7 +310,7 @@ export default function CatalogueClient({ products = [], locale }) {
                 </div>
 
                 {/* Mobile Dots */}
-                <div className="md:hidden fixed bottom-3 inset-x-0 z-30 pb-[env(safe-area-inset-bottom)] pointer-events-none">
+                <div className="md:hidden absolute bottom-3 inset-x-0 z-30 pb-[env(safe-area-inset-bottom)] pointer-events-none">
                     <div className="mx-auto max-w-md px-4 pointer-events-auto flex items-center justify-center gap-2.5">
                         {products.map((_, i) => (
                             <button

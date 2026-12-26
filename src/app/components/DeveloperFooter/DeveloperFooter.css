@@ -2,30 +2,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  padding: 10px 14px;
+  padding: 8px 12px;
   background:
-    linear-gradient(90deg, transparent, #86aeff50, transparent) center top / min(100%, 840px) 1px no-repeat,
-    radial-gradient(ellipse 380px 92px at 50% 0%, #14223c85, transparent),
+    linear-gradient(90deg, transparent, #86aeff40, transparent) center top / min(100%, 840px) 1px no-repeat,
+    radial-gradient(ellipse 340px 85px at 50% 0%, #14223c85, transparent),
     #050610;
-  color: #b4bfd2;
-  line-height: 1.5;
-}
-
-.pp-dev-portfolio,
-.pp-dev-contact-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  border-radius: 8px;
-  text-decoration: none;
 }
 
 .pp-dev-portfolio {
-  gap: 14px;
-  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 5px 16px;
+  border: 1px solid #90baff38;
+  border-radius: 24px;
+  background: #75aaff0c;
+  color: #bfc9dc;
+  text-decoration: none;
   font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .pp-dev-mark {
@@ -33,14 +29,18 @@
   color: #f3f7ff;
 }
 
-.pp-dev-credit,
-.pp-dev-credit strong {
+.pp-dev-credit {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 0 6px;
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #90baff40;
 }
 
 .pp-dev-credit strong {
+  display: inline-flex;
+  align-items: center;
   gap: 3px;
   color: #ffcd61;
   font-size: 1rem;
@@ -48,46 +48,25 @@
   white-space: nowrap;
 }
 
-.pp-dev-contact-link {
-  gap: 8px;
-  padding: 0 14px;
-  border: 1px solid #90baff38;
-  border-radius: 999px;
-  background: #75aaff0c;
-  color: #e4edff;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.pp-dev-contact-link svg {
-  color: #92beff;
-}
-
-.pp-dev-portfolio:hover strong {
-  color: #ffe4a5;
-}
-
-.pp-dev-contact-link:hover {
+.pp-dev-portfolio:hover {
   border-color: #90baff80;
   background: #75aaff20;
 }
 
-.pp-dev-bottom-signature a:focus-visible {
+.pp-dev-portfolio:focus-visible {
   outline: 2px solid #a1c9ff;
   outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pp-dev-credit strong,
-  .pp-dev-credit svg,
-  .pp-dev-contact-link {
+  .pp-dev-portfolio {
     transition:
-      color 180ms,
-      transform 180ms,
       background-color 180ms,
       border-color 180ms;
+  }
+
+  .pp-dev-credit svg {
+    transition: transform 180ms;
   }
 
   .pp-dev-portfolio:hover .pp-dev-credit svg {
@@ -99,47 +78,18 @@
   }
 }
 
-@media (max-width: 580px) {
-  .pp-dev-bottom-signature {
-    gap: 18px;
-  }
-
-  .pp-dev-portfolio {
-    gap: 10px;
-  }
-
-  .pp-dev-credit {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0;
-    font-size: 0.75rem;
-  }
-
-  .pp-dev-contact-link {
-    padding: 0 11px;
-    font-size: 0.875rem;
-  }
-}
-
 @media (max-width: 380px) {
-  .pp-dev-bottom-signature {
-    gap: 12px;
-    padding-inline: 10px;
+  .pp-dev-portfolio {
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 0.8125rem;
   }
 
   .pp-dev-mark {
     width: 30px;
   }
 
-  .pp-dev-contact-link {
-    gap: 6px;
-    padding-inline: 8px;
-    font-size: 0.8125rem;
-  }
-}
-
-@media (max-width: 339px) {
-  .pp-dev-mark {
-    display: none;
+  .pp-dev-credit {
+    padding-inline-start: 8px;
   }
 }

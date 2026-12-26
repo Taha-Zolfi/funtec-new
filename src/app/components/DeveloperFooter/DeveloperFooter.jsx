@@ -1,4 +1,4 @@
-import { ArrowUpLeft, ArrowUpRight, Phone } from 'lucide-react'
+import { ArrowUpLeft, ArrowUpRight } from 'lucide-react'
 import './DeveloperFooter.css'
 
 const credits = {
@@ -37,10 +37,6 @@ export default function DeveloperFooter({ locale = 'fa' }) {
             <Arrow size={15} strokeWidth={2.2} aria-hidden="true" />
           </strong>
         </span>
-      </a>
-      <a className="pp-dev-contact-link" href="tel:09046116920" dir="ltr">
-        <Phone size={14} aria-hidden="true" />
-        0904 611 6920
       </a>
     </div>
   )
