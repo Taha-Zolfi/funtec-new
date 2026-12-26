@@ -154,11 +154,15 @@ const otherLines = {
   ar: 'أرقام أخرى',
 }
 
-function phoneHref(phone) {
-  return 'tel:' + phone.replace(/[\s-]/g, '').replace(/^0/, '+98')
+export function internationalNumber(phone) {
+  return phone.replace(/[\s-]/g, '').replace(/^0/, '+98')
 }
 
-function phoneLabel(phone) {
+export function phoneHref(phone) {
+  return 'tel:' + internationalNumber(phone)
+}
+
+export function phoneLabel(phone) {
   return phone
     .replace(/[\s-]/g, '')
     .replace(/^(021)(\d{4})(\d{4})$/, '$1 $2 $3')
@@ -168,7 +172,6 @@ function phoneLabel(phone) {
 }
 
 export function Contact({ locale, contact, t }) {
-  const url = (path) => getUrl(locale, path)
   return (
     <section className={[s.section, i.contact].join(' ')} id="contact" aria-labelledby="contact-title">
       <div className={s.wrap}>
@@ -232,24 +235,31 @@ export function Contact({ locale, contact, t }) {
             </address>
           ))}
         </div>
-        <footer className={i.footer}>
-          <a href={url('/')} aria-label="FunTec" className={s.logo} />
-          <div>
-            {contact.footerText}
-            <small>{contact.copyright}</small>
-          </div>
-          <nav aria-label={t.links}>
-            <a href={url('/products')}>{t.nav.products}</a>
-            <a href="/funtec-products.pdf">{t.nav.catalogue}</a>
-            <a href={url('/about')}>{t.nav.about}</a>
-            <a href={url('/blog')}>{t.nav.news}</a>
-            <a href={url('/contact')}>{t.nav.contact}</a>
-          </nav>
-          <a href="#top" aria-label={t.top}>
-            <ArrowUp />
-          </a>
-        </footer>
+        <SiteFooter locale={locale} t={t} contact={contact} />
       </div>
     </section>
+  )
+}
+
+export function SiteFooter({ locale, t, contact }) {
+  const url = (path) => getUrl(locale, path)
+  return (
+    <footer className={i.footer}>
+      <a href={url('/')} aria-label="FunTec" className={s.logo} />
+      <div>
+        {contact.footerText}
+        <small>{contact.copyright}</small>
+      </div>
+      <nav aria-label={t.links}>
+        <a href={url('/products')}>{t.nav.products}</a>
+        <a href="/funtec-products.pdf">{t.nav.catalogue}</a>
+        <a href={url('/about')}>{t.nav.about}</a>
+        <a href={url('/blog')}>{t.nav.news}</a>
+        <a href={url('/contact')}>{t.nav.contact}</a>
+      </nav>
+      <a href="#top" aria-label={t.top}>
+        <ArrowUp />
+      </a>
+    </footer>
   )
 }

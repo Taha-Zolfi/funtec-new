@@ -1,4 +1,5 @@
 import { getNewsWithSlugs, getProductsWithSlugs } from '@/lib/data'
+import { features } from './[locale]/news/custom/features'
 import { getCatalogue } from '@/lib/catalogue'
 import { HARDCODED_NEWS_SLUGS } from '@/lib/staticContent'
 import { canonicalUrl, articlePath } from '@/lib/utils'
@@ -13,6 +14,7 @@ export default async function sitemap() {
   for (const path of ['/', '/about', '/contact', '/products', '/blog', '/catalogue']) add(path)
   for (const { slug } of getCatalogue()) product(slug)
   HARDCODED_NEWS_SLUGS.forEach(article)
+  if (!process.env.DATABASE_URL) features.forEach(({ slug }) => article(slug))
 
   if (process.env.DATABASE_URL) {
     const [products, news] = await Promise.allSettled([getProductsWithSlugs(), getNewsWithSlugs()])

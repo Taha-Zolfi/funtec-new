@@ -153,11 +153,11 @@ export default function Header({ locale, nav, products, featured, currentPath = 
             <BookOpen size={19} />
             {nav.news}
           </a>
-          <a href={url('/about')}>
+          <a href={url('/about')} aria-current={currentPath === '/about' ? 'page' : undefined}>
             <Users size={19} />
             {nav.about}
           </a>
-          <a href={url('/contact')}>
+          <a href={url('/contact')} aria-current={currentPath === '/contact' ? 'page' : undefined}>
             <Phone size={19} />
             {nav.contact}
           </a>

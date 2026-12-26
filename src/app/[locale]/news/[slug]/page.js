@@ -114,7 +114,7 @@ function Cover({ src, alt, hero }) {
 export default async function PostPage({ params }) {
   const { locale, slug } = await params
   const post = await readPost(locale, slug)
-  const { guide, image, title, video, category, excerpt, minutes, topic, toc } = post
+  const { guide, feature, image, title, video, category, excerpt, minutes, topic, toc } = post
   const { nav, news, featured, skip } = copy[locale]
   const t = labels[locale]
   const l = words[locale]
@@ -127,9 +127,12 @@ export default async function PostPage({ params }) {
   const products = getCatalogue(locale)
   const shortcut = post.sections?.find((section) => ['prices', 'calculator'].includes(section.id))
   const ActionIcon = shortcut?.id === 'calculator' ? CalculatorIcon : ArrowDown
+  const cta = feature?.cta || guide?.cta
   const product =
     guide?.primaryProduct ||
-    (guide?.product ? { href: '/products/' + guide.product, label: guide.product.replaceAll('-', ' ') } : null)
+    (guide?.product
+      ? { href: '/products/' + guide.product, label: guide.product.replaceAll('-', ' ') }
+      : null)
 
   const page = (
     <div id="top" className={base.page} dir={english ? 'ltr' : 'rtl'}>
@@ -140,7 +143,10 @@ export default async function PostPage({ params }) {
         type="font/woff2"
         crossOrigin="anonymous"
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema(post)) }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema(post)) }}
+      />
       <a className={base.skip} href="#content">
         {skip}
       </a>
@@ -153,8 +159,8 @@ export default async function PostPage({ params }) {
         products={[products[0], products[1], products[2], products[6]]}
       />
       <main className={s.main}>
-        <article id="post">
-          <header className={s.hero} data-press={!guide}>
+        <article id="post" data-feature={feature?.kind}>
+          <header className={s.hero} data-press={!guide && !feature} data-feature={feature?.kind}>
             <div className={s.art}>
               <Cover src={image} alt={post.alt} hero />
             </div>
@@ -172,7 +178,11 @@ export default async function PostPage({ params }) {
                 <h1 data-long={title.length > 53}>
                   <Headline
                     title={title}
-                    highlight={guide?.highlight || (title.includes('؛') ? title.split('؛')[0] + '؛' : '')}
+                    highlight={
+                      feature?.highlight ||
+                      guide?.highlight ||
+                      (title.includes('؛') ? title.split('؛')[0] + '؛' : '')
+                    }
                   />
                 </h1>
                 {excerpt && <p>{excerpt}</p>}
@@ -198,7 +208,7 @@ export default async function PostPage({ params }) {
                 </div>
                 <div className={s.buttons}>
                   <a className={s.primary} href={shortcut ? '#' + shortcut.id : '#content'}>
-                    {guide?.shortcut || t.read}
+                    {feature?.shortcut || guide?.shortcut || t.read}
                     <ActionIcon size={20} />
                   </a>
                   <Actions title={title} link={post.canonical} labels={l} like={!guide} />
@@ -225,8 +235,8 @@ export default async function PostPage({ params }) {
         </article>
         <aside className={s.end}>
           <div>
-            <h2>{guide?.cta?.title || (locale === 'fa' ? 'برای خرید تجهیزات مشاوره می‌خواهید؟' : t.next)}</h2>
-            {guide?.cta?.text && <p>{guide.cta.text}</p>}
+            <h2>{cta?.title || (locale === 'fa' ? 'برای خرید تجهیزات مشاوره می‌خواهید؟' : t.next)}</h2>
+            {cta?.text && <p>{cta.text}</p>}
             <div className={s.buttons}>
               <Contact locale={locale}>{t.contact}</Contact>
               <a href={product ? getUrl('fa', product.href) : url('/products')}>
@@ -272,7 +282,7 @@ export default async function PostPage({ params }) {
       </main>
     </div>
   )
-  return guide?.gallery ? (
+  return guide?.gallery || (feature && !process.env.DATABASE_URL) ? (
     page
   ) : (
     <NewsPageVisualShell slug={post.slug} locale={locale}>

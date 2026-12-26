@@ -1,0 +1,181 @@
+.main {
+  --glow-x: 24%;
+  padding-bottom: clamp(44px, 5vw, 82px);
+  background: linear-gradient(#060a1b, var(--night));
+}
+.main + div {
+  padding-bottom: 32px;
+}
+.main:dir(ltr) {
+  --glow-x: 76%;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 42% 76% at var(--glow-x) 52%, #183f9e 0%, #112c73aa 38%, transparent 85%),
+    radial-gradient(ellipse at 60% 40%, #13234f70, transparent 70%),
+    linear-gradient(#03071b, #080f2b 62%, #060a1b);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(1.6px at 57% 19%, white 38%, transparent 100%) 0 0/193px 152px,
+    radial-gradient(1.2px at 32% 37%, #9cc9ff 42%, transparent 100%) 0 0/91px 83px,
+    radial-gradient(1px at 66% 33%, white 25%, transparent 100%) 0 0/123px 63px;
+  opacity: 0.63;
+  mask-image: radial-gradient(ellipse 60% 64% at var(--glow-x) 48%, black 25%, transparent);
+  z-index: -2;
+}
+.hero > div {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 4%;
+  padding-block: clamp(132px, 10.6vw, 180px) clamp(60px, 6vw, 96px);
+}
+.trail,
+.trail a,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trail {
+  font-size: 15px;
+  font-weight: 600;
+  color: #b7c5e1;
+}
+.trail > svg {
+  color: #8092b9;
+}
+.trail a {
+  min-height: 34px;
+  gap: 7px;
+}
+.trail a:hover {
+  color: var(--gold);
+}
+.intro h1 {
+  font-size: clamp(50px, 5.85vw, 94px);
+  font-weight: 900;
+  line-height: 1.32;
+  margin-block: 14px;
+}
+.intro h1:lang(en) {
+  font-size: clamp(43px, 4.65vw, 72px);
+  letter-spacing: -0.035em;
+}
+.intro h1 span {
+  white-space: nowrap;
+  color: var(--gold);
+}
+.intro p {
+  color: #d3dcf0;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.95;
+  text-wrap: pretty;
+  max-width: 27em;
+}
+.main p:lang(en) {
+  line-height: 1.65;
+}
+.actions {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(22px, 2.3vw, 34px);
+}
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.42;
+  color: #7baaff69;
+}
+.art svg,
+.art img {
+  position: absolute;
+  height: auto;
+}
+.art svg {
+  width: 108%;
+  overflow: visible;
+}
+.art img {
+  width: 85%;
+  filter: drop-shadow(0 24px 24px #0106199c);
+}
+.hero[data-page='contact'] .art {
+  aspect-ratio: 2.1;
+}
+.hero[data-page='contact'] .art img {
+  width: 48%;
+  transform: rotate(12deg);
+}
+.hero[data-page='contact'] .art svg {
+  filter: drop-shadow(0 0 6px #4475ff);
+}
+@media (max-width: 960px) {
+  .hero > div {
+    grid-template-columns: 1.18fr 1fr;
+    gap: 2%;
+  }
+  .intro p {
+    font-size: 17px;
+  }
+}
+@media (max-width: 760px) {
+  .hero,
+  .hero:dir(ltr) {
+    --glow-x: 50%;
+    background:
+      radial-gradient(ellipse 73% 41% at 50% 30%, #1944ae, transparent 88%),
+      linear-gradient(#03071b, #0b1536 53%, #060a1b);
+  }
+  .hero > div {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 23px;
+    padding-block: 98px 40px;
+  }
+  .art {
+    width: min(74vw, 348px);
+  }
+  .hero[data-page='contact'] .art {
+    width: min(88vw, 440px);
+  }
+  .intro {
+    text-align: center;
+  }
+  .intro h1,
+  .intro h1:lang(en) {
+    font-size: clamp(38px, 11vw, 56px);
+    margin-block: 4px 8px;
+  }
+  .intro p {
+    font-size: 16px;
+    text-wrap: balance;
+  }
+  .trail,
+  .actions {
+    justify-content: center;
+    font-size: 14px;
+    gap: 8px;
+  }
+  .actions a {
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html):has(.main),
+  :global(body):has(.main) {
+    scroll-behavior: auto;
+  }
+  .main * {
+    transition: none !important;
+  }
+}

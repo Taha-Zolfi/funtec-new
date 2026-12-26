@@ -1,6 +1,6 @@
 import { getUrl } from '@/lib/utils'
 import Image from 'next/image'
-import { ArrowUpLeft } from 'lucide-react'
+import { ArrowUpLeft, Quote, ImageIcon } from 'lucide-react'
 import { Calculator, Gallery, Prices, Selector } from './Tools'
 import { Contact } from './Reader'
 import { products, categories } from './custom/prices'
@@ -8,6 +8,34 @@ import s from './post.module.css'
 
 function Block({ data, title }) {
   if (typeof data === 'string') return <p>{data}</p>
+  if (data.speaker)
+    return (
+      <figure className={s.answer} data-accent={data.accent}>
+        <figcaption>
+          <Quote size={22} />
+          {data.speaker}
+        </figcaption>
+        <blockquote>
+          <p>{data.answer}</p>
+        </blockquote>
+      </figure>
+    )
+  if (data.archive)
+    return (
+      <details className={s.archive}>
+        <summary>
+          <ImageIcon size={20} />
+          {data.label}
+        </summary>
+        <Image
+          src={data.archive}
+          width={data.width}
+          height={data.height}
+          sizes="(max-width: 760px) 90vw, 520px"
+          alt={data.alt}
+        />
+      </details>
+    )
   if (data.heading) return <h3>{data.heading}</h3>
   if (data.steps)
     return data.steps.map((step) => (
@@ -41,7 +69,13 @@ function Block({ data, title }) {
   if (data.src)
     return (
       <figure>
-        <Image src={data.src} alt={data.alt} width={1100} height={660} sizes="(max-width: 860px) 94vw, 780px" />
+        <Image
+          src={data.src}
+          alt={data.alt}
+          width={1100}
+          height={660}
+          sizes="(max-width: 860px) 94vw, 780px"
+        />
         {data.caption && <figcaption>{data.caption}</figcaption>}
       </figure>
     )

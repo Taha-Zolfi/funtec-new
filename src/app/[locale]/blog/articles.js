@@ -1,5 +1,7 @@
 import { articlePath } from '@/lib/utils'
 import { unstable_cache } from 'next/cache'
+import { featureFor, featureSummary } from '../news/feature'
+import { features } from '../news/custom/features'
 import { getNewsData } from '@/lib/data'
 import { getCustomNewsSync } from '@/lib/staticContent'
 
@@ -109,8 +111,16 @@ export async function getArticles(locale) {
     }
   }
 
+  if (locale === 'fa' && !process.env.DATABASE_URL) {
+    for (const feature of features) {
+      items.set(feature.slug, { ...featureSummary(feature), created_at: feature.published })
+    }
+  }
+
   const order = Object.keys(guides)
   return Array.from(items, ([slug, item]) => {
+    const feature = featureFor(locale, slug)
+    if (feature) item = { ...item, ...featureSummary(feature, item) }
     const base = originals.get(slug)
     const guide = base && guides[slug]
     const [title, excerpt] = guide?.[locale] || []

@@ -1,0 +1,161 @@
+.process,
+.team {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(36px, 6vw, 105px);
+}
+.process {
+  padding-top: 20px;
+}
+.process h2,
+.games h2,
+.team h2 {
+  font-size: clamp(30px, 2.95vw, 46px);
+  font-weight: 900;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.process h2 {
+  margin-top: 8px;
+}
+.process details {
+  border-top: 1px solid #b2caff2b;
+}
+.process summary,
+.games h3,
+.team a {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-weight: 800;
+  font-size: clamp(18px, 1.45vw, 23px);
+  line-height: 1.6;
+  padding-block: 18px;
+}
+.process summary span {
+  color: #89a9e3;
+  font-weight: 700;
+  font-size: 0.85em;
+}
+.process summary svg,
+.games svg {
+  margin-inline-start: auto;
+  color: var(--muted);
+}
+.process details[open] summary svg {
+  transform: rotate(45deg);
+  color: var(--gold);
+}
+.process details[open] summary,
+.process summary:hover,
+.games a:hover h3,
+.games a:hover svg {
+  color: var(--gold);
+}
+.process p,
+.games p,
+.team p {
+  color: #c5cee3;
+  font-size: clamp(16px, 1.25vw, 20px);
+  line-height: 2;
+}
+.process p {
+  padding-bottom: 20px;
+}
+.photo,
+.games :is(a, article) > div {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #101933;
+}
+.photo {
+  grid-area: 1 / 1;
+  aspect-ratio: 1.17;
+}
+.photo img,
+.games img {
+  object-fit: cover;
+}
+.games,
+.team {
+  margin-top: var(--gap);
+}
+.games > div {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.games :is(a, article) > div {
+  aspect-ratio: 1.53;
+}
+.games img {
+  transition: transform 0.4s;
+}
+.games a:hover img {
+  transform: scale(1.05);
+}
+.games h3 {
+  padding-block: 16px 0;
+}
+.team {
+  grid-template-columns: 1fr 2fr;
+  border-block-start: 1px solid var(--line);
+  padding-top: 42px;
+  align-items: start;
+}
+.team a {
+  width: fit-content;
+  font-size: 17px;
+  color: var(--gold);
+}
+.team a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.team + aside h2 {
+  font-size: clamp(20px, 1.85vw, 28px);
+  font-weight: 900;
+  line-height: 1.6;
+}
+.team + aside p {
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.9;
+}
+.team + aside a {
+  flex-shrink: 0;
+}
+@media (max-width: 960px) {
+  .team + aside {
+    flex-wrap: wrap;
+    justify-content: start;
+  }
+}
+@media (max-width: 800px) {
+  .process,
+  .team,
+  .games > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .photo {
+    grid-area: auto;
+    aspect-ratio: 1.65;
+  }
+  .process h2,
+  .games h2,
+  .team h2 {
+    font-size: clamp(26px, 6vw, 36px);
+    margin-bottom: 16px;
+  }
+  .team {
+    gap: 0;
+    padding-top: 28px;
+  }
+  .team + aside {
+    gap: 14px;
+  }
+}
